@@ -1076,6 +1076,409 @@
         ],
         "unit": "%"
       }
+    },
+    {
+      "slug": "bank-of-canada-policy-rate",
+      "source": "Bank of Canada",
+      "source_url": "https://www.bankofcanada.ca/valet/docs",
+      "license": "Bank of Canada terms of use — free reuse with attribution",
+      "license_url": "https://www.bankofcanada.ca/terms/",
+      "title": "Bank of Canada policy interest rate, daily since 2009",
+      "attribution": "Bank of Canada, target for the overnight rate (series V39079)",
+      "description": "The Bank of Canada's target for the overnight rate (%) for every day since 21 April 2009, when this daily series begins.",
+      "keywords": [
+        "Bank of Canada interest rate history",
+        "overnight rate Canada data",
+        "Canada policy rate CSV",
+        "BoC rate since 2000",
+        "V39079"
+      ],
+      "api_url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2009-01-01",
+      "response_path": "observations",
+      "template": "Bank of Canada → Policy interest rate (daily)",
+      "columns": {
+        "d": "date",
+        "V39079.v": "overnight_rate_target_pct"
+      },
+      "fields": {
+        "date": "Date",
+        "overnight_rate_target_pct": "Target for the overnight rate, %"
+      },
+      "sort": [
+        "date"
+      ],
+      "chart": {
+        "x": "date",
+        "y": [
+          "overnight_rate_target_pct"
+        ],
+        "unit": "%",
+        "aggregate": "month",
+        "labels": {
+          "overnight_rate_target_pct": "Overnight rate target"
+        }
+      }
+    },
+    {
+      "slug": "canadian-dollar-exchange-rates",
+      "source": "Bank of Canada",
+      "source_url": "https://www.bankofcanada.ca/valet/docs",
+      "license": "Bank of Canada terms of use — free reuse with attribution",
+      "license_url": "https://www.bankofcanada.ca/terms/",
+      "title": "Canadian dollar exchange rates — USD, EUR, GBP, daily since 2017 (Bank of Canada)",
+      "attribution": "Bank of Canada, daily exchange rates (FXUSDCAD, FXEURCAD, FXGBPCAD)",
+      "description": "Bank of Canada daily average exchange rates for the US dollar, euro and British pound in Canadian dollars since 2017, when the current series began.",
+      "keywords": [
+        "USD CAD exchange rate history",
+        "Bank of Canada exchange rates CSV",
+        "EUR CAD daily rate",
+        "GBP CAD historical",
+        "Canadian dollar exchange rate data"
+      ],
+      "api_url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD,FXEURCAD,FXGBPCAD/json?start_date=2017-01-01",
+      "response_path": "observations",
+      "template": "Bank of Canada → Exchange rates — USD/CAD & EUR/CAD (daily)",
+      "columns": {
+        "d": "date",
+        "FXUSDCAD.v": "cad_per_usd",
+        "FXEURCAD.v": "cad_per_eur",
+        "FXGBPCAD.v": "cad_per_gbp"
+      },
+      "fields": {
+        "date": "Business day",
+        "*": "Canadian dollars per unit of the foreign currency (daily average)"
+      },
+      "sort": [
+        "date"
+      ],
+      "chart": {
+        "x": "date",
+        "y": [
+          "cad_per_gbp",
+          "cad_per_eur",
+          "cad_per_usd"
+        ],
+        "aggregate": "month",
+        "labels": {
+          "cad_per_usd": "US dollar",
+          "cad_per_eur": "Euro",
+          "cad_per_gbp": "British pound"
+        }
+      }
+    },
+    {
+      "slug": "us-treasury-average-interest-rates",
+      "source": "US Department of the Treasury, Fiscal Data",
+      "source_url": "https://fiscaldata.treasury.gov/datasets/average-interest-rates-treasury-securities/",
+      "license": "US Government work — public domain",
+      "license_url": "https://fiscaldata.treasury.gov/about-us/",
+      "title": "Average interest rates on US Treasury securities, monthly since 2001",
+      "attribution": "U.S. Treasury, Bureau of the Fiscal Service, Average Interest Rates on U.S. Treasury Securities",
+      "description": "Average interest rate (%) on outstanding US Treasury debt each month since 2001, by security type — bills, notes, bonds, TIPS, floating rate notes and non-marketable series — and in total.",
+      "keywords": [
+        "average interest rate on US debt",
+        "Treasury average interest rates data",
+        "interest rate on national debt history",
+        "Treasury bills notes bonds rates CSV",
+        "federal debt interest rate"
+      ],
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=10000",
+      "response_path": "data",
+      "template": "US Treasury → Average interest rates on Treasury securities (monthly)",
+      "columns": {
+        "record_date": "date",
+        "security_type_desc": "security_type",
+        "security_desc": "security",
+        "avg_interest_rate_amt": "avg_interest_rate_pct"
+      },
+      "fields": {
+        "date": "Month end",
+        "security_type": "Marketable, Non-marketable or Interest-bearing Debt (total)",
+        "security": "Security description",
+        "avg_interest_rate_pct": "Average interest rate on outstanding securities, %"
+      },
+      "sort": [
+        "date",
+        "security"
+      ],
+      "chart": {
+        "x": "date",
+        "y": "avg_interest_rate_pct",
+        "series": "security",
+        "unit": "%",
+        "show": [
+          "Total Interest-bearing Debt",
+          "Treasury Bills",
+          "Treasury Notes",
+          "Treasury Bonds",
+          "Total Non-marketable"
+        ]
+      },
+      "note": "Security names change over time (e.g. TIPS were reported as Inflation-Indexed Notes/Bonds until 2006)."
+    },
+    {
+      "slug": "euro-area-inflation-components",
+      "source": "European Central Bank",
+      "source_url": "https://data.ecb.europa.eu/",
+      "license": "ECB statistics — free reuse with source acknowledged",
+      "license_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "title": "Euro area inflation by component — headline, core, food, energy, services (ECB)",
+      "attribution": "European Central Bank / Eurostat, HICP (ICP dataset), annual rate of change",
+      "description": "Monthly euro area HICP inflation (% year on year) since 2000 for all items, the core measure excluding energy and food, and the food, energy and services components.",
+      "keywords": [
+        "euro area core inflation data",
+        "eurozone inflation components",
+        "HICP energy food services",
+        "euro area inflation history CSV",
+        "ECB inflation data"
+      ],
+      "api_url": "https://data-api.ecb.europa.eu/service/data/ICP/M.U2.N.000000+XEF000+FOOD00+NRGY00+SERV00.4.ANR?format=jsondata&startPeriod=2000-01",
+      "response_path": "",
+      "template": "ECB → Euro area HICP inflation — headline, core, food, energy",
+      "columns": {
+        "TIME_PERIOD": "month",
+        "000000": "headline",
+        "XEF000": "core_excl_energy_food",
+        "FOOD00": "food_alcohol_tobacco",
+        "NRGY00": "energy",
+        "SERV00": "services"
+      },
+      "fields": {
+        "month": "Reference month (YYYY-MM)",
+        "*": "HICP annual rate of change, %"
+      },
+      "sort": [
+        "month"
+      ],
+      "chart": {
+        "x": "month",
+        "y": [
+          "headline",
+          "core_excl_energy_food",
+          "energy",
+          "food_alcohol_tobacco",
+          "services"
+        ],
+        "unit": "%",
+        "labels": {
+          "headline": "Headline",
+          "core_excl_energy_food": "Core (excl. energy & food)",
+          "energy": "Energy",
+          "food_alcohol_tobacco": "Food, alcohol & tobacco",
+          "services": "Services"
+        }
+      }
+    },
+    {
+      "slug": "euro-area-10-year-government-bond-yields",
+      "source": "European Central Bank",
+      "source_url": "https://data.ecb.europa.eu/",
+      "license": "ECB statistics — free reuse with source acknowledged",
+      "license_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "title": "10-year government bond yields in euro area countries, monthly since 2000 (ECB)",
+      "attribution": "European Central Bank, long-term interest rate statistics for convergence purposes (IRS)",
+      "description": "Monthly long-term (10-year) government bond yields (%) for Germany, France, Italy, Spain, the Netherlands, Portugal and Greece since 2000 — the Maastricht convergence-criterion series.",
+      "keywords": [
+        "10 year bond yields Europe",
+        "German Bund yield history",
+        "Italy Spain bond yields data",
+        "euro area sovereign yields CSV",
+        "Maastricht long-term interest rates"
+      ],
+      "api_url": "https://data-api.ecb.europa.eu/service/data/IRS/M.DE+FR+IT+ES+NL+PT+GR.L.L40.CI.0000.EUR.N.Z?format=jsondata&startPeriod=2000-01",
+      "response_path": "",
+      "columns": {
+        "TIME_PERIOD": "month",
+        "DE": "germany",
+        "FR": "france",
+        "IT": "italy",
+        "ES": "spain",
+        "NL": "netherlands",
+        "PT": "portugal",
+        "GR": "greece"
+      },
+      "fields": {
+        "month": "Reference month (YYYY-MM)",
+        "*": "Long-term government bond yield (about 10 years to maturity), monthly average, %"
+      },
+      "sort": [
+        "month"
+      ],
+      "chart": {
+        "x": "month",
+        "y": [
+          "greece",
+          "italy",
+          "portugal",
+          "spain",
+          "france",
+          "netherlands",
+          "germany"
+        ],
+        "unit": "%"
+      }
+    },
+    {
+      "slug": "eurostat-household-electricity-prices",
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat",
+      "license": "CC BY 4.0 (Eurostat reuse policy)",
+      "license_url": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+      "title": "Household electricity prices in the EU, half-yearly since 2007 (Eurostat)",
+      "attribution": "Eurostat, electricity prices for household consumers — bi-annual data from 2007, nrg_pc_204",
+      "description": "Average household electricity price (EUR/kWh, all taxes and levies included) for medium consumers (2,500–4,999 kWh a year) in the EU-27, Germany, France, Italy, Spain, the Netherlands, Poland and Denmark, every half-year since 2007.",
+      "keywords": [
+        "electricity prices Europe by country",
+        "EU household electricity price data",
+        "electricity price per kWh Germany",
+        "Eurostat nrg_pc_204",
+        "energy prices EU CSV"
+      ],
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=ES&geo=NL&geo=PL&geo=DK&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR&sinceTimePeriod=2007-S1",
+      "response_path": "",
+      "template": "Eurostat → Household electricity prices (half-yearly)",
+      "columns": {
+        "time": "half_year",
+        "EU27_2020": "eu27",
+        "DE": "germany",
+        "FR": "france",
+        "IT": "italy",
+        "ES": "spain",
+        "NL": "netherlands",
+        "PL": "poland",
+        "DK": "denmark"
+      },
+      "fields": {
+        "half_year": "Reference half-year (YYYY-S1 = January–June, YYYY-S2 = July–December)",
+        "eu27": "European Union (27 countries, 2020 composition)",
+        "*": "Household electricity price incl. all taxes and levies, EUR/kWh, consumption band 2,500–4,999 kWh/year"
+      },
+      "sort": [
+        "half_year"
+      ],
+      "chart": {
+        "x": "half_year",
+        "y": [
+          "denmark",
+          "germany",
+          "italy",
+          "eu27",
+          "spain",
+          "netherlands",
+          "france",
+          "poland"
+        ],
+        "unit": "EUR/kWh",
+        "labels": {
+          "eu27": "EU-27"
+        }
+      }
+    },
+    {
+      "slug": "eurostat-house-price-index",
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat",
+      "license": "CC BY 4.0 (Eurostat reuse policy)",
+      "license_url": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+      "title": "House price growth in the EU by country, quarterly (Eurostat)",
+      "attribution": "Eurostat, house price index — quarterly data, prc_hpi_q (annual rate of change)",
+      "description": "Annual rate of change (%) of the house price index, all dwellings, for the EU-27, the euro area, Germany, France, Italy, Spain, the Netherlands and Poland, quarterly since 2010.",
+      "keywords": [
+        "house prices Europe data",
+        "EU house price index by country",
+        "housing price growth Germany Spain",
+        "Eurostat prc_hpi_q",
+        "European property prices CSV"
+      ],
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=EU27_2020&geo=EA&geo=DE&geo=FR&geo=IT&geo=ES&geo=NL&geo=PL&purchase=TOTAL&unit=RCH_A&sinceTimePeriod=2010-Q1",
+      "response_path": "",
+      "columns": {
+        "time": "quarter",
+        "EU27_2020": "eu27",
+        "EA": "euro_area",
+        "DE": "germany",
+        "FR": "france",
+        "IT": "italy",
+        "ES": "spain",
+        "NL": "netherlands",
+        "PL": "poland"
+      },
+      "fields": {
+        "quarter": "Reference quarter (YYYY-Qn)",
+        "eu27": "European Union (27 countries, 2020 composition)",
+        "euro_area": "Euro area (changing composition)",
+        "*": "House price index, all dwellings, % change on the same quarter of the previous year"
+      },
+      "sort": [
+        "quarter"
+      ],
+      "chart": {
+        "x": "quarter",
+        "y": [
+          "eu27",
+          "germany",
+          "france",
+          "italy",
+          "spain",
+          "netherlands",
+          "poland"
+        ],
+        "unit": "%",
+        "labels": {
+          "eu27": "EU-27"
+        }
+      }
+    },
+    {
+      "slug": "oecd-cpi-inflation-g7",
+      "source": "OECD",
+      "source_url": "https://data-explorer.oecd.org/",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.oecd.org/en/about/terms-conditions.html",
+      "title": "Consumer price inflation in the G7 countries, monthly (OECD)",
+      "attribution": "OECD, Consumer price indices (DF_PRICES_ALL), all items, growth over the same period of the previous year",
+      "description": "Monthly consumer price inflation (% year on year, all items) for the United States, Canada, the United Kingdom, Germany, France, Italy and Japan since 2000, from the OECD.",
+      "keywords": [
+        "G7 inflation data",
+        "OECD CPI inflation monthly CSV",
+        "inflation US UK Japan Canada",
+        "international inflation comparison",
+        "consumer price inflation by country"
+      ],
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/USA+CAN+GBR+DEU+FRA+ITA+JPN.M.N.CPI.PA._T.N.GY?startPeriod=2000-01&format=jsondata&dimensionAtObservation=AllDimensions",
+      "response_path": "",
+      "template": "OECD → CPI inflation, year-over-year % (monthly)",
+      "columns": {
+        "TIME_PERIOD": "month",
+        "USA": "united_states",
+        "CAN": "canada",
+        "GBR": "united_kingdom",
+        "DEU": "germany",
+        "FRA": "france",
+        "ITA": "italy",
+        "JPN": "japan"
+      },
+      "fields": {
+        "month": "Reference month (YYYY-MM)",
+        "*": "CPI all items, % change on the same month of the previous year"
+      },
+      "sort": [
+        "month"
+      ],
+      "chart": {
+        "x": "month",
+        "y": [
+          "united_states",
+          "canada",
+          "united_kingdom",
+          "germany",
+          "france",
+          "italy",
+          "japan"
+        ],
+        "unit": "%"
+      },
+      "note": "The OECD's Japan series in this dataflow ends in June 2021, so Japan has no values after that. The latest month can be missing for countries that publish later."
     }
   ]
 }

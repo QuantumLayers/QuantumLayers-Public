@@ -44,7 +44,7 @@ const QL_ORG = { '@type': 'Organization', name: 'QuantumLayers', url: 'https://q
 const CATALOG_REF = {
   '@type': 'DataCatalog',
   name: 'QuantumLayers public datasets',
-  description: 'Curated economic, energy, weather and climate datasets from official public APIs (World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Energy-Charts, NOAA, NASA POWER, Open-Meteo), each with a chart, field definitions, the API URL and a CSV download.',
+  description: 'Curated economic, energy, weather and climate datasets from official public APIs (World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Bank of Canada, Energy-Charts, NOAA, NASA POWER, Open-Meteo), each with a chart, field definitions, the API URL and a CSV download.',
   url: `${SITE}/datasets/`,
 };
 
@@ -506,7 +506,7 @@ function hubPage(entries) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Free public datasets — economic, weather & climate data as CSV | QuantumLayers</title>
-<meta name="description" content="Free public datasets from the World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Energy-Charts, NOAA, NASA and Open-Meteo: GDP, inflation, unemployment, exchange and interest rates, national debt, electricity, weather and solar data — each with a chart, field definitions, the API URL and a CSV download." />
+<meta name="description" content="Free public datasets from the World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Bank of Canada, Energy-Charts, NOAA, NASA and Open-Meteo: GDP, inflation, unemployment, exchange and interest rates, national debt, electricity, weather and solar data — each with a chart, field definitions, the API URL and a CSV download." />
 <link rel="canonical" href="${SITE}/datasets/" />
 ${SHARED_HEAD}
 <link rel="stylesheet" href="datasets.css" />
