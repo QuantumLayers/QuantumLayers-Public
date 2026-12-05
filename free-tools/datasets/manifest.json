@@ -70,5 +70,59 @@
     "changed": "2026-11-12",
     "rows": 200,
     "coverage": "2000 – 2024"
+  },
+  "eurostat-hicp-inflation-by-country": {
+    "sha256": "36846b53dc295c35cd6777a1d2a378f2e1e154dd0faf7c3f574b5899c4eeca78",
+    "changed": "2026-12-05",
+    "rows": 323,
+    "coverage": "2000-01 – 2026-11"
+  },
+  "eurostat-unemployment-rate-by-country": {
+    "sha256": "a14575917e16e7684c3f450355af6dbaf5bf4e797e2711d44b90e49f290e948c",
+    "changed": "2026-12-05",
+    "rows": 322,
+    "coverage": "2000-01 – 2026-10"
+  },
+  "eurostat-gdp-growth-quarterly": {
+    "sha256": "3fe0035e10367f09e207cc78ca8da02396687ddb95714cdf959dfb65da947aa0",
+    "changed": "2026-12-05",
+    "rows": 107,
+    "coverage": "2000-Q1 – 2026-Q3"
+  },
+  "ecb-euro-exchange-rates": {
+    "sha256": "2da544475b2601ed51d11ae4f1b1a8fb789b5aca4ef21f0c8f4c74970f756703",
+    "changed": "2026-12-05",
+    "rows": 7151,
+    "coverage": "1999-01-04 – 2026-12-04"
+  },
+  "ecb-key-interest-rates": {
+    "sha256": "75bc92a63fc6fc90bd8b7f221ca62e07e475ee3673d31ddf4b73b661b3dbcdb4",
+    "changed": "2026-12-05",
+    "rows": 10201,
+    "coverage": "1999-01-01 – 2026-12-05"
+  },
+  "us-treasury-debt-to-the-penny": {
+    "sha256": "862a279e70dffc4c70e6dea6a63a9ed5a96fceb644cac0dd986e71f2870d5184",
+    "changed": "2026-12-05",
+    "rows": 8447,
+    "coverage": "1993-04-01 – 2026-12-03"
+  },
+  "germany-day-ahead-electricity-price-2025": {
+    "sha256": "7bcf92a4b752282ac9cc1bc9e2b3d97a802337949af266711d641e9ec1413b74",
+    "changed": "2026-12-05",
+    "rows": 15387,
+    "coverage": "2024-12-31 23:00 – 2025-12-31 22:45"
+  },
+  "oecd-unemployment-rate-g7": {
+    "sha256": "97be89984fa12b18a04e2acbe21bd11fd66be48bfebc95718b00a01074eaf5dc",
+    "changed": "2026-12-05",
+    "rows": 322,
+    "coverage": "2000-01 – 2026-10"
+  },
+  "germany-installed-power-capacity": {
+    "sha256": "2dd443a3bee4566f24fa1598b742ac0b7b7d550c20a32b7b0bd1b767f719fc0c",
+    "changed": "2026-12-05",
+    "rows": 25,
+    "coverage": "2002 – 2026"
   }
 }

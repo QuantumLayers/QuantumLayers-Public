@@ -2,8 +2,8 @@
 
 **Live:** [quantumlayers.com/tools/datasets/](https://quantumlayers.com/tools/datasets/)
 
-Static pages for a curated set of public datasets (World Bank, IMF, NOAA,
-NASA POWER, Open-Meteo). Each page has a chart, key figures, a data
+Static pages for a curated set of public datasets (World Bank, IMF, Eurostat,
+ECB, OECD, US Treasury, Energy-Charts, NOAA, NASA POWER, Open-Meteo). Each page has a chart, key figures, a data
 preview, field definitions, the exact API URL and response path, a CSV
 download, and `schema.org/Dataset` markup so the page is eligible for
 Google Dataset Search.

@@ -410,5 +410,192 @@
     "a": 1
    }
   ]
+ },
+ "eurostat_jsonstat": {
+  "body": {
+   "version": "2.0",
+   "class": "dataset",
+   "id": [
+    "freq",
+    "geo",
+    "time"
+   ],
+   "size": [
+    1,
+    2,
+    3
+   ],
+   "dimension": {
+    "freq": {
+     "category": {
+      "index": {
+       "M": 0
+      }
+     }
+    },
+    "geo": {
+     "category": {
+      "index": {
+       "EA20": 0,
+       "DE": 1
+      }
+     }
+    },
+    "time": {
+     "category": {
+      "index": {
+       "2024-01": 0,
+       "2024-02": 1,
+       "2024-03": 2
+      }
+     }
+    }
+   },
+   "value": {
+    "4": 2.3,
+    "0": 2.8,
+    "1": 2.6,
+    "3": 3.1,
+    "2": 2.4,
+    "5": 2.2
+   }
+  },
+  "path": "",
+  "expectFormat": "jsonstat",
+  "expectRows": 3,
+  "expectHeaders": [
+   "time",
+   "EA20",
+   "DE"
+  ]
+ },
+ "census_header_rows": {
+  "body": [
+   [
+    "NAME",
+    "B01003_001E",
+    "state"
+   ],
+   [
+    "Alabama",
+    "5054253",
+    "01"
+   ],
+   [
+    "Alaska",
+    "733971",
+    "02"
+   ]
+  ],
+  "path": "",
+  "expectFormat": "header_row_arrays",
+  "expectRows": 2,
+  "expectHeaders": [
+   "NAME",
+   "B01003_001E",
+   "state"
+  ]
+ },
+ "energy_charts_parallel": {
+  "body": {
+   "license_info": "CC BY 4.0",
+   "unix_seconds": [
+    1730415600,
+    1730419200,
+    1730422800
+   ],
+   "price": [
+    63.34,
+    60.1,
+    58.9
+   ],
+   "unit": "EUR / MWh",
+   "deprecated": false
+  },
+  "path": "",
+  "expectFormat": "parallel_arrays",
+  "expectRows": 3,
+  "expectHeaders": [
+   "timestamp_utc",
+   "unix_seconds",
+   "price",
+   "license_info",
+   "unit"
+  ]
+ },
+ "energy_charts_named_series": {
+  "body": {
+   "unix_seconds": [
+    1730415600,
+    1730416500
+   ],
+   "production_types": [
+    {
+     "name": "Solar",
+     "data": [
+      0,
+      12.5
+     ]
+    },
+    {
+     "name": "Wind onshore",
+     "data": [
+      9000.1,
+      9100.4
+     ]
+    }
+   ],
+   "deprecated": false
+  },
+  "path": "",
+  "expectFormat": "parallel_arrays",
+  "expectRows": 2,
+  "expectHeaders": [
+   "timestamp_utc",
+   "unix_seconds",
+   "Solar",
+   "Wind onshore"
+  ]
+ },
+ "frankfurter_date_keyed": {
+  "body": {
+   "amount": 1.0,
+   "base": "USD",
+   "rates": {
+    "2024-01-03": {
+     "EUR": 0.9153,
+     "GBP": 0.7896
+    },
+    "2024-01-02": {
+     "EUR": 0.9098,
+     "GBP": 0.7865
+    }
+   }
+  },
+  "path": "rates",
+  "expectFormat": "period_keyed_map",
+  "expectRows": 2,
+  "expectHeaders": [
+   "period",
+   "EUR",
+   "GBP"
+  ]
+ },
+ "record_with_lists_stays_one_row": {
+  "body": {
+   "id": 5,
+   "name": "x",
+   "tags": [
+    "a",
+    "b"
+   ],
+   "aliases": [
+    "c",
+    "d"
+   ]
+  },
+  "path": "",
+  "expectFormat": "single_object",
+  "expectRows": 1
  }
 }
