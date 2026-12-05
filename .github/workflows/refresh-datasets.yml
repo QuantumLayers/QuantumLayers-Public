@@ -44,6 +44,10 @@ jobs:
 
       - name: Build dataset pages
         run: node free-tools/datasets/build.js
+        env:
+          # Datasets whose API needs a key read it from a repository secret;
+          # without it they're skipped and keep their previous page.
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
 
       - name: Commit changes
         run: |

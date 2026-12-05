@@ -3,7 +3,8 @@
 **Live:** [quantumlayers.com/tools/datasets/](https://quantumlayers.com/tools/datasets/)
 
 Static pages for a curated set of public datasets (World Bank, IMF, Eurostat,
-ECB, OECD, US Treasury, Bank of Canada, Energy-Charts, NOAA, NASA POWER, Open-Meteo). Each page has a chart, key figures, a data
+ECB, OECD, US Treasury, US Census, Bank of Canada, Energy-Charts, USGS, NOAA,
+NASA POWER, Open-Meteo). Each page has a chart, key figures, a data
 preview, field definitions, the exact API URL and response path, a CSV
 download, and `schema.org/Dataset` markup so the page is eligible for
 Google Dataset Search.
@@ -43,8 +44,10 @@ Add an entry to [`datasets.json`](./datasets.json):
 | `columns` | `{ "api.field": "csv_column" }` — only these columns are kept, in this order |
 | `fields` | column descriptions (`"*"` = default for all value columns) |
 | `missing_values` | sentinel codes to treat as empty (e.g. `[-999]` for NASA POWER) |
+| `convert` | `{ "api.field": kind }` value conversions before typing: `epoch_ms` (→ `YYYY-MM-DD HH:MM` UTC, USGS) or `dd.mm.yyyy` (→ ISO date, Energy-Charts) |
+| `api_key` | `{ env, placeholder }` for APIs that need a key: the URL keeps the placeholder (shown on the page) and the build swaps in the environment variable. The refresh workflow passes repository secrets of the same name (`CENSUS_API_KEY`); without one the dataset is skipped |
 | `sort` | CSV sort keys |
-| `chart` | `x`; `y` (column, or list of columns for wide data); `series` (long data) with optional `show`/`hide`; `labels`; `unit`; `aggregate` (`month`/`year` for daily data); `x_from`; `mark_today` (projection marker) |
+| `chart` | `x`; `y` (column, or list of columns for wide data); `series` (long data) with optional `show`/`hide`; `labels`; `unit`; `aggregate` (`month`/`year` for daily data) with `aggregate_fn` `count` to chart events per period instead of averages; `x_from`; `mark_today` (projection marker) |
 | `note` | one factual caveat (e.g. "values after … are projections") |
 | `analysis` | `{ title, url, published }` — the matching Analyze This! post |
 
