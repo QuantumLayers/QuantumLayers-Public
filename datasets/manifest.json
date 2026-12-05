@@ -172,5 +172,17 @@
     "changed": "2026-12-05",
     "rows": 322,
     "coverage": "2000-01 – 2026-10"
+  },
+  "usgs-significant-earthquakes": {
+    "sha256": "23453e53e0c3e521b36af4516fb66c6fa48ac6cc3eb3bc9094d6ec970e0f9661",
+    "changed": "2026-12-05",
+    "rows": 4013,
+    "coverage": "2000-01-01 05:58 – 2026-12-05 05:49"
+  },
+  "germany-renewable-share-daily": {
+    "sha256": "55e3863703fb463da4a57c542b523c6a0d5e8f7f016922bb51598a653ba84941",
+    "changed": "2026-12-05",
+    "rows": 365,
+    "coverage": "2025-01-01 – 2025-12-31"
   }
 }
