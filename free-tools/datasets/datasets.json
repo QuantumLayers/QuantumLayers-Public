@@ -1479,6 +1479,160 @@
         "unit": "%"
       },
       "note": "The OECD's Japan series in this dataflow ends in June 2021, so Japan has no values after that. The latest month can be missing for countries that publish later."
+    },
+    {
+      "slug": "usgs-significant-earthquakes",
+      "title": "Earthquakes of magnitude 6 and above worldwide since 2000 (USGS)",
+      "source": "USGS Earthquake Hazards Program",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/search/",
+      "license": "US Government work — public domain",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "attribution": "U.S. Geological Survey, ANSS Comprehensive Earthquake Catalog (ComCat)",
+      "description": "Every earthquake of magnitude 6.0 or greater recorded worldwide since 1 January 2000: time (UTC), magnitude, location, depth, significance, tsunami flag and PAGER alert level, from the USGS catalog.",
+      "keywords": [
+        "earthquake data since 2000",
+        "USGS earthquake catalog CSV",
+        "magnitude 6 earthquakes list",
+        "major earthquakes by year",
+        "global earthquake dataset"
+      ],
+      "api_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2000-01-01&minmagnitude=6&orderby=time-asc",
+      "response_path": "features",
+      "template": "USGS Earthquakes → Significant earthquakes M6+ (2020–2024)",
+      "columns": {
+        "properties.time": "time_utc",
+        "properties.mag": "magnitude",
+        "properties.magType": "magnitude_type",
+        "properties.place": "place",
+        "geometry.coordinates.1": "latitude",
+        "geometry.coordinates.0": "longitude",
+        "geometry.coordinates.2": "depth_km",
+        "properties.sig": "significance",
+        "properties.tsunami": "tsunami_flag",
+        "properties.alert": "pager_alert",
+        "id": "event_id"
+      },
+      "convert": {
+        "properties.time": "epoch_ms"
+      },
+      "fields": {
+        "time_utc": "Origin time, UTC",
+        "magnitude": "Preferred magnitude",
+        "magnitude_type": "Magnitude type (mww = moment magnitude, …)",
+        "place": "Nearest named place (USGS description)",
+        "latitude": "Epicentre latitude, decimal degrees",
+        "longitude": "Epicentre longitude, decimal degrees",
+        "depth_km": "Hypocentre depth, km",
+        "significance": "USGS significance score (0–1000+; magnitude, felt reports and impact)",
+        "tsunami_flag": "1 if the event is in a region covered by tsunami warning centres (not proof that a tsunami occurred)",
+        "pager_alert": "PAGER alert level for estimated impact (green, yellow, orange, red), when issued",
+        "event_id": "USGS event ID"
+      },
+      "sort": [
+        "time_utc"
+      ],
+      "chart": {
+        "x": "time_utc",
+        "y": [
+          "magnitude"
+        ],
+        "aggregate": "year",
+        "aggregate_fn": "count",
+        "labels": {
+          "magnitude": "Earthquakes M6+"
+        }
+      },
+      "note": "The chart and key figures count events per calendar year; the current year is partial. Magnitudes are revised as USGS reviews events."
+    },
+    {
+      "slug": "germany-renewable-share-daily",
+      "title": "Renewable share of electricity load in Germany, daily, 2025 (Energy-Charts)",
+      "source": "Energy-Charts (Fraunhofer ISE)",
+      "source_url": "https://www.energy-charts.info/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Energy-Charts (Fraunhofer ISE), renewable share of public net load",
+      "description": "Daily average share of renewable sources in Germany's public net electricity load (%) for every day of 2025.",
+      "keywords": [
+        "Germany renewable share daily",
+        "German renewable electricity percentage",
+        "Energiewende data 2025",
+        "renewable share of load Germany CSV",
+        "Energy-Charts renewable share"
+      ],
+      "api_url": "https://api.energy-charts.info/ren_share_daily_avg?country=de&year=2025",
+      "response_path": "",
+      "template": "Energy-Charts → Renewable share of load, daily average — Germany",
+      "columns": {
+        "days": "date",
+        "data": "renewable_share_pct"
+      },
+      "convert": {
+        "days": "dd.mm.yyyy"
+      },
+      "fields": {
+        "date": "Day",
+        "renewable_share_pct": "Renewable generation as a share of public net load, daily average, %"
+      },
+      "sort": [
+        "date"
+      ],
+      "chart": {
+        "x": "date",
+        "y": [
+          "renewable_share_pct"
+        ],
+        "unit": "%",
+        "aggregate": "month",
+        "labels": {
+          "renewable_share_pct": "Renewable share"
+        }
+      }
+    },
+    {
+      "slug": "us-monthly-retail-sales",
+      "title": "US retail and food services sales, monthly since 2000 (Census Bureau)",
+      "source": "US Census Bureau",
+      "source_url": "https://www.census.gov/retail/index.html",
+      "license": "US Government work — public domain",
+      "license_url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "attribution": "U.S. Census Bureau, Advance Monthly Retail Trade Survey (MARTS), category 44X72",
+      "description": "Total US retail and food services sales each month since 2000, seasonally adjusted, in millions of US dollars, from the Census Bureau's Monthly Retail Trade Survey.",
+      "keywords": [
+        "US retail sales monthly data",
+        "Census retail sales CSV",
+        "retail and food services sales history",
+        "MARTS data",
+        "US consumer spending retail"
+      ],
+      "api_url": "https://api.census.gov/data/timeseries/eits/marts?get=cell_value,error_data&for=us:*&time=from+2000&category_code=44X72&data_type_code=SM&seasonally_adj=yes&key=YOUR_CENSUS_API_KEY",
+      "api_key": {
+        "env": "CENSUS_API_KEY",
+        "placeholder": "YOUR_CENSUS_API_KEY"
+      },
+      "response_path": "",
+      "columns": {
+        "time": "month",
+        "cell_value": "retail_food_services_sales_musd"
+      },
+      "fields": {
+        "month": "Reference month (YYYY-MM)",
+        "retail_food_services_sales_musd": "Retail trade and food services sales, total, seasonally adjusted, millions of US$"
+      },
+      "sort": [
+        "month"
+      ],
+      "chart": {
+        "x": "month",
+        "y": [
+          "retail_food_services_sales_musd"
+        ],
+        "unit": "US$ million",
+        "labels": {
+          "retail_food_services_sales_musd": "Retail & food services sales"
+        }
+      },
+      "note": "Recent months are advance estimates and are revised in later releases. The Census API needs a free key; replace YOUR_CENSUS_API_KEY in the URL with yours."
     }
   ]
 }

@@ -44,7 +44,7 @@ const QL_ORG = { '@type': 'Organization', name: 'QuantumLayers', url: 'https://q
 const CATALOG_REF = {
   '@type': 'DataCatalog',
   name: 'QuantumLayers public datasets',
-  description: 'Curated economic, energy, weather and climate datasets from official public APIs (World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Bank of Canada, Energy-Charts, NOAA, NASA POWER, Open-Meteo), each with a chart, field definitions, the API URL and a CSV download.',
+  description: 'Curated economic, energy, weather and climate datasets from official public APIs (World Bank, IMF, Eurostat, ECB, OECD, US Treasury, US Census, Bank of Canada, Energy-Charts, USGS, NOAA, NASA POWER, Open-Meteo), each with a chart, field definitions, the API URL and a CSV download.',
   url: `${SITE}/datasets/`,
 };
 
@@ -101,10 +101,18 @@ async function fetchBody(ds) {
     if (!fs.existsSync(f)) throw new Error('no fixture ' + f);
     return fs.readFileSync(f, 'utf8');
   }
+  // An API key goes in the URL as a placeholder (shown on the page as is);
+  // the real key comes from an environment variable / repository secret.
+  let fetchUrl = ds.api_url;
+  if (ds.api_key) {
+    const key = process.env[ds.api_key.env];
+    if (!key) throw new Error(`needs the ${ds.api_key.env} environment variable (API key)`);
+    fetchUrl = fetchUrl.split(ds.api_key.placeholder).join(encodeURIComponent(key));
+  }
   let lastErr;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(ds.api_url, {
+      const res = await fetch(fetchUrl, {
         headers: { Accept: 'application/json, application/xml;q=0.9, */*;q=0.5', 'User-Agent': 'quantumlayers-public-datasets/1.0 (+https://quantumlayers.com/tools/datasets/)' },
         signal: AbortSignal.timeout(90000),
       });
@@ -122,14 +130,25 @@ async function fetchBody(ds) {
 // ---------------------------------------------------------------------
 // table shaping
 // ---------------------------------------------------------------------
+/** Optional per-column conversions (registry "convert": { "api.field": kind }). */
+const CONVERT = {
+  // 1700000000000 -> "2023-11-14 22:13" (UTC)
+  epoch_ms: (v) => (v === null || v === '' || !Number.isFinite(Number(v)) ? null : new Date(Number(v)).toISOString().slice(0, 16).replace('T', ' ')),
+  // "31.12.2024" -> "2024-12-31"
+  'dd.mm.yyyy': (v) => { const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(v).trim()); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : v; },
+};
+
 function shape(ds, parsed) {
   const map = ds.columns;
+  const conv = ds.convert || {};
+  for (const kind of Object.values(conv)) if (!CONVERT[kind]) throw new Error('unknown convert kind ' + kind);
   const outCols = Object.values(map);
   const missing = new Set((ds.missing_values || []).map(Number));
   let rows = parsed.rows.map((r) => {
     const o = {};
     for (const [src, dst] of Object.entries(map)) {
       let v = r[src];
+      if (conv[src] && v !== undefined) v = CONVERT[conv[src]](v);
       if (typeof v === 'string') v = v.trim();
       o[dst] = v === undefined || v === '' ? null : v;
     }
@@ -202,9 +221,14 @@ function seriesOf(ds, t) {
   return { series: out, total: out.length, unit: ch.unit };
 }
 
-function factsRows(sr) {
+function factsRows(sr, ch) {
   return sr.series.map((s) => {
     if (!s.points.length) return null;
+    if (ch && ch.aggregate_fn === 'count') {
+      // Key figures describe what the chart shows: counts per period.
+      const pts = aggregate(s.points, ch.aggregate, 'count').map((p) => ({ xv: p.label, y: p.y }));
+      s = { ...s, points: pts };
+    }
     let mn = s.points[0], mx = s.points[0];
     for (const p of s.points) { if (p.y < mn.y) mn = p; if (p.y > mx.y) mx = p; }
     const last = s.points.reduce((a, p) => (String(p.xv) > String(a.xv) ? p : a), s.points[0]);
@@ -216,7 +240,8 @@ function factsRows(sr) {
 // ---------------------------------------------------------------------
 // chart: static inline SVG + a small hover layer
 // ---------------------------------------------------------------------
-function aggregate(points, mode) {
+/** Group points by month or year: mean of y, or the number of points (fn "count"). */
+function aggregate(points, mode, fn) {
   if (!mode) return points.map((p) => ({ x: toX(p.xv), label: String(p.xv), y: p.y }));
   const len = mode === 'year' ? 4 : 7;
   const groups = new Map();
@@ -225,7 +250,7 @@ function aggregate(points, mode) {
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(p.y);
   }
-  return [...groups.entries()].sort().map(([k, ys]) => ({ x: toX(k), label: k, y: ys.reduce((a, b) => a + b, 0) / ys.length }));
+  return [...groups.entries()].sort().map(([k, ys]) => ({ x: toX(k), label: k, y: fn === 'count' ? ys.length : ys.reduce((a, b) => a + b, 0) / ys.length }));
 }
 
 function niceTicks(lo, hi, n) {
@@ -240,7 +265,7 @@ function niceTicks(lo, hi, n) {
 
 function chartSVG(ds, sr) {
   const ch = ds.chart;
-  let series = sr.series.map((s, i) => ({ ...s, idx: i, pts: aggregate(s.points, ch.aggregate) }));
+  let series = sr.series.map((s, i) => ({ ...s, idx: i, pts: aggregate(s.points, ch.aggregate, ch.aggregate_fn) }));
   // Few series get direct labels in a right-hand gutter (never on the lines).
   const direct = series.length <= 4;
   const gutter = direct ? Math.min(150, 14 + 6.6 * Math.max(...series.map((s) => s.name.length))) : 16;
@@ -302,7 +327,8 @@ function chartSVG(ds, sr) {
     unit: sr.unit || '', x0, x1, y0, y1, W, H, L, R, T, B,
     series: series.map((s) => ({ n: s.name, i: s.idx, p: s.pts.map((p) => [+p.x.toFixed(4), p.label, +p.y.toPrecision(6)]) })),
   };
-  const what = ch.aggregate ? ` (${ch.aggregate === 'month' ? 'monthly' : 'yearly'} averages)` : '';
+  const per = ch.aggregate === 'month' ? 'month' : 'year';
+  const what = !ch.aggregate ? '' : ch.aggregate_fn === 'count' ? ` (number per ${per})` : ` (${ch.aggregate === 'month' ? 'monthly' : 'yearly'} averages)`;
   return `
   <figure class="chart">
     ${legend}
@@ -344,14 +370,14 @@ function seriesCSS() {
 function datasetPage(ds, t, sr, meta) {
   const url = `${SITE}/datasets/${ds.slug}/`;
   const csvName = `${ds.slug}.csv`;
-  const facts = factsRows(sr);
+  const facts = factsRows(sr, ds.chart);
   const xs = t.rows.map((r) => r[ds.chart.x]).filter((v) => v !== null).map(String).sort();
   const coverage = xs.length ? `${xs[0]} – ${xs[xs.length - 1]}` : '—';
   const preview = t.rows.length <= 60 ? t.rows : t.rows.slice(0, 30);
   const numeric = (c) => t.types[c] === 'integer' || t.types[c] === 'float';
   const fieldDesc = (c) => (ds.fields && (ds.fields[c] || ds.fields['*'])) || '';
   const testerHash = new URLSearchParams({ url: ds.api_url, path: ds.response_path || '' }).toString();
-  const others = REGISTRY.filter((d) => d.slug !== ds.slug && d.source === ds.source).slice(0, 6);
+  const others = REGISTRY.filter((d) => d.slug !== ds.slug && d.source === ds.source && manifest[d.slug]).slice(0, 6);
   const analysis = ds.analysis && ds.analysis.published
     ? `<aside class="analysis"><span class="kind-tag">KIND · ANALYSIS</span><p><b>What does this data show?</b> Trends, breaks and forecasts are covered in <a href="${esc(ds.analysis.url)}">${esc(ds.analysis.title)}</a>.</p></aside>`
     : '';
@@ -506,7 +532,7 @@ function hubPage(entries) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Free public datasets — economic, weather & climate data as CSV | QuantumLayers</title>
-<meta name="description" content="Free public datasets from the World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Bank of Canada, Energy-Charts, NOAA, NASA and Open-Meteo: GDP, inflation, unemployment, exchange and interest rates, national debt, electricity, weather and solar data — each with a chart, field definitions, the API URL and a CSV download." />
+<meta name="description" content="Free public datasets from the World Bank, IMF, Eurostat, ECB, OECD, US Treasury, US Census, Bank of Canada, Energy-Charts, USGS, NOAA, NASA and Open-Meteo: GDP, inflation, unemployment, exchange and interest rates, national debt, electricity, weather and solar data — each with a chart, field definitions, the API URL and a CSV download." />
 <link rel="canonical" href="${SITE}/datasets/" />
 ${SHARED_HEAD}
 <link rel="stylesheet" href="datasets.css" />
