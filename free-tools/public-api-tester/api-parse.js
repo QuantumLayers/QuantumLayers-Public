@@ -7,6 +7,10 @@
  *
  *   ql_parse_api_response_body()        -> parseApiResponse()
  *   ql_convert_sdmx_json_to_rows()      -> sdmxToRows()
+ *   ql_convert_jsonstat_to_rows()       -> jsonStatToRows()
+ *   ql_shape_dimensional_rows()         -> shapeDimensionalRows()
+ *   ql_convert_header_row_arrays_to_rows -> headerRowArraysToRows()
+ *   ql_convert_parallel_arrays_to_rows  -> parallelArraysToRows()
  *   ql_resolve_response_path()          -> resolvePath()
  *   ql_convert_period_keyed_map_to_rows -> periodKeyedMapToRows()
  *   ql_detect_json_format()             -> detectJsonFormat()
@@ -150,6 +154,14 @@
 
     var allIds = seriesDims.map(function (d) { return d.id; }).concat(obsDims.map(function (d) { return d.id; }));
     var timeId = allIds.indexOf('TIME_PERIOD') >= 0 ? 'TIME_PERIOD' : (obsDims.length ? obsDims[obsDims.length - 1].id : null);
+    return shapeDimensionalRows(long, allIds, timeId);
+  }
+
+  /**
+   * ql_shape_dimensional_rows(): long rows (a column per dimension + value)
+   * -> wide (one column per value of the single varying dimension) or long.
+   */
+  function shapeDimensionalRows(long, allIds, timeId) {
     long.forEach(function (r) { if (timeId !== null && r[timeId] != null) r[timeId] = normalizeSdmxPeriod(r[timeId]); });
 
     var varying = [];
@@ -180,6 +192,66 @@
       cols.forEach(function (c) { row[c] = byTime[t][c] !== undefined ? byTime[t][c] : null; });
       return row;
     });
+  }
+
+  // ---------------------------------------------------------------------
+  // JSON-stat 2.0 (Eurostat, Nordic statistics offices)
+  // ---------------------------------------------------------------------
+
+  function jsonStatToRows(doc) {
+    if (!isAssoc(doc)) return null;
+    if (!has(doc, 'id') && !has(doc, 'class') && Object.keys(doc).length === 1) {
+      var only = first(doc);
+      if (isArr(only) && isset(only, 'dimension') && isset(only, 'value')) doc = only;
+    }
+    if (!isset(doc, 'dimension') || !isset(doc, 'value') || !isArr(doc.dimension) || !isArr(doc.value)) return null;
+    var ids = isset(doc, 'id') ? doc.id : (doc.dimension.id != null ? doc.dimension.id : null);
+    var sizes = isset(doc, 'size') ? doc.size : (doc.dimension.size != null ? doc.dimension.size : null);
+    if (!isArr(ids) || !isArr(sizes)) return null;
+    ids = valuesOf(ids).map(String); sizes = valuesOf(sizes);
+    if (ids.length !== sizes.length || !ids.length) return null;
+
+    var codes = [];
+    for (var d = 0; d < ids.length; d++) {
+      var cat = (doc.dimension[ids[d]] && doc.dimension[ids[d]].category) || {};
+      var index = cat.index, list = [];
+      if (isAssoc(index)) {
+        Object.keys(index).forEach(function (code) { list[parseInt(index[code], 10)] = code; });
+      } else if (isArr(index)) {
+        list = valuesOf(index).map(String);
+      } else {
+        list = isArr(cat.label) ? Object.keys(cat.label) : [];
+      }
+      if (list.length !== parseInt(sizes[d], 10)) return null;
+      codes.push(list);
+    }
+
+    var timeId = null;
+    var role = (doc.role && doc.role.time) || (doc.dimension.role && doc.dimension.role.time);
+    if (isArr(role) && sizeOf(role)) timeId = String(first(role));
+    else {
+      var cands = ['time', 'TIME_PERIOD', 'Tid', 'TIME', 'year', 'Year'];
+      for (var c = 0; c < cands.length; c++) if (ids.indexOf(cands[c]) >= 0) { timeId = cands[c]; break; }
+    }
+
+    var long = [];
+    keysOf(doc.value).forEach(function (k) {
+      var value = doc.value[k];
+      if (value === null || value === undefined || value === '' || value === ':') return;
+      var flat = parseInt(k, 10), parts = {};
+      for (var d2 = ids.length - 1; d2 >= 0; d2--) {
+        var size = Math.max(1, parseInt(sizes[d2], 10) || 0);
+        var code = codes[d2][flat % size];
+        parts[ids[d2]] = code !== undefined ? code : '';
+        flat = Math.floor(flat / size);
+      }
+      var row = {};
+      ids.forEach(function (id) { row[id] = parts[id]; });
+      row.value = value;
+      long.push(row);
+    });
+    if (!long.length) return [];
+    return shapeDimensionalRows(long, ids, timeId);
   }
 
   // ---------------------------------------------------------------------
@@ -215,6 +287,15 @@
     if (!isAssoc(node)) return null;
     if (isPeriodMap(node)) {
       return Object.keys(node).map(function (p) { return { period: normalizePeriodKey(p), value: node[p] }; });
+    }
+    // Records keyed by date: {"2024-01-02": {"EUR": 0.91}, ...} (Frankfurter, Alpha Vantage).
+    var dateKeyed = Object.keys(node).every(function (k) {
+      var v = node[k];
+      return /^\d{4}(-\d{2}(-\d{2}([ T]\d{2}:\d{2}(:\d{2})?)?)?)?$/.test(k) && isAssoc(v) &&
+        valuesOf(v).every(function (f) { return !isObj(f); });
+    });
+    if (dateKeyed) {
+      return Object.keys(node).sort().map(function (p) { return Object.assign({ period: p }, node[p]); });
     }
     var names = Object.keys(node);
     for (var i = 0; i < names.length; i++) if (!isPeriodMap(node[names[i]])) return null;
@@ -297,6 +378,81 @@
     return simple > 0 && simple >= complex * 2;
   }
 
+  /** ql_convert_header_row_arrays_to_rows(): [["a","b"],[1,2]] -> rows (US Census). */
+  function headerRowArraysToRows(data) {
+    if (!Array.isArray(data) || data.length < 2) return null;
+    var header = data[0];
+    if (!Array.isArray(header) || !header.length) return null;
+    if (!header.every(function (h) { return typeof h === 'string' && h.trim() !== ''; })) return null;
+    if (new Set(header).size !== header.length) return null;
+    var rows = [];
+    for (var i = 1; i < data.length; i++) {
+      var r = data[i];
+      if (!Array.isArray(r) || r.length !== header.length || r.some(isObj)) return null;
+      var o = {};
+      header.forEach(function (h, k) { o[h] = r[k]; });
+      rows.push(o);
+    }
+    return rows;
+  }
+
+  function isNumericLike(x) {
+    return typeof x === 'number' || (typeof x === 'string' && /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/.test(x));
+  }
+
+  /**
+   * ql_convert_parallel_arrays_to_rows(): {"unix_seconds": [...], "price": [...],
+   * "unit": "EUR / MWh"} and lists of {name, data} series (Energy-Charts).
+   */
+  function parallelArraysToRows(data) {
+    if (!isAssoc(data)) return null;
+    function scalarList(v) { return Array.isArray(v) && v.length > 0 && !v.some(isObj); }
+    var columns = {}, order = [], meta = {};
+    var ks = Object.keys(data);
+    for (var i = 0; i < ks.length; i++) {
+      var key = ks[i], value = data[key];
+      if (!isObj(value)) {
+        if (typeof value === 'string' || typeof value === 'number') meta[key] = value;
+        continue;
+      }
+      if (scalarList(value)) { if (!has(columns, key)) order.push(key); columns[key] = value; continue; }
+      if (Array.isArray(value) && value.length) {
+        for (var j = 0; j < value.length; j++) {
+          var sr = value[j];
+          if (!isAssoc(sr) || !isset(sr, 'name') || isObj(sr.name) || !isset(sr, 'data') || !scalarList(sr.data)) return null;
+        }
+        value.forEach(function (sr2) {
+          var n = String(sr2.name);
+          if (!has(columns, n)) { order.push(n); columns[n] = sr2.data; }
+        });
+        continue;
+      }
+      return null;
+    }
+    if (order.length < 2) return null;
+    var len = columns[order[0]].length;
+    if (!order.every(function (c) { return columns[c].length === len; }) || len < 2) return null;
+    var hasNumeric = order.some(function (c) {
+      var nn = columns[c].filter(function (x) { return x !== null; });
+      return nn.length > 0 && nn.every(isNumericLike);
+    });
+    if (!hasNumeric) return null;
+    var rows = [];
+    for (var r = 0; r < len; r++) {
+      var row = {};
+      order.forEach(function (c) {
+        var v = columns[c][r];
+        if (c === 'unix_seconds' && isNumericLike(v)) {
+          row.timestamp_utc = new Date(parseInt(v, 10) * 1000).toISOString().slice(0, 16).replace('T', ' ');
+        }
+        row[c] = v;
+      });
+      Object.keys(meta).forEach(function (m) { if (!has(row, m)) row[m] = meta[m]; });
+      rows.push(row);
+    }
+    return rows;
+  }
+
   var COMMON_DATA_KEYS = ['data', 'results', 'items', 'records', 'rows', 'entries', 'content', 'payload'];
   var PAGINATION_KEYS = ['response', 'result', 'body', 'output'];
 
@@ -305,6 +461,8 @@
     if (nonEmptyArr(data) && !isAssoc(data)) {
       var f = first(data);
       if (isAssoc(f)) return { format: 'direct_array', rows: valuesOf(data), subpath: '' };
+      var hr = headerRowArraysToRows(data);
+      if (hr !== null) return { format: 'header_row_arrays', rows: hr, subpath: '' };
     }
     if (isAssoc(data)) {
       if (nonEmptyArr(data.rows) && (isset(data, 'dimensionHeaders') || isset(data, 'metricHeaders'))) {
@@ -336,6 +494,8 @@
           if (!nested.error) return { format: 'nested_' + pk + '_' + nested.format, rows: nested.rows, subpath: joinPath(pk, nested.subpath) };
         }
       }
+      var par = parallelArraysToRows(data);
+      if (par !== null) return { format: 'parallel_arrays', rows: par, subpath: '' };
       if (looksLikeDataRow(data)) return { format: 'single_object', rows: [data], subpath: '' };
     }
     return { error: 'Unable to detect tabular format' };
@@ -480,6 +640,11 @@
         if (!sdmx.length) return { ok: false, kind: kind, error: 'SDMX: response contained no observations', data: data };
         return done('sdmx_json', sdmx, '');
       }
+      var jstat = jsonStatToRows(data);
+      if (jstat !== null) {
+        if (!jstat.length) return { ok: false, kind: kind, error: 'JSON-stat: response contained no observations', data: data };
+        return done('jsonstat', jstat, '');
+      }
     }
 
     var node = data, pathMissing = false, base = '';
@@ -561,6 +726,9 @@
     detectJsonFormat: detectJsonFormat,
     periodKeyedMapToRows: periodKeyedMapToRows,
     sdmxToRows: sdmxToRows,
+    jsonStatToRows: jsonStatToRows,
+    headerRowArraysToRows: headerRowArraysToRows,
+    parallelArraysToRows: parallelArraysToRows,
     normalizePeriodKey: normalizePeriodKey,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

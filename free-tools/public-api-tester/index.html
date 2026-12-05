@@ -264,6 +264,12 @@ const PRESETS = [
   { name: "NOAA · weather alerts (CA)", url: "https://api.weather.gov/alerts/active?area=CA", path: "features" },
   { name: "NOAA · 7-day forecast (NYC)", url: "https://api.weather.gov/gridpoints/OKX/33,35/forecast", path: "properties.periods" },
   { name: "NOAA · daily observations", url: "https://www.ncei.noaa.gov/access/services/data/v1?format=json&units=metric&includeStationName=true&stations=USW00094728&dataset=daily-summaries&dataTypes=TMAX,TMIN,PRCP&startDate=2024-01-01&endDate=2024-12-31", path: "" },
+  { name: "Eurostat · HICP inflation (JSON-stat)", url: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EA&geo=DE&geo=FR&geo=IT&geo=ES&coicop18=TOTAL&unit=RCH_A&sinceTimePeriod=2018-01", path: "" },
+  { name: "ECB · euro FX rates (SDMX)", url: "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+GBP+JPY+CHF+CNY.EUR.SP00.A?format=jsondata&startPeriod=2024-01-01", path: "" },
+  { name: "OECD · G7 unemployment (SDMX)", url: "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/USA+DEU+FRA+GBR+JPN+CAN+ITA.UNE_LF_M...Y._T.Y_GE15..M?startPeriod=2015-01&format=jsondata&dimensionAtObservation=AllDimensions", path: "" },
+  { name: "US Treasury · debt to the penny", url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=1000", path: "data" },
+  { name: "USGS · earthquakes M4.5+ (30 days)", url: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson", path: "features" },
+  { name: "Bank of Canada · policy rate", url: "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2015-01-01", path: "observations" },
   { name: "FRED · unemployment", url: "https://api.stlouisfed.org/fred/series/observations?api_key=YOUR_FRED_API_KEY&file_type=json&series_id=UNRATE", path: "observations", key: true },
   { name: "OpenWeather · 5-day forecast", url: "https://api.openweathermap.org/data/2.5/forecast?q=London,GB&units=metric&appid=YOUR_OPENWEATHER_API_KEY", path: "list", key: true },
 ];

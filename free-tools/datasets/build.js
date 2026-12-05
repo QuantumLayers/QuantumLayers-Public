@@ -44,7 +44,7 @@ const QL_ORG = { '@type': 'Organization', name: 'QuantumLayers', url: 'https://q
 const CATALOG_REF = {
   '@type': 'DataCatalog',
   name: 'QuantumLayers public datasets',
-  description: 'Curated economic, weather and climate datasets from official public APIs (World Bank, IMF, NOAA, NASA POWER, Open-Meteo), each with a chart, field definitions, the API URL and a CSV download.',
+  description: 'Curated economic, energy, weather and climate datasets from official public APIs (World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Bank of Canada, Energy-Charts, NOAA, NASA POWER, Open-Meteo), each with a chart, field definitions, the API URL and a CSV download.',
   url: `${SITE}/datasets/`,
 };
 
@@ -83,8 +83,10 @@ function fmt(v, unit) {
   return s + ' ' + unit;
 }
 
-/** "2024" | "2024-03" | "2024-03-15" | "2024-03-15 10:00" -> fractional year. */
+/** "2024" | "2024-03" | "2024-03-15" | "2024-03-15 10:00" | "2024-Q2" | "2024-S1" -> fractional year. */
 function toX(v) {
+  const q = /^(\d{4})-?([QS])([1-4])$/i.exec(String(v));
+  if (q) { const parts = q[2].toUpperCase() === 'Q' ? 4 : 2; return +q[1] + (+q[3] - 0.5) / parts; }
   const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(v));
   if (!m) return NaN;
   const y = +m[1], mo = m[2] ? +m[2] - 1 : 0, d = m[3] ? +m[3] - 1 : 0;
@@ -260,7 +262,21 @@ function chartSVG(ds, sr) {
   for (let v = Math.ceil(x0 / xstep) * xstep; v <= x1; v += xstep) xt.push(v);
   let g = '';
   for (const v of yt) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}"/><text class="tick" x="${L - 8}" y="${(sy(v) + 3.5).toFixed(1)}" text-anchor="end">${esc(fmt(v, sr.unit === 'US$' ? 'US$' : ''))}</text>`;
-  for (const v of xt) g += `<text class="tick" x="${sx(v).toFixed(1)}" y="${H - 10}" text-anchor="middle">${v}</text>`;
+  if (span < 2) {
+    // Under two years: month ticks (every month up to a year, else every other one).
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const every = span > 1.1 ? 2 : 1;
+    // Labels sit mid-month, where monthly values are plotted (see toX()).
+    for (let k = Math.floor(x0 * 12); (k + 0.5) / 12 <= x1; k++) {
+      const xm = (k + 0.5) / 12;
+      const m = ((k % 12) + 12) % 12;
+      if (xm < x0 || m % every) continue;
+      const label = m === 0 ? `Jan ${Math.floor(k / 12)}` : MONTHS[m];
+      g += `<text class="tick" x="${sx(xm).toFixed(1)}" y="${H - 10}" text-anchor="middle">${label}</text>`;
+    }
+  } else {
+    for (const v of xt) g += `<text class="tick" x="${sx(v).toFixed(1)}" y="${H - 10}" text-anchor="middle">${v}</text>`;
+  }
   g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
   if (y0 < 0 && y1 > 0) g += `<line class="zero" x1="${L}" x2="${W - R}" y1="${sy(0).toFixed(1)}" y2="${sy(0).toFixed(1)}"/>`;
   if (ch.mark_today) {
@@ -490,7 +506,7 @@ function hubPage(entries) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Free public datasets — economic, weather & climate data as CSV | QuantumLayers</title>
-<meta name="description" content="Free public datasets from the World Bank, IMF, NOAA, NASA and Open-Meteo: GDP, inflation, population, life expectancy, weather and solar data — each with a chart, field definitions, the API URL and a CSV download." />
+<meta name="description" content="Free public datasets from the World Bank, IMF, Eurostat, ECB, OECD, US Treasury, Bank of Canada, Energy-Charts, NOAA, NASA and Open-Meteo: GDP, inflation, unemployment, exchange and interest rates, national debt, electricity, weather and solar data — each with a chart, field definitions, the API URL and a CSV download." />
 <link rel="canonical" href="${SITE}/datasets/" />
 ${SHARED_HEAD}
 <link rel="stylesheet" href="datasets.css" />
@@ -502,7 +518,7 @@ ${SHARED_HEAD}
 ${topLinks('../', 'datasets-hub')}  <nav class="crumbs"><a href="../">Free data tools</a> / Public datasets</nav>
   <header class="hero">
     <h1>Free public datasets</h1>
-    <p class="lede">Curated economic, weather and climate datasets from official public APIs, each with a chart, key figures, field definitions, the exact API URL, and a CSV download. Rebuilt from the source every week.</p>
+    <p class="lede">Curated economic, energy, weather and climate datasets from official public APIs, each with a chart, key figures, field definitions, the exact API URL, and a CSV download. Rebuilt from the source every week.</p>
   </header>
   ${[...bySource.entries()].map(([src, list]) => `
   <section class="panel">

@@ -10,10 +10,11 @@
 Paste a JSON or XML API URL (or a saved response body) and see it as a
 table: which node of the response holds the rows, every column's type, a
 data-quality checklist, a readiness score, a CSV/JSON export, and the
-exact URL + response path to connect it as a live REST dataset. Eleven
-presets cover the keyless public datasets in QuantumLayers' built-in
-templates (World Bank, IMF SDMX, Open-Meteo, NASA POWER, NOAA), plus two
-that need a free key (FRED, OpenWeather).
+exact URL + response path to connect it as a live REST dataset. Seventeen
+presets cover keyless public datasets in QuantumLayers' built-in
+templates (World Bank, IMF SDMX, Eurostat JSON-stat, ECB, OECD, US Treasury,
+USGS, Bank of Canada, Open-Meteo, NASA POWER, NOAA), plus two that need a
+free key (FRED, OpenWeather).
 
 ## How it works
 
@@ -22,8 +23,10 @@ no sign-in and no QL call. The browser fetches the URL directly, then:
 
 - **Row detection** — [`api-parse.js`](./api-parse.js) is a line-by-line
   port of QuantumLayers' server-side REST parser
-  (`ql_parse_api_response_body()` and friends): SDMX-JSON, period-keyed
-  maps (NASA POWER, IMF DataMapper), GA4 reports, `{data|results|items…}`
+  (`ql_parse_api_response_body()` and friends): SDMX-JSON, JSON-stat
+  (Eurostat), period-keyed maps (NASA POWER, IMF DataMapper) and
+  date-keyed records (Frankfurter, Alpha Vantage), header-row arrays
+  (US Census), parallel arrays (Energy-Charts), GA4 reports, `{data|results|items…}`
   wrappers, `columns`+`data`, pure columnar arrays (Open-Meteo), nested
   `response.data`, generic XML. Rows are flattened with dots exactly like
   `ql_flatten_row()`. It was checked for identical output against QL's own
