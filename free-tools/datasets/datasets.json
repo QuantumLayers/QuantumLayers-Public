@@ -1498,7 +1498,7 @@
       ],
       "api_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2000-01-01&minmagnitude=6&orderby=time-asc",
       "response_path": "features",
-      "template": "USGS Earthquakes → Significant earthquakes M6+ (2020–2024)",
+      "template": "USGS Earthquakes → Significant earthquakes M6+ (since 2000)",
       "columns": {
         "properties.time": "time_utc",
         "properties.mag": "magnitude",
