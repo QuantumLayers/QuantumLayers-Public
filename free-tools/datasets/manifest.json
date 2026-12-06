@@ -96,10 +96,10 @@
     "coverage": "1999-01-04 – 2026-12-04"
   },
   "ecb-key-interest-rates": {
-    "sha256": "75bc92a63fc6fc90bd8b7f221ca62e07e475ee3673d31ddf4b73b661b3dbcdb4",
-    "changed": "2026-12-05",
-    "rows": 10201,
-    "coverage": "1999-01-01 – 2026-12-05"
+    "sha256": "0846e8eebb6add5281e731a28aa36fed1db9128f6af683298752bbb51922e3c8",
+    "changed": "2026-12-06",
+    "rows": 10202,
+    "coverage": "1999-01-01 – 2026-12-06"
   },
   "us-treasury-debt-to-the-penny": {
     "sha256": "862a279e70dffc4c70e6dea6a63a9ed5a96fceb644cac0dd986e71f2870d5184",
