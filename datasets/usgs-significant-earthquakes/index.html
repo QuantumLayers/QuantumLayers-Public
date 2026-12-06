@@ -100,7 +100,7 @@
       <dt>API URL</dt><dd><code>https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&amp;starttime=2000-01-01&amp;minmagnitude=6&amp;orderby=time-asc</code></dd>
       <dt>Response path</dt><dd><code>features</code></dd>
       <dt>Columns</dt><dd>Renamed from the API’s fields: <code>properties.time</code> → <code>time_utc</code>, <code>properties.mag</code> → <code>magnitude</code>, <code>properties.magType</code> → <code>magnitude_type</code>, <code>properties.place</code> → <code>place</code>, <code>geometry.coordinates.1</code> → <code>latitude</code>, <code>geometry.coordinates.0</code> → <code>longitude</code>, <code>geometry.coordinates.2</code> → <code>depth_km</code>, <code>properties.sig</code> → <code>significance</code>, <code>properties.tsunami</code> → <code>tsunami_flag</code>, <code>properties.alert</code> → <code>pager_alert</code>, <code>id</code> → <code>event_id</code>.</dd>
-      <dt>QuantumLayers template</dt><dd>USGS Earthquakes → Significant earthquakes M6+ (2020–2024)</dd>
+      <dt>QuantumLayers template</dt><dd>USGS Earthquakes → Significant earthquakes M6+ (since 2000)</dd>
     </dl>
     <p class="sub" style="margin-top:12px">This page is rebuilt from the API weekly; “data last changed” moves only when the numbers do.</p>
   </section>
@@ -108,7 +108,7 @@
   <section class="cta">
     <p class="eyebrow">a snapshot vs. a live dataset</p>
     <h2>Keep this dataset updated automatically.</h2>
-    <p>Connect the same API in QuantumLayers (template: USGS Earthquakes → Significant earthquakes M6+ (2020–2024)) and it re-syncs on a schedule, alongside your own data — with charts, statistics, forecasts and alerts when something changes.</p>
+    <p>Connect the same API in QuantumLayers (template: USGS Earthquakes → Significant earthquakes M6+ (since 2000)) and it re-syncs on a schedule, alongside your own data — with charts, statistics, forecasts and alerts when something changes.</p>
     <a class="btn" href="https://quantumlayers.com/ql-register?utm_source=quantumlayers-tools&amp;utm_medium=dataset-page&amp;utm_campaign=dataset-usgs-significant-earthquakes&amp;utm_content=cta" target="_blank" rel="noopener">Connect it free &rarr;</a>
   </section>
 
