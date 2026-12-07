@@ -4002,7 +4002,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-11-09 03:34,6.4,mww,"18 km SW of Lata, Solomon Islands",-10.8479,165.6834,17,631,0,green,us7000tx16
 2026-11-16 21:11,6.6,mww,"147 km WSW of Tual, Indonesia",-6.0196,131.4829,68,674,0,green,us7000tymu
 2026-11-18 19:14,6,mww,Pacific-Antarctic Ridge,-57.5192,-146.8744,10,554,0,green,us7000tz37
-2026-11-21 00:09,6.7,mww,"7 km ENE of Carhuamayo, Peru",-10.8889,-75.966,125,775,1,green,us6000ucfm
+2026-11-21 00:09,6.7,mww,"7 km ENE of Carhuamayo, Peru",-10.8924,-75.9648,125,775,1,green,us6000ucfm
 2026-11-21 09:42,6.8,mww,"105 km NE of Lospalos, Timor Leste",-7.7324,127.5407,132.055,726,0,green,us6000ucij
 2026-11-23 02:40,6.5,mww,Vanuatu region,-13.5846,172.2672,598,650,1,green,us6000ucvm
 2026-11-24 11:06,6.4,mww,Mauritius - Reunion region,-17.7049,65.6995,10,630,0,green,us6000ud6h

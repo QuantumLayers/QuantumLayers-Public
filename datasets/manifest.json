@@ -84,22 +84,22 @@
     "coverage": "2000-01 – 2026-10"
   },
   "eurostat-gdp-growth-quarterly": {
-    "sha256": "3fe0035e10367f09e207cc78ca8da02396687ddb95714cdf959dfb65da947aa0",
-    "changed": "2026-12-05",
+    "sha256": "55cff7c9045832b59c3d747606e9ff7a02d68343ecdd53f3898e5b4d28aa75d7",
+    "changed": "2026-12-07",
     "rows": 107,
     "coverage": "2000-Q1 – 2026-Q3"
   },
   "ecb-euro-exchange-rates": {
-    "sha256": "2da544475b2601ed51d11ae4f1b1a8fb789b5aca4ef21f0c8f4c74970f756703",
-    "changed": "2026-12-05",
-    "rows": 7151,
-    "coverage": "1999-01-04 – 2026-12-04"
+    "sha256": "ee6f611ecc17639bf03b7f6f5696bfe206f32f0b508c51fa8a2ae5ef1fe63cf3",
+    "changed": "2026-12-07",
+    "rows": 7152,
+    "coverage": "1999-01-04 – 2026-12-07"
   },
   "ecb-key-interest-rates": {
-    "sha256": "0846e8eebb6add5281e731a28aa36fed1db9128f6af683298752bbb51922e3c8",
-    "changed": "2026-12-06",
-    "rows": 10202,
-    "coverage": "1999-01-01 – 2026-12-06"
+    "sha256": "8d1a4b891056dd9cb70bfc0e35a9f77cbec927f0af98544e50e4d6fd1fcf2283",
+    "changed": "2026-12-07",
+    "rows": 10203,
+    "coverage": "1999-01-01 – 2026-12-07"
   },
   "us-treasury-debt-to-the-penny": {
     "sha256": "862a279e70dffc4c70e6dea6a63a9ed5a96fceb644cac0dd986e71f2870d5184",
@@ -120,16 +120,16 @@
     "coverage": "2000-01 – 2026-10"
   },
   "germany-installed-power-capacity": {
-    "sha256": "2dd443a3bee4566f24fa1598b742ac0b7b7d550c20a32b7b0bd1b767f719fc0c",
-    "changed": "2026-12-05",
+    "sha256": "b1c347cffaab47249a51fc7f717e76bb167edc442c50655c7f7a9d806eb0684f",
+    "changed": "2026-12-07",
     "rows": 25,
     "coverage": "2002 – 2026"
   },
   "bank-of-canada-policy-rate": {
-    "sha256": "be02c0c42741321a87ca3f0698a6d4ebe4ddc1e473cfbbcf897baf5c198544c7",
-    "changed": "2026-12-05",
-    "rows": 4584,
-    "coverage": "2009-04-21 – 2026-12-03"
+    "sha256": "d43da3c8577a9aeae418c21ebd7e239cbb0eee09bfedf40044dda7b6570b9366",
+    "changed": "2026-12-07",
+    "rows": 4585,
+    "coverage": "2009-04-21 – 2026-12-04"
   },
   "canadian-dollar-exchange-rates": {
     "sha256": "4bbbec766eaa34b9e26d02845572d84bbc47a9da5ea67375cdd52d667179bc2c",
@@ -174,8 +174,8 @@
     "coverage": "2000-01 – 2026-10"
   },
   "usgs-significant-earthquakes": {
-    "sha256": "23453e53e0c3e521b36af4516fb66c6fa48ac6cc3eb3bc9094d6ec970e0f9661",
-    "changed": "2026-12-05",
+    "sha256": "44a00195316c5a37edbc9ab935d40d3c836970a4f74ec451f060294422f58d21",
+    "changed": "2026-12-07",
     "rows": 4013,
     "coverage": "2000-01-01 05:58 – 2026-12-05 05:49"
   },

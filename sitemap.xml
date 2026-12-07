@@ -25,14 +25,14 @@
   <url><loc>https://quantumlayers.com/tools/datasets/imf-weo-inflation/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/eurostat-hicp-inflation-by-country/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/eurostat-unemployment-rate-by-country/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://quantumlayers.com/tools/datasets/eurostat-gdp-growth-quarterly/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://quantumlayers.com/tools/datasets/ecb-euro-exchange-rates/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://quantumlayers.com/tools/datasets/ecb-key-interest-rates/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://quantumlayers.com/tools/datasets/eurostat-gdp-growth-quarterly/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://quantumlayers.com/tools/datasets/ecb-euro-exchange-rates/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://quantumlayers.com/tools/datasets/ecb-key-interest-rates/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/us-treasury-debt-to-the-penny/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/germany-day-ahead-electricity-price-2025/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://quantumlayers.com/tools/datasets/germany-installed-power-capacity/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://quantumlayers.com/tools/datasets/germany-installed-power-capacity/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/oecd-unemployment-rate-g7/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://quantumlayers.com/tools/datasets/bank-of-canada-policy-rate/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://quantumlayers.com/tools/datasets/bank-of-canada-policy-rate/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/canadian-dollar-exchange-rates/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/us-treasury-average-interest-rates/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/euro-area-inflation-components/</loc><lastmod>2026-12-05</lastmod></url>
@@ -40,6 +40,6 @@
   <url><loc>https://quantumlayers.com/tools/datasets/eurostat-household-electricity-prices/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/eurostat-house-price-index/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/oecd-cpi-inflation-g7/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://quantumlayers.com/tools/datasets/usgs-significant-earthquakes/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://quantumlayers.com/tools/datasets/usgs-significant-earthquakes/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://quantumlayers.com/tools/datasets/germany-renewable-share-daily/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>
