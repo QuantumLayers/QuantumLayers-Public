@@ -3929,7 +3929,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-05-31 21:34,6,mww,"33 km NW of Valparaíso, Chile",-32.8292,-71.8897,25,648,0,green,us7000spqc
 2026-06-01 22:12,6.2,mww,"23 km WSW of San Lucido, Italy",39.2548,15.7869,243,615,0,green,us7000spxm
 2026-06-07 10:41,6,mww,"111 km SE of Severo-Kuril’sk, Russia",49.9805,157.2497,18,554,0,green,us7000sr7l
-2026-06-07 23:37,7.8,mww,"25 km SW of Kablalan, Philippines",5.5994,125.056,56.991,1579,0,orange,us7000srb1
+2026-06-07 23:37,7.8,mww,"25 km SW of Kablalan, Philippines",5.5994,125.056,56.991,1581,0,orange,us7000srb1
 2026-06-07 23:48,6.1,mb,"19 km SW of Balangonan, Philippines",5.4579,125.2171,44.674,572,0,green,us7000srbe
 2026-06-07 23:49,6,mb,"5 km SSW of Pangyan, Philippines",5.6563,125.2554,35,569,0,green,us7000src3
 2026-06-08 00:55,6.5,mb,"18 km SW of Balangonan, Philippines",5.4747,125.2173,75.065,650,0,green,us7000srcg
@@ -3976,9 +3976,9 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-09-20 09:17,6.4,mww,"50 km NNE of Kainantu, Papua New Guinea",-5.8986,146.1073,113,647,0,green,us7000tiqc
 2026-09-25 21:23,6.7,mww,"74 km ENE of Tadine, New Caledonia",-21.3128,168.5544,10,700,0,green,us6000txpi
 2026-10-08 09:00,6.3,mww,"117 km NE of Norsup, Vanuatu",-15.4277,168.2737,19,614,0,green,us6000u0xi
-2026-10-09 17:56,7.7,mww,"10 km WSW of Pitaloza Arriba, Panama",7.6069,-80.7566,10,1790,0,orange,us6000u18k
+2026-10-09 17:56,7.7,mww,"15 km WSW of Pitaloza Arriba, Panama",7.5803,-80.7906,10,1790,0,orange,us6000u18k
 2026-10-09 20:25,6.6,mww,"13 km WSW of Río Grande, Panama",7.676,-81.4515,10,696,1,yellow,us6000u19w
-2026-10-10 04:14,6,mww,"3 km NW of La Tronosa, Panama",7.4601,-80.6075,10,686,0,yellow,us6000u1cf
+2026-10-10 04:14,6,mww,"7 km NNE of La Tronosa, Panama",7.4977,-80.5552,10,686,0,yellow,us6000u1cf
 2026-10-11 14:07,6.2,mww,"86 km SSE of Panguna, Papua New Guinea",-7.0483,155.7498,31,591,0,green,us6000u1kv
 2026-10-12 23:20,6.1,mww,"15 km W of Río Grande, Panama",7.7098,-81.4715,11,689,0,yellow,us6000u1wn
 2026-10-13 05:44,6.7,mww,central Mid-Atlantic Ridge,-0.5314,-19.122,10,691,0,green,us6000u1z5
@@ -4000,15 +4000,15 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-11-05 17:21,6.1,mww,Fiji region,-21.1407,-178.6552,535,573,0,green,us7000tw8r
 2026-11-06 10:39,6.1,mww,"150 km SE of Hasaki, Japan",34.979,142.2111,29,589,0,green,us7000twg9
 2026-11-09 03:34,6.4,mww,"18 km SW of Lata, Solomon Islands",-10.8479,165.6834,17,631,0,green,us7000tx16
-2026-11-16 21:11,6.6,mww,"147 km WSW of Tual, Indonesia",-6.0196,131.4829,68,674,0,green,us7000tymu
+2026-11-16 21:11,6.6,mww,"149 km WSW of Tual, Indonesia",-6.0317,131.4642,68,674,0,green,us7000tymu
 2026-11-18 19:14,6,mww,Pacific-Antarctic Ridge,-57.5192,-146.8744,10,554,0,green,us7000tz37
-2026-11-21 00:09,6.7,mww,"7 km ENE of Carhuamayo, Peru",-10.8924,-75.9648,125,775,1,green,us6000ucfm
+2026-11-21 00:09,6.7,mww,"13 km NE of Carhuamayo, Peru",-10.837,-75.9419,125,775,1,green,us6000ucfm
 2026-11-21 09:42,6.8,mww,"105 km NE of Lospalos, Timor Leste",-7.7324,127.5407,132.055,726,0,green,us6000ucij
-2026-11-23 02:40,6.5,mww,Vanuatu region,-13.5846,172.2672,598,650,1,green,us6000ucvm
+2026-11-23 02:40,6.5,mww,Vanuatu region,-13.6656,172.2494,598,650,1,green,us6000ucvm
 2026-11-24 11:06,6.4,mww,Mauritius - Reunion region,-17.7049,65.6995,10,630,0,green,us6000ud6h
 2026-11-28 13:15,6.7,mww,"62 km NNW of Yelizovo, Russia",53.7048,157.9928,191,691,1,green,us6000ue3p
 2026-11-30 03:07,7.4,mww,"295 km ESE of Attu Station, Alaska",51.7693,177.1494,10,852,1,green,us6000uee5
 2026-11-30 03:12,6,mb,"287 km ESE of Attu Station, Alaska",51.9239,177.1265,10,554,0,green,us6000uee7
-2026-11-30 13:36,6.8,mww,"4 km ESE of Nueva Palestina, Mexico",16.475,-93.598,138.61,805,1,green,us6000uei4
+2026-11-30 13:35,6.8,mww,"3 km S of Nueva Palestina, Mexico",16.4652,-93.6344,127,805,1,green,us6000uei4
 2026-12-04 22:15,6.4,mww,Fiji region,-21.8333,-179.6413,571,630,0,green,us6000ufsm
-2026-12-05 05:49,6.1,mww,southern East Pacific Rise,-56.0877,-124.3657,10,572,0,green,us6000ufvn
+2026-12-05 05:49,6,mww,southern East Pacific Rise,-55.9469,-124.044,10,554,0,green,us6000ufvn
