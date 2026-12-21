@@ -1,7 +1,7 @@
 {
   "world-bank-life-expectancy": {
-    "sha256": "711f6550c7e35191787a729087549b9c06dcb1dc7b1e686fcbc11e781e776a08",
-    "changed": "2026-11-12",
+    "sha256": "658f21d992d0b4bed3afdffe24cccf71a76679ba17615d12a50998b0ab9afe50",
+    "changed": "2026-12-21",
     "rows": 6625,
     "coverage": "2000 – 2024"
   },
@@ -18,8 +18,8 @@
     "coverage": "1990-01 – 2024-12"
   },
   "berlin-daily-weather-2015-2024": {
-    "sha256": "6130498b03b463d3c2c43530ae325e9468d00e2a1304443542594f24f669287c",
-    "changed": "2026-11-12",
+    "sha256": "f2d5a00abb1271aadc53b91630d157413eb4839d65cd32bc8406e7ee80282119",
+    "changed": "2026-12-21",
     "rows": 3653,
     "coverage": "2015-01-01 – 2024-12-31"
   },
@@ -30,26 +30,26 @@
     "coverage": "2015-01-01 – 2024-12-31"
   },
   "world-bank-gdp-per-capita": {
-    "sha256": "3358197e9841c2c2e42bcb8e8d09529731ea92c96da56d2e756fee51bdfaa803",
-    "changed": "2026-11-12",
+    "sha256": "e938ea90687316e6169dd1ec3fdc8f45e84b9cf034d95caf6930055a744c73b2",
+    "changed": "2026-12-21",
     "rows": 225,
     "coverage": "2000 – 2024"
   },
   "world-bank-population": {
-    "sha256": "5781be5fe282921651dabd6000f1e2fee2d9a40c33d3283fea8fbc34c7fb0afd",
-    "changed": "2026-11-12",
+    "sha256": "a0a8ed5ee9eb40ce0a7557b0d9069b2ce2f48ca927508e33095ae2256fd4451f",
+    "changed": "2026-12-21",
     "rows": 225,
     "coverage": "2000 – 2024"
   },
   "world-bank-inflation": {
-    "sha256": "8b2e8349c77b8b3ca3777f92dbf06077312f72bed830a1dc7cdba497bbd2720c",
-    "changed": "2026-11-12",
+    "sha256": "3ee542ad3dd10b7b74db2b4d649434e4af2983659089970f7c8e2265343ae012",
+    "changed": "2026-12-21",
     "rows": 225,
     "coverage": "2000 – 2024"
   },
   "world-bank-unemployment": {
-    "sha256": "2e5b294c6a497b4f2e5086b7c474ec321a158f87c13302893b816ad81eb8ff4b",
-    "changed": "2026-11-12",
+    "sha256": "6ee2169bcb96c02bc661c3fd3cca1467514d092ba62e539bf3082773e3393ed7",
+    "changed": "2026-12-21",
     "rows": 225,
     "coverage": "2000 – 2024"
   },
@@ -66,14 +66,14 @@
     "coverage": "1980 – 2031"
   },
   "world-bank-gdp": {
-    "sha256": "db8d8188a65a6fb3904a665663f2bd1e235c81011142c5092f7f101d91e21833",
-    "changed": "2026-11-12",
+    "sha256": "fd21b4281b9648765e3b9a80b80557a2f6993d3799961d42f0388a95b09fc534",
+    "changed": "2026-12-21",
     "rows": 200,
     "coverage": "2000 – 2024"
   },
   "eurostat-hicp-inflation-by-country": {
-    "sha256": "36846b53dc295c35cd6777a1d2a378f2e1e154dd0faf7c3f574b5899c4eeca78",
-    "changed": "2026-12-05",
+    "sha256": "84188b0fa2445925249851aa8849d0fb896de5755b3bd3c15a2691d963cbf3f1",
+    "changed": "2026-12-21",
     "rows": 323,
     "coverage": "2000-01 – 2026-11"
   },
@@ -90,22 +90,22 @@
     "coverage": "2000-Q1 – 2026-Q3"
   },
   "ecb-euro-exchange-rates": {
-    "sha256": "9a61baa5c85556a18f864ecc3c5fd5bcc5de1be61d8cec2082f7212d2f883999",
-    "changed": "2026-12-14",
-    "rows": 7157,
-    "coverage": "1999-01-04 – 2026-12-14"
+    "sha256": "1e35647e6422d75216800e8e4f1e36095e8179e7747e4e0b791e5666459124d9",
+    "changed": "2026-12-21",
+    "rows": 7161,
+    "coverage": "1999-01-04 – 2026-12-18"
   },
   "ecb-key-interest-rates": {
-    "sha256": "58a1a1f51cf78f809df055bf4cda5e7008baf4221ad3d11def8d6243c9d818ae",
-    "changed": "2026-12-14",
-    "rows": 10210,
-    "coverage": "1999-01-01 – 2026-12-14"
+    "sha256": "eab6b80f41abff46cff55212a51e9e5309b839442f336a15ff79ea1120b35c8e",
+    "changed": "2026-12-21",
+    "rows": 10217,
+    "coverage": "1999-01-01 – 2026-12-21"
   },
   "us-treasury-debt-to-the-penny": {
-    "sha256": "1690dbd7ce37c01c1b56b87c7a86e308c11ac117794424770ca808a796e419e6",
-    "changed": "2026-12-14",
-    "rows": 8452,
-    "coverage": "1993-04-01 – 2026-12-10"
+    "sha256": "3ce3ae7489820cc96467225dd30554d0ab766de965af9f6527be8b3c26cf97f3",
+    "changed": "2026-12-21",
+    "rows": 8457,
+    "coverage": "1993-04-01 – 2026-12-17"
   },
   "germany-day-ahead-electricity-price-2025": {
     "sha256": "7bcf92a4b752282ac9cc1bc9e2b3d97a802337949af266711d641e9ec1413b74",
@@ -120,22 +120,22 @@
     "coverage": "2000-01 – 2026-10"
   },
   "germany-installed-power-capacity": {
-    "sha256": "1716787dd6f206db9bbbc562bf33745a58440ee3e774eaff74b041617f5413ab",
-    "changed": "2026-12-14",
+    "sha256": "65b52773e538ffb1ff718c22e089d7f6f9121ca12b536248b96d17dc285048cb",
+    "changed": "2026-12-21",
     "rows": 25,
     "coverage": "2002 – 2026"
   },
   "bank-of-canada-policy-rate": {
-    "sha256": "f358cb1ad11d9d5fda7c34003379caa92f21cc95c6431e80cbe9f329e58315e1",
-    "changed": "2026-12-14",
-    "rows": 4590,
-    "coverage": "2009-04-21 – 2026-12-11"
+    "sha256": "5f499dfdb923ecc21b826f4e3cd8b35fd5aeb75300fbb88a4779c3955125fbdd",
+    "changed": "2026-12-21",
+    "rows": 4594,
+    "coverage": "2009-04-21 – 2026-12-17"
   },
   "canadian-dollar-exchange-rates": {
-    "sha256": "b7d0d2409d19b8ba737342aaf99f81fd01077cf42583a2444fd5b1a79cb0854b",
-    "changed": "2026-12-14",
-    "rows": 2481,
-    "coverage": "2017-01-03 – 2026-12-11"
+    "sha256": "fb4e6fd388bf884ba590f105a597f623066c36e32a4b3867f9d018bb1652c0ad",
+    "changed": "2026-12-21",
+    "rows": 2486,
+    "coverage": "2017-01-03 – 2026-12-18"
   },
   "us-treasury-average-interest-rates": {
     "sha256": "8bc43545d25be439cf6e20ddf519e0b401892a300648d9d77ccf99d7c5805434",
@@ -174,10 +174,10 @@
     "coverage": "2000-01 – 2026-10"
   },
   "usgs-significant-earthquakes": {
-    "sha256": "364800301fccb4eb859ffc6fb5dc719070a19f42b546184070dedf97efce023d",
-    "changed": "2026-12-14",
-    "rows": 4013,
-    "coverage": "2000-01-01 05:58 – 2026-12-05 05:49"
+    "sha256": "4925c6fdab63645dd67ada1b5350b61ad7aa5a009df77addc9bf4d0a4ef1e21e",
+    "changed": "2026-12-21",
+    "rows": 4012,
+    "coverage": "2000-01-01 05:58 – 2026-12-18 12:54"
   },
   "germany-renewable-share-daily": {
     "sha256": "5e189ad1d68187a5610f15619f7ec0078b664209dd5f91303469d1507d0a6ceb",

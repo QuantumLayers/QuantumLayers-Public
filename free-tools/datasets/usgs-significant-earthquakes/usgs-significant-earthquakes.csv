@@ -3630,7 +3630,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2023-12-22 17:36,6.1,mww,south of Africa,-52.0879,27.9516,10,572,0,green,us7000lkxb
 2023-12-28 09:15,6.5,mww,"115 km SE of Kuril’sk, Russia",44.596,149.0388,31,652,0,green,us6000m05c
 2023-12-30 17:16,6.3,mww,"146 km WSW of Abepura, Indonesia",-2.9934,139.372,33,612,1,green,us6000m0n6
-2024-01-01 07:10,7.5,mww,"2024 Noto Peninsula, Japan Earthquake",37.4874,137.271,10,2379,1,red,us6000m0xl
+2024-01-01 07:10,7.5,mww,"2024 Noto Peninsula, Japan Earthquake",37.4874,137.271,10,2380,1,red,us6000m0xl
 2024-01-01 07:18,6.2,mb,"8 km SW of Anamizu, Japan",37.1895,136.8272,10,599,0,green,us6000m0xm
 2024-01-08 20:48,6.7,mww,"93 km SE of Sarangani, Philippines",4.9225,126.1575,62.574,702,1,green,us6000m2jp
 2024-01-11 09:20,6.4,mww,"45 km SSW of Jurm, Afghanistan",36.4979,70.6013,204,687,0,green,us6000m31m
@@ -3918,7 +3918,6 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-04-20 07:52,7.4,mww,"102 km ENE of Miyako, Japan",39.971,143.0592,25,934,1,green,us6000sri7
 2026-04-20 07:56,6,mb,"100 km E of Miyako, Japan",39.7683,143.1045,35,554,0,green,us7000sh0a
 2026-05-04 06:09,6,mww,"10 km WSW of Nena, Philippines",11.7144,125.3316,43,585,0,green,us7000si2z
-2026-05-09 04:42,6.1,ml,"Rat Islands, Aleutian Islands, Alaska",50.981,179.214,16.3,572,0,,aka2026jcufoy
 2026-05-14 17:53,6.2,mww,"268 km WSW of Tual, Indonesia",-6.1497,130.3809,137,596,0,green,us6000sxqf
 2026-05-15 11:22,6.7,mww,"41 km ESE of Ōfunato, Japan",38.9352,142.1579,42,753,0,green,us6000sxwq
 2026-05-16 14:50,6,mww,"61 km ESE of Codrington, Antigua and Barbuda",17.4228,-61.2882,47,642,0,green,us6000sy84
@@ -3941,7 +3940,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-06-17 18:56,6.6,mww,central Mid-Atlantic Ridge,-0.5843,-20.048,10,670,0,green,us7000stti
 2026-06-19 06:52,6.6,mww,"141 km ESE of Petropavlovsk-Kamchatsky, Russia",52.7969,160.6867,14,670,0,green,us7000sui3
 2026-06-24 22:04,7.2,mww,"20 km E of San Felipe, Venezuela",10.3713,-68.5564,10,2000,0,red,us6000t7zc
-2026-06-24 22:05,7.5,mww,"20 km W of Catia La Mar, Venezuela",10.5955,-67.2205,10,2868,0,red,us6000t7zp
+2026-06-24 22:05,7.5,mww,"20 km W of Catia La Mar, Venezuela",10.5955,-67.2205,10,2869,0,red,us6000t7zp
 2026-06-24 22:30,6.9,mww,"35 km ENE of Noda, Japan",40.2563,142.1794,34,798,0,yellow,us6000t7zq
 2026-06-26 11:34,6.5,mww,"44 km SW of Balangonan, Philippines",5.2867,125.0719,42,700,0,green,us6000t8ec
 2026-06-27 13:34,6.1,mww,"47 km S of Jurm, Afghanistan",36.4428,70.7843,199,585,0,green,us6000t8pa
@@ -3999,16 +3998,16 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-11-01 11:47,6,mww,"164 km NW of Port-Olry, Vanuatu",-14.1881,165.8237,12,554,0,green,us7000tupl
 2026-11-05 17:21,6.1,mww,Fiji region,-21.1407,-178.6552,535,573,0,green,us7000tw8r
 2026-11-06 10:39,6.1,mww,"150 km SE of Hasaki, Japan",34.979,142.2111,29,589,0,green,us7000twg9
-2026-11-09 03:34,6.4,mww,"18 km SW of Lata, Solomon Islands",-10.8479,165.6834,17,631,0,green,us7000tx16
-2026-11-16 21:11,6.6,mww,"149 km WSW of Tual, Indonesia",-6.0317,131.4642,68,674,0,green,us7000tymu
-2026-11-18 19:14,6,mww,Pacific-Antarctic Ridge,-57.5192,-146.8744,10,554,0,green,us7000tz37
+2026-11-09 03:34,6.4,mww,"19 km SW of Lata, Solomon Islands",-10.8287,165.6504,17,631,0,green,us7000tx16
+2026-11-16 21:11,6.6,mww,"144 km WSW of Tual, Indonesia",-6.0351,131.5115,68,674,0,green,us7000tymu
+2026-11-18 19:14,6,mww,Pacific-Antarctic Ridge,-57.6224,-146.9023,10,554,0,green,us7000tz37
 2026-11-21 00:09,6.7,mww,"13 km NE of Carhuamayo, Peru",-10.837,-75.9419,125,775,1,green,us6000ucfm
-2026-11-21 09:42,6.8,mww,"105 km NE of Lospalos, Timor Leste",-7.7324,127.5407,132.055,726,0,green,us6000ucij
+2026-11-21 09:42,6.8,mww,"102 km NE of Lospalos, Timor Leste",-7.7539,127.5256,128.67,726,0,green,us6000ucij
 2026-11-23 02:40,6.5,mww,Vanuatu region,-13.6656,172.2494,598,650,1,green,us6000ucvm
-2026-11-24 11:06,6.4,mww,Mauritius - Reunion region,-17.7049,65.6995,10,630,0,green,us6000ud6h
+2026-11-24 11:06,6.4,mww,Mauritius - Reunion region,-17.7384,65.6899,10,630,0,green,us6000ud6h
 2026-11-28 13:15,6.7,mww,"62 km NNW of Yelizovo, Russia",53.7048,157.9928,191,691,1,green,us6000ue3p
-2026-11-30 03:07,7.4,mww,"295 km ESE of Attu Station, Alaska",51.7693,177.1494,10,852,1,green,us6000uee5
-2026-11-30 03:12,6,mb,"287 km ESE of Attu Station, Alaska",51.9239,177.1265,10,554,0,green,us6000uee7
+2026-11-30 03:07,7.4,mww,"274 km ESE of Attu Station, Alaska",51.8675,176.8881,10,862,1,green,us6000uee5
 2026-11-30 13:35,6.8,mww,"3 km S of Nueva Palestina, Mexico",16.4652,-93.6344,127,805,1,green,us6000uei4
-2026-12-04 22:15,6.4,mww,Fiji region,-21.8333,-179.6413,571,630,0,green,us6000ufsm
+2026-12-04 22:15,6.4,mww,Fiji region,-21.877,-179.6487,571,630,0,green,us6000ufsm
 2026-12-05 05:49,6,mww,southern East Pacific Rise,-55.9469,-124.044,10,554,0,green,us6000ufvn
+2026-12-18 12:54,7.1,mww,"East of Hokkaido, Japan",44.0264,147.6085,79.744,805,1,yellow,us7000u727

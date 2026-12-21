@@ -30,26 +30,26 @@ Africa Eastern and Southern,AFE,2002,53.2067443343026
 Africa Eastern and Southern,AFE,2003,53.6783047685822
 Africa Eastern and Southern,AFE,2004,54.1929278660434
 Africa Eastern and Southern,AFE,2005,54.8076807136336
-Africa Eastern and Southern,AFE,2006,55.6935152578453
+Africa Eastern and Southern,AFE,2006,55.6935152578452
 Africa Eastern and Southern,AFE,2007,56.4843531784534
 Africa Eastern and Southern,AFE,2008,57.2401063228798
 Africa Eastern and Southern,AFE,2009,58.0955271436463
 Africa Eastern and Southern,AFE,2010,58.8272792062821
 Africa Eastern and Southern,AFE,2011,59.2000040300701
-Africa Eastern and Southern,AFE,2012,60.2495123598468
+Africa Eastern and Southern,AFE,2012,60.2495123598467
 Africa Eastern and Southern,AFE,2013,60.895739752772
 Africa Eastern and Southern,AFE,2014,61.2514360156709
 Africa Eastern and Southern,AFE,2015,61.713030523495
 Africa Eastern and Southern,AFE,2016,62.1679813169199
 Africa Eastern and Southern,AFE,2017,62.5912750961501
 Africa Eastern and Southern,AFE,2018,63.3306913582336
-Africa Eastern and Southern,AFE,2019,63.8572612837043
+Africa Eastern and Southern,AFE,2019,63.8572612837042
 Africa Eastern and Southern,AFE,2020,63.7664840026943
 Africa Eastern and Southern,AFE,2021,62.9799991857494
 Africa Eastern and Southern,AFE,2022,64.4871517904367
 Africa Eastern and Southern,AFE,2023,65.1462279163724
 Africa Eastern and Southern,AFE,2024,65.3499304660954
-Africa Western and Central,AFW,2000,50.2926051665941
+Africa Western and Central,AFW,2000,50.292605166594
 Africa Western and Central,AFW,2001,50.6726047685125
 Africa Western and Central,AFW,2002,51.1030145641167
 Africa Western and Central,AFW,2003,51.5733887376781
@@ -57,7 +57,7 @@ Africa Western and Central,AFW,2004,52.1016113772048
 Africa Western and Central,AFW,2005,52.5514240106226
 Africa Western and Central,AFW,2006,52.9746257663093
 Africa Western and Central,AFW,2007,53.4788420646953
-Africa Western and Central,AFW,2008,53.9130304683259
+Africa Western and Central,AFW,2008,53.9130304683258
 Africa Western and Central,AFW,2009,53.8488138665276
 Africa Western and Central,AFW,2010,54.6006466175842
 Africa Western and Central,AFW,2011,54.961240165203
@@ -68,7 +68,7 @@ Africa Western and Central,AFW,2015,56.0339962553159
 Africa Western and Central,AFW,2016,56.3875627997135
 Africa Western and Central,AFW,2017,56.6207642286762
 Africa Western and Central,AFW,2018,57.0307711269764
-Africa Western and Central,AFW,2019,57.1428268060515
+Africa Western and Central,AFW,2019,57.1428268060514
 Africa Western and Central,AFW,2020,57.3577091392887
 Africa Western and Central,AFW,2021,57.3550150454372
 Africa Western and Central,AFW,2022,57.9789954665232
@@ -224,31 +224,31 @@ Antigua and Barbuda,ATG,2021,77.197
 Antigua and Barbuda,ATG,2022,77.483
 Antigua and Barbuda,ATG,2023,77.598
 Antigua and Barbuda,ATG,2024,77.766
-Arab World,ARB,2000,66.8906998949344
-Arab World,ARB,2001,67.2406170439926
-Arab World,ARB,2002,67.5806302791343
-Arab World,ARB,2003,67.6503349498777
-Arab World,ARB,2004,67.7331029040443
-Arab World,ARB,2005,68.0405024136348
-Arab World,ARB,2006,68.4912652387812
-Arab World,ARB,2007,68.8792264386993
-Arab World,ARB,2008,69.2581327561764
-Arab World,ARB,2009,69.7069035410593
-Arab World,ARB,2010,69.8073221012027
-Arab World,ARB,2011,69.3633376859826
-Arab World,ARB,2012,69.842316602094
-Arab World,ARB,2013,70.1921058451273
-Arab World,ARB,2014,70.5350666310281
-Arab World,ARB,2015,70.6580123695192
-Arab World,ARB,2016,70.8964881164428
-Arab World,ARB,2017,71.1128560080646
-Arab World,ARB,2018,71.4312997859137
-Arab World,ARB,2019,71.8398932674972
-Arab World,ARB,2020,70.7265588103862
-Arab World,ARB,2021,70.4041144889903
-Arab World,ARB,2022,71.8760955992222
-Arab World,ARB,2023,72.4446783578531
-Arab World,ARB,2024,72.721805028968
+Arab World,ARB,2000,66.8897948686341
+Arab World,ARB,2001,67.2396462626489
+Arab World,ARB,2002,67.5796853824115
+Arab World,ARB,2003,67.6494890601684
+Arab World,ARB,2004,67.7337896502548
+Arab World,ARB,2005,68.0427205743135
+Arab World,ARB,2006,68.4931383561709
+Arab World,ARB,2007,68.8794788608781
+Arab World,ARB,2008,69.2586905613769
+Arab World,ARB,2009,69.707664936607
+Arab World,ARB,2010,69.8099260171785
+Arab World,ARB,2011,69.3664213996242
+Arab World,ARB,2012,69.8454052008993
+Arab World,ARB,2013,70.1945121853703
+Arab World,ARB,2014,70.5368147393787
+Arab World,ARB,2015,70.660540868462
+Arab World,ARB,2016,70.9002527014279
+Arab World,ARB,2017,71.1175896793243
+Arab World,ARB,2018,71.435941296799
+Arab World,ARB,2019,71.8439047468848
+Arab World,ARB,2020,70.727402327325
+Arab World,ARB,2021,70.4097506734933
+Arab World,ARB,2022,71.8819133972242
+Arab World,ARB,2023,72.4530481310795
+Arab World,ARB,2024,72.7274970571896
 Argentina,ARG,2000,73.91
 Argentina,ARG,2001,74.154
 Argentina,ARG,2002,74.312
@@ -975,17 +975,17 @@ Canada,CAN,2022,81.0948780487805
 Canada,CAN,2023,81.6263414634146
 Canada,CAN,2024,82.1080487804878
 Caribbean small states,CSS,2000,68.3976758324657
-Caribbean small states,CSS,2001,68.6619722928042
+Caribbean small states,CSS,2001,68.6619722928043
 Caribbean small states,CSS,2002,68.8997139018751
 Caribbean small states,CSS,2003,69.0876488979237
 Caribbean small states,CSS,2004,69.3609701933726
-Caribbean small states,CSS,2005,69.6320513314342
+Caribbean small states,CSS,2005,69.6320513314341
 Caribbean small states,CSS,2006,69.9344232165599
 Caribbean small states,CSS,2007,70.2937333399205
 Caribbean small states,CSS,2008,70.5499974705246
 Caribbean small states,CSS,2009,70.797737511813
 Caribbean small states,CSS,2010,71.0114366987074
-Caribbean small states,CSS,2011,71.2660932877929
+Caribbean small states,CSS,2011,71.266093287793
 Caribbean small states,CSS,2012,71.4019143290264
 Caribbean small states,CSS,2013,71.5692506084297
 Caribbean small states,CSS,2014,71.7739411761824
@@ -1056,7 +1056,7 @@ Central Europe and the Baltics,CEB,2003,73.3822527825258
 Central Europe and the Baltics,CEB,2004,73.7304349327381
 Central Europe and the Baltics,CEB,2005,73.8449951359211
 Central Europe and the Baltics,CEB,2006,74.0926027308098
-Central Europe and the Baltics,CEB,2007,74.2506487210768
+Central Europe and the Baltics,CEB,2007,74.2506487210769
 Central Europe and the Baltics,CEB,2008,74.5759526780779
 Central Europe and the Baltics,CEB,2009,74.9303639266576
 Central Europe and the Baltics,CEB,2010,75.2939657786314
@@ -1064,16 +1064,16 @@ Central Europe and the Baltics,CEB,2011,75.8884748834282
 Central Europe and the Baltics,CEB,2012,76.0033944660035
 Central Europe and the Baltics,CEB,2013,76.3747350098375
 Central Europe and the Baltics,CEB,2014,76.6887696437325
-Central Europe and the Baltics,CEB,2015,76.5755119772504
+Central Europe and the Baltics,CEB,2015,76.5755041035768
 Central Europe and the Baltics,CEB,2016,76.9703062304413
 Central Europe and the Baltics,CEB,2017,76.929788715597
 Central Europe and the Baltics,CEB,2018,76.9764380835075
 Central Europe and the Baltics,CEB,2019,77.2659141936307
 Central Europe and the Baltics,CEB,2020,76.0162701269145
-Central Europe and the Baltics,CEB,2021,74.7232827859077
-Central Europe and the Baltics,CEB,2022,76.6522987292583
-Central Europe and the Baltics,CEB,2023,77.7580384683685
-Central Europe and the Baltics,CEB,2024,77.918095146168
+Central Europe and the Baltics,CEB,2021,74.7232766561176
+Central Europe and the Baltics,CEB,2022,76.6518727538158
+Central Europe and the Baltics,CEB,2023,77.7579594867533
+Central Europe and the Baltics,CEB,2024,77.9179922855729
 Chad,TCD,2000,47.937
 Chad,TCD,2001,48.306
 Chad,TCD,2002,48.36
@@ -1556,7 +1556,7 @@ Early-demographic dividend,EAR,2003,65.2791550496845
 Early-demographic dividend,EAR,2004,65.5132392756465
 Early-demographic dividend,EAR,2005,65.9797864104925
 Early-demographic dividend,EAR,2006,66.3919300050345
-Early-demographic dividend,EAR,2007,66.7605467353128
+Early-demographic dividend,EAR,2007,66.7605467353129
 Early-demographic dividend,EAR,2008,67.0218187568003
 Early-demographic dividend,EAR,2009,67.496408245139
 Early-demographic dividend,EAR,2010,67.8244434669729
@@ -1567,45 +1567,45 @@ Early-demographic dividend,EAR,2014,69.3249758824304
 Early-demographic dividend,EAR,2015,69.6305484421664
 Early-demographic dividend,EAR,2016,69.9484837084835
 Early-demographic dividend,EAR,2017,70.2729949393554
-Early-demographic dividend,EAR,2018,70.5486659921503
+Early-demographic dividend,EAR,2018,70.5486659921504
 Early-demographic dividend,EAR,2019,70.8424064605001
 Early-demographic dividend,EAR,2020,69.8801308490982
 Early-demographic dividend,EAR,2021,68.1790994839634
 Early-demographic dividend,EAR,2022,71.4304552508694
 Early-demographic dividend,EAR,2023,71.7962449795855
-Early-demographic dividend,EAR,2024,72.0081190674171
+Early-demographic dividend,EAR,2024,72.0081135215296
 East Asia & Pacific,EAS,2000,71.7028323240299
-East Asia & Pacific,EAS,2001,72.0413059988772
+East Asia & Pacific,EAS,2001,72.0413059988773
 East Asia & Pacific,EAS,2002,72.3571058107458
 East Asia & Pacific,EAS,2003,72.7346908938812
 East Asia & Pacific,EAS,2004,72.812660596894
 East Asia & Pacific,EAS,2005,73.2984345512681
 East Asia & Pacific,EAS,2006,73.5640440034614
-East Asia & Pacific,EAS,2007,73.8948513504332
+East Asia & Pacific,EAS,2007,73.8948513504333
 East Asia & Pacific,EAS,2008,73.8481629943997
 East Asia & Pacific,EAS,2009,74.3683471715786
 East Asia & Pacific,EAS,2010,74.6299790050688
 East Asia & Pacific,EAS,2011,74.8252830592191
 East Asia & Pacific,EAS,2012,75.1059726864745
-East Asia & Pacific,EAS,2013,75.3347729864005
+East Asia & Pacific,EAS,2013,75.3347729864006
 East Asia & Pacific,EAS,2014,75.5644270391791
-East Asia & Pacific,EAS,2015,75.7926010192991
+East Asia & Pacific,EAS,2015,75.7926010192992
 East Asia & Pacific,EAS,2016,75.9870166732102
 East Asia & Pacific,EAS,2017,76.0789923585537
 East Asia & Pacific,EAS,2018,76.3914229383171
 East Asia & Pacific,EAS,2019,76.5862412994962
-East Asia & Pacific,EAS,2020,76.5433946923267
-East Asia & Pacific,EAS,2021,76.152941315904
-East Asia & Pacific,EAS,2022,76.6767167147452
-East Asia & Pacific,EAS,2023,76.6572021082574
-East Asia & Pacific,EAS,2024,76.7378937238628
+East Asia & Pacific,EAS,2020,76.543384042383
+East Asia & Pacific,EAS,2021,76.1529228794375
+East Asia & Pacific,EAS,2022,76.6766972264734
+East Asia & Pacific,EAS,2023,76.657183634116
+East Asia & Pacific,EAS,2024,76.7378760706876
 East Asia & Pacific (excluding high income),EAP,2000,70.7357071585237
 East Asia & Pacific (excluding high income),EAP,2001,71.0740923872156
 East Asia & Pacific (excluding high income),EAP,2002,71.3967499620569
 East Asia & Pacific (excluding high income),EAP,2003,71.80399562865
 East Asia & Pacific (excluding high income),EAP,2004,71.8588009229193
 East Asia & Pacific (excluding high income),EAP,2005,72.3983266445825
-East Asia & Pacific (excluding high income),EAP,2006,72.6518704363171
+East Asia & Pacific (excluding high income),EAP,2006,72.6518704363172
 East Asia & Pacific (excluding high income),EAP,2007,72.9937536648264
 East Asia & Pacific (excluding high income),EAP,2008,72.9241376220933
 East Asia & Pacific (excluding high income),EAP,2009,73.4677878146597
@@ -1615,25 +1615,25 @@ East Asia & Pacific (excluding high income),EAP,2012,74.2597872053228
 East Asia & Pacific (excluding high income),EAP,2013,74.4859323786011
 East Asia & Pacific (excluding high income),EAP,2014,74.7194528121745
 East Asia & Pacific (excluding high income),EAP,2015,74.9511243848739
-East Asia & Pacific (excluding high income),EAP,2016,75.1559117663433
+East Asia & Pacific (excluding high income),EAP,2016,75.1559117663434
 East Asia & Pacific (excluding high income),EAP,2017,75.2396714880306
 East Asia & Pacific (excluding high income),EAP,2018,75.57828618156
 East Asia & Pacific (excluding high income),EAP,2019,75.7689690321509
-East Asia & Pacific (excluding high income),EAP,2020,75.6976393295064
-East Asia & Pacific (excluding high income),EAP,2021,75.2781418410849
-East Asia & Pacific (excluding high income),EAP,2022,75.9325409436903
-East Asia & Pacific (excluding high income),EAP,2023,75.8806830895266
-East Asia & Pacific (excluding high income),EAP,2024,75.9593161676786
-East Asia & Pacific (IDA & IBRD countries),TEA,2000,70.8650826611101
+East Asia & Pacific (excluding high income),EAP,2020,75.6976293734017
+East Asia & Pacific (excluding high income),EAP,2021,75.2781252612855
+East Asia & Pacific (excluding high income),EAP,2022,75.9325225946952
+East Asia & Pacific (excluding high income),EAP,2023,75.880666010255
+East Asia & Pacific (excluding high income),EAP,2024,75.9593000090704
+East Asia & Pacific (IDA & IBRD countries),TEA,2000,70.8650826611102
 East Asia & Pacific (IDA & IBRD countries),TEA,2001,71.2077369930428
 East Asia & Pacific (IDA & IBRD countries),TEA,2002,71.534352902059
 East Asia & Pacific (IDA & IBRD countries),TEA,2003,71.8352733706059
 East Asia & Pacific (IDA & IBRD countries),TEA,2004,71.8921244592524
 East Asia & Pacific (IDA & IBRD countries),TEA,2005,72.440234089532
-East Asia & Pacific (IDA & IBRD countries),TEA,2006,72.6983447331159
+East Asia & Pacific (IDA & IBRD countries),TEA,2006,72.698344733116
 East Asia & Pacific (IDA & IBRD countries),TEA,2007,73.0450331089394
 East Asia & Pacific (IDA & IBRD countries),TEA,2008,72.9707321912267
-East Asia & Pacific (IDA & IBRD countries),TEA,2009,73.5161019563417
+East Asia & Pacific (IDA & IBRD countries),TEA,2009,73.5161019563418
 East Asia & Pacific (IDA & IBRD countries),TEA,2010,73.8065980873171
 East Asia & Pacific (IDA & IBRD countries),TEA,2011,74.0266932049917
 East Asia & Pacific (IDA & IBRD countries),TEA,2012,74.2971126258118
@@ -1644,11 +1644,11 @@ East Asia & Pacific (IDA & IBRD countries),TEA,2016,75.1832269955477
 East Asia & Pacific (IDA & IBRD countries),TEA,2017,75.2671640185859
 East Asia & Pacific (IDA & IBRD countries),TEA,2018,75.6101241544348
 East Asia & Pacific (IDA & IBRD countries),TEA,2019,75.8042877234534
-East Asia & Pacific (IDA & IBRD countries),TEA,2020,75.73384970547
-East Asia & Pacific (IDA & IBRD countries),TEA,2021,75.3009806060199
-East Asia & Pacific (IDA & IBRD countries),TEA,2022,75.9610347461336
-East Asia & Pacific (IDA & IBRD countries),TEA,2023,75.9085643603807
-East Asia & Pacific (IDA & IBRD countries),TEA,2024,75.9869566179365
+East Asia & Pacific (IDA & IBRD countries),TEA,2020,75.7338395414064
+East Asia & Pacific (IDA & IBRD countries),TEA,2021,75.300963714049
+East Asia & Pacific (IDA & IBRD countries),TEA,2022,75.9610160368429
+East Asia & Pacific (IDA & IBRD countries),TEA,2023,75.9085469393347
+East Asia & Pacific (IDA & IBRD countries),TEA,2024,75.986940130088
 Ecuador,ECU,2000,72.09
 Ecuador,ECU,2001,72.571
 Ecuador,ECU,2002,73.164
@@ -1851,57 +1851,57 @@ Ethiopia,ETH,2023,67.315
 Ethiopia,ETH,2024,67.603
 Euro area,EMU,2000,78.039870197159
 Euro area,EMU,2001,78.3814988457687
-Euro area,EMU,2002,78.47640957321
+Euro area,EMU,2002,78.4764095732101
 Euro area,EMU,2003,78.5041960429858
 Euro area,EMU,2004,79.0807404551257
 Euro area,EMU,2005,79.2220583562048
-Euro area,EMU,2006,79.6483122606306
+Euro area,EMU,2006,79.6483116131848
 Euro area,EMU,2007,79.8861982263507
 Euro area,EMU,2008,80.093489056692
 Euro area,EMU,2009,80.304609573735
 Euro area,EMU,2010,80.5463865166925
-Euro area,EMU,2011,81.0342959599905
-Euro area,EMU,2012,81.0387114639645
-Euro area,EMU,2013,81.3323585033306
-Euro area,EMU,2014,81.7426558325458
-Euro area,EMU,2015,81.381552979083
-Euro area,EMU,2016,81.7681051866777
-Euro area,EMU,2017,81.747020423342
-Euro area,EMU,2018,81.8676373939947
-Euro area,EMU,2019,82.1461011396487
-Euro area,EMU,2020,81.3366927821764
-Euro area,EMU,2021,81.3931203059577
-Euro area,EMU,2022,81.4869473735593
-Euro area,EMU,2023,82.1378956135498
-Euro area,EMU,2024,82.246870032101
+Euro area,EMU,2011,81.0342825468866
+Euro area,EMU,2012,81.0386798013036
+Euro area,EMU,2013,81.3323083552091
+Euro area,EMU,2014,81.7426599524209
+Euro area,EMU,2015,81.3815876808538
+Euro area,EMU,2016,81.7681072664445
+Euro area,EMU,2017,81.7470717121647
+Euro area,EMU,2018,81.8675775312543
+Euro area,EMU,2019,82.146150566276
+Euro area,EMU,2020,81.3367070301462
+Euro area,EMU,2021,81.3935238820551
+Euro area,EMU,2022,81.4871451794972
+Euro area,EMU,2023,82.1384691573037
+Euro area,EMU,2024,82.2476728560526
 Europe & Central Asia,ECS,2000,73.1137123890211
 Europe & Central Asia,ECS,2001,73.3558243150228
 Europe & Central Asia,ECS,2002,73.4464115251961
 Europe & Central Asia,ECS,2003,73.5627467942119
 Europe & Central Asia,ECS,2004,73.9880374819429
 Europe & Central Asia,ECS,2005,74.1536447949151
-Europe & Central Asia,ECS,2006,74.6397717965131
+Europe & Central Asia,ECS,2006,74.6397746576116
 Europe & Central Asia,ECS,2007,75.0086537519123
 Europe & Central Asia,ECS,2008,75.3023142874929
 Europe & Central Asia,ECS,2009,75.6891993778767
-Europe & Central Asia,ECS,2010,75.9953558296811
-Europe & Central Asia,ECS,2011,76.4793686032862
-Europe & Central Asia,ECS,2012,76.6804966624793
-Europe & Central Asia,ECS,2013,77.0324350526049
-Europe & Central Asia,ECS,2014,77.3535744682317
-Europe & Central Asia,ECS,2015,77.3309344089138
-Europe & Central Asia,ECS,2016,77.6812778388278
-Europe & Central Asia,ECS,2017,77.8990078299354
-Europe & Central Asia,ECS,2018,78.030262884925
-Europe & Central Asia,ECS,2019,78.3038616280055
-Europe & Central Asia,ECS,2020,77.1754769112247
-Europe & Central Asia,ECS,2021,76.7286208536036
-Europe & Central Asia,ECS,2022,77.8345651348625
-Europe & Central Asia,ECS,2023,78.3912342010497
-Europe & Central Asia,ECS,2024,78.5976161914947
+Europe & Central Asia,ECS,2010,75.9953558296812
+Europe & Central Asia,ECS,2011,76.479405593051
+Europe & Central Asia,ECS,2012,76.6805649364816
+Europe & Central Asia,ECS,2013,77.0324194709177
+Europe & Central Asia,ECS,2014,77.353491115561
+Europe & Central Asia,ECS,2015,77.3308460616225
+Europe & Central Asia,ECS,2016,77.6811089727517
+Europe & Central Asia,ECS,2017,77.8987920139952
+Europe & Central Asia,ECS,2018,78.029964044503
+Europe & Central Asia,ECS,2019,78.3035463764294
+Europe & Central Asia,ECS,2020,77.1750911145758
+Europe & Central Asia,ECS,2021,76.7286794967582
+Europe & Central Asia,ECS,2022,77.8358109610469
+Europe & Central Asia,ECS,2023,78.3936772079337
+Europe & Central Asia,ECS,2024,78.600718675035
 Europe & Central Asia (excluding high income),ECA,2000,68.8570531906331
 Europe & Central Asia (excluding high income),ECA,2001,69.0902777061194
-Europe & Central Asia (excluding high income),ECA,2002,69.3187306210865
+Europe & Central Asia (excluding high income),ECA,2002,69.3187306210866
 Europe & Central Asia (excluding high income),ECA,2003,69.5879019097604
 Europe & Central Asia (excluding high income),ECA,2004,69.7911486482047
 Europe & Central Asia (excluding high income),ECA,2005,69.9595147646973
@@ -1914,16 +1914,16 @@ Europe & Central Asia (excluding high income),ECA,2011,72.1509502224104
 Europe & Central Asia (excluding high income),ECA,2012,72.6735984954506
 Europe & Central Asia (excluding high income),ECA,2013,73.1258294397593
 Europe & Central Asia (excluding high income),ECA,2014,73.4195161256746
-Europe & Central Asia (excluding high income),ECA,2015,73.755408258866
-Europe & Central Asia (excluding high income),ECA,2016,74.0313769065099
-Europe & Central Asia (excluding high income),ECA,2017,74.4033539029015
-Europe & Central Asia (excluding high income),ECA,2018,74.5927989243036
-Europe & Central Asia (excluding high income),ECA,2019,74.8158340567546
-Europe & Central Asia (excluding high income),ECA,2020,73.5536868675669
-Europe & Central Asia (excluding high income),ECA,2021,72.8823762052943
-Europe & Central Asia (excluding high income),ECA,2022,74.5731684190474
-Europe & Central Asia (excluding high income),ECA,2023,74.790141626991
-Europe & Central Asia (excluding high income),ECA,2024,75.1422790044247
+Europe & Central Asia (excluding high income),ECA,2015,73.7554015075483
+Europe & Central Asia (excluding high income),ECA,2016,74.0313227489571
+Europe & Central Asia (excluding high income),ECA,2017,74.403256248422
+Europe & Central Asia (excluding high income),ECA,2018,74.5927164955166
+Europe & Central Asia (excluding high income),ECA,2019,74.8157108760465
+Europe & Central Asia (excluding high income),ECA,2020,73.5536770158296
+Europe & Central Asia (excluding high income),ECA,2021,72.8820575929931
+Europe & Central Asia (excluding high income),ECA,2022,74.5730148340668
+Europe & Central Asia (excluding high income),ECA,2023,74.7903708368035
+Europe & Central Asia (excluding high income),ECA,2024,75.1420912564253
 Europe & Central Asia (IDA & IBRD countries),TEC,2000,68.3665797468115
 Europe & Central Asia (IDA & IBRD countries),TEC,2001,68.5080250387666
 Europe & Central Asia (IDA & IBRD countries),TEC,2002,68.5629095629382
@@ -1931,7 +1931,7 @@ Europe & Central Asia (IDA & IBRD countries),TEC,2003,68.6968166323048
 Europe & Central Asia (IDA & IBRD countries),TEC,2004,69.0029078332647
 Europe & Central Asia (IDA & IBRD countries),TEC,2005,69.1399718973032
 Europe & Central Asia (IDA & IBRD countries),TEC,2006,69.6987479861711
-Europe & Central Asia (IDA & IBRD countries),TEC,2007,70.1803431982886
+Europe & Central Asia (IDA & IBRD countries),TEC,2007,70.1803431982885
 Europe & Central Asia (IDA & IBRD countries),TEC,2008,70.5451641405676
 Europe & Central Asia (IDA & IBRD countries),TEC,2009,71.0832338433596
 Europe & Central Asia (IDA & IBRD countries),TEC,2010,71.4358973425353
@@ -1939,41 +1939,41 @@ Europe & Central Asia (IDA & IBRD countries),TEC,2011,71.9266644042885
 Europe & Central Asia (IDA & IBRD countries),TEC,2012,72.3336150257883
 Europe & Central Asia (IDA & IBRD countries),TEC,2013,72.7942035795041
 Europe & Central Asia (IDA & IBRD countries),TEC,2014,73.0389491798356
-Europe & Central Asia (IDA & IBRD countries),TEC,2015,73.3408132950813
-Europe & Central Asia (IDA & IBRD countries),TEC,2016,73.6902109808947
-Europe & Central Asia (IDA & IBRD countries),TEC,2017,74.1318681774556
-Europe & Central Asia (IDA & IBRD countries),TEC,2018,74.2976622013592
-Europe & Central Asia (IDA & IBRD countries),TEC,2019,74.590946255432
-Europe & Central Asia (IDA & IBRD countries),TEC,2020,73.1492512511888
-Europe & Central Asia (IDA & IBRD countries),TEC,2021,72.1506406826172
-Europe & Central Asia (IDA & IBRD countries),TEC,2022,74.1883654842503
-Europe & Central Asia (IDA & IBRD countries),TEC,2023,74.6977324805541
-Europe & Central Asia (IDA & IBRD countries),TEC,2024,74.965455732724
+Europe & Central Asia (IDA & IBRD countries),TEC,2015,73.3408126018131
+Europe & Central Asia (IDA & IBRD countries),TEC,2016,73.6901931703951
+Europe & Central Asia (IDA & IBRD countries),TEC,2017,74.1318306894182
+Europe & Central Asia (IDA & IBRD countries),TEC,2018,74.2976394841182
+Europe & Central Asia (IDA & IBRD countries),TEC,2019,74.5909028697538
+Europe & Central Asia (IDA & IBRD countries),TEC,2020,73.1492941547041
+Europe & Central Asia (IDA & IBRD countries),TEC,2021,72.1505694993178
+Europe & Central Asia (IDA & IBRD countries),TEC,2022,74.1883577183872
+Europe & Central Asia (IDA & IBRD countries),TEC,2023,74.6978832387302
+Europe & Central Asia (IDA & IBRD countries),TEC,2024,74.9654038245264
 European Union,EUU,2000,77.0782450771112
 European Union,EUU,2001,77.4256390326754
 European Union,EUU,2002,77.5340746440768
 European Union,EUU,2003,77.5923748441053
 European Union,EUU,2004,78.1178281794517
 European Union,EUU,2005,78.2751410316852
-European Union,EUU,2006,78.6721282949285
+European Union,EUU,2006,78.6721290058417
 European Union,EUU,2007,78.9060450955774
 European Union,EUU,2008,79.1296281887548
 European Union,EUU,2009,79.362438680677
 European Union,EUU,2010,79.6354307923887
-European Union,EUU,2011,80.1439505204152
-European Union,EUU,2012,80.1657773209271
-European Union,EUU,2013,80.4734324600181
-European Union,EUU,2014,80.8760173893061
-European Union,EUU,2015,80.5707965259
-European Union,EUU,2016,80.9529785979391
-European Union,EUU,2017,80.9301511681956
-European Union,EUU,2018,81.0303425240609
-European Union,EUU,2019,81.3194524901834
-European Union,EUU,2020,80.4414754678551
-European Union,EUU,2021,80.3071959761975
-European Union,EUU,2022,80.7133261894067
-European Union,EUU,2023,81.4249329538218
-European Union,EUU,2024,81.5608466061313
+European Union,EUU,2011,80.1439566470671
+European Union,EUU,2012,80.1657850971289
+European Union,EUU,2013,80.4733933338806
+European Union,EUU,2014,80.8759860043562
+European Union,EUU,2015,80.5707851891089
+European Union,EUU,2016,80.9529372774219
+European Union,EUU,2017,80.9301413576757
+European Union,EUU,2018,81.0302374333319
+European Union,EUU,2019,81.3194369784185
+European Union,EUU,2020,80.4414101990401
+European Union,EUU,2021,80.3076359514293
+European Union,EUU,2022,80.7137538794939
+European Union,EUU,2023,81.4264214644398
+European Union,EUU,2024,81.5626906625162
 Faroe Islands,FRO,2000,78.4119073170732
 Faroe Islands,FRO,2001,78.6017292682927
 Faroe Islands,FRO,2002,78.7876585365854
@@ -2059,7 +2059,7 @@ Finland,FIN,2024,82.3365853658537
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2007,59.3869849664371
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2008,59.4837004564049
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2009,60.2034410154861
-"Fragility, Conflict, and Violence (FCV) situations",FCV,2010,60.5643645555202
+"Fragility, Conflict, and Violence (FCV) situations",FCV,2010,60.5643645555203
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2011,60.8163900435764
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2012,61.2660438072297
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2013,61.5999075359098
@@ -2073,7 +2073,7 @@ Finland,FIN,2024,82.3365853658537
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2021,62.5059610873484
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2022,63.7521172301914
 "Fragility, Conflict, and Violence (FCV) situations",FCV,2023,64.4403381220651
-"Fragility, Conflict, and Violence (FCV) situations",FCV,2024,64.6903385025454
+"Fragility, Conflict, and Violence (FCV) situations",FCV,2024,64.6900779604081
 France,FRA,2000,79.0560975609756
 France,FRA,2001,79.1585365853659
 France,FRA,2002,79.2609756097561
@@ -2511,7 +2511,7 @@ Heavily indebted poor countries (HIPC),HPC,2008,57.8565431037631
 Heavily indebted poor countries (HIPC),HPC,2009,58.2402216249578
 Heavily indebted poor countries (HIPC),HPC,2010,58.7335452944083
 Heavily indebted poor countries (HIPC),HPC,2011,59.2312188364054
-Heavily indebted poor countries (HIPC),HPC,2012,60.0870140052248
+Heavily indebted poor countries (HIPC),HPC,2012,60.0870140052247
 Heavily indebted poor countries (HIPC),HPC,2013,60.6299359643784
 Heavily indebted poor countries (HIPC),HPC,2014,61.0420808723887
 Heavily indebted poor countries (HIPC),HPC,2015,61.5637757860854
@@ -2524,31 +2524,31 @@ Heavily indebted poor countries (HIPC),HPC,2021,62.5327589317045
 Heavily indebted poor countries (HIPC),HPC,2022,63.8422370507134
 Heavily indebted poor countries (HIPC),HPC,2023,64.7182457242664
 Heavily indebted poor countries (HIPC),HPC,2024,64.9203978854631
-High income,,2000,76.0417568742861
-High income,,2001,76.314713845043
-High income,,2002,76.4394038716135
-High income,,2003,76.5483183567683
-High income,,2004,76.989926505118
-High income,,2005,77.1096843955119
-High income,,2006,77.5422883584084
-High income,,2007,77.8631136411291
-High income,,2008,78.0528402965478
-High income,,2009,78.4049799603676
-High income,,2010,78.595666415872
-High income,,2011,78.9211245686884
-High income,,2012,79.0753405199988
-High income,,2013,79.3127011755769
-High income,,2014,79.5653520772765
-High income,,2015,79.5243179141672
-High income,,2016,79.7243110737375
-High income,,2017,79.8536233801599
-High income,,2018,79.9659745020771
-High income,,2019,80.1992615325159
-High income,,2020,79.2041410409855
-High income,,2021,78.7981548654152
-High income,,2022,79.4268609745508
-High income,,2023,80.1496802618874
-High income,,2024,80.3938747881043
+High income,,2000,76.0417764338758
+High income,,2001,76.3147365390495
+High income,,2002,76.4394222960283
+High income,,2003,76.5483292658928
+High income,,2004,76.9899167483611
+High income,,2005,77.109671831008
+High income,,2006,77.5422772186285
+High income,,2007,77.8631127380821
+High income,,2008,78.0528437235917
+High income,,2009,78.4049896678737
+High income,,2010,78.5957291530087
+High income,,2011,78.9212209576935
+High income,,2012,79.0754736820066
+High income,,2013,79.3127968971529
+High income,,2014,79.5654119600718
+High income,,2015,79.5244549046907
+High income,,2016,79.7245276398913
+High income,,2017,79.8539361259117
+High income,,2018,79.9662730215553
+High income,,2019,80.1995499264164
+High income,,2020,79.2041203664052
+High income,,2021,78.7987513891398
+High income,,2022,79.4278874854905
+High income,,2023,80.151387773269
+High income,,2024,80.3955690924418
 Honduras,HND,2000,68.302
 Honduras,HND,2001,68.491
 Honduras,HND,2002,68.714
@@ -2638,17 +2638,17 @@ IBRD only,IBD,2010,71.5021795019761
 IBRD only,IBD,2011,71.8270333930904
 IBRD only,IBD,2012,72.1636704451454
 IBRD only,IBD,2013,72.4633474422255
-IBRD only,IBD,2014,72.7509651570745
-IBRD only,IBD,2015,73.0328490236397
-IBRD only,IBD,2016,73.2592309044272
-IBRD only,IBD,2017,73.4857607809887
-IBRD only,IBD,2018,73.794943952938
-IBRD only,IBD,2019,74.031271888226
-IBRD only,IBD,2020,73.2951356970762
-IBRD only,IBD,2021,71.974203378406
-IBRD only,IBD,2022,74.2512821129351
-IBRD only,IBD,2023,74.5179764623959
-IBRD only,IBD,2024,74.6728746420716
+IBRD only,IBD,2014,72.7509651570744
+IBRD only,IBD,2015,73.0328491638824
+IBRD only,IBD,2016,73.2592305220174
+IBRD only,IBD,2017,73.4857605185467
+IBRD only,IBD,2018,73.7949452743116
+IBRD only,IBD,2019,74.0312731869982
+IBRD only,IBD,2020,73.2951361792407
+IBRD only,IBD,2021,71.9741983315612
+IBRD only,IBD,2022,74.2512756098557
+IBRD only,IBD,2023,74.5179902725499
+IBRD only,IBD,2024,74.6728715011236
 Iceland,ISL,2000,79.6536585365854
 Iceland,ISL,2001,80.690243902439
 Iceland,ISL,2002,80.5024390243903
@@ -2677,34 +2677,34 @@ Iceland,ISL,2024,82.809756097561
 IDA & IBRD total,IBT,2000,65.6568764523372
 IDA & IBRD total,IBT,2001,65.9675772813036
 IDA & IBRD total,IBT,2002,66.2945209481454
-IDA & IBRD total,IBT,2003,66.5877558604324
+IDA & IBRD total,IBT,2003,66.5877558604325
 IDA & IBRD total,IBT,2004,66.8247049419343
 IDA & IBRD total,IBT,2005,67.2256354770038
 IDA & IBRD total,IBT,2006,67.6024062399178
 IDA & IBRD total,IBT,2007,67.9670001124436
 IDA & IBRD total,IBT,2008,68.1843907566278
 IDA & IBRD total,IBT,2009,68.58797297018
-IDA & IBRD total,IBT,2010,68.9266614063009
+IDA & IBRD total,IBT,2010,68.9266614063008
 IDA & IBRD total,IBT,2011,69.2357087629053
 IDA & IBRD total,IBT,2012,69.574186280902
 IDA & IBRD total,IBT,2013,69.8695763064636
 IDA & IBRD total,IBT,2014,70.1214372145127
-IDA & IBRD total,IBT,2015,70.3727711035674
-IDA & IBRD total,IBT,2016,70.6151792552285
-IDA & IBRD total,IBT,2017,70.8321134052096
-IDA & IBRD total,IBT,2018,71.1543116878265
-IDA & IBRD total,IBT,2019,71.3952528317139
-IDA & IBRD total,IBT,2020,70.7501213262472
-IDA & IBRD total,IBT,2021,69.6690947451642
-IDA & IBRD total,IBT,2022,71.6790095761174
-IDA & IBRD total,IBT,2023,71.9999928217283
-IDA & IBRD total,IBT,2024,72.1341361054704
+IDA & IBRD total,IBT,2015,70.3727725426203
+IDA & IBRD total,IBT,2016,70.6151850630754
+IDA & IBRD total,IBT,2017,70.832123365157
+IDA & IBRD total,IBT,2018,71.1543262037398
+IDA & IBRD total,IBT,2019,71.3952725988781
+IDA & IBRD total,IBT,2020,70.7501446118079
+IDA & IBRD total,IBT,2021,69.6691165386889
+IDA & IBRD total,IBT,2022,71.6790425053239
+IDA & IBRD total,IBT,2023,72.000052334977
+IDA & IBRD total,IBT,2024,72.1341732280601
 IDA blend,IDB,2000,55.5992722966425
 IDA blend,IDB,2001,55.889906446422
 IDA blend,IDB,2002,56.270235525387
 IDA blend,IDB,2003,56.6359126305936
 IDA blend,IDB,2004,57.0294559998555
-IDA blend,IDB,2005,56.9989286118875
+IDA blend,IDB,2005,56.9989286118874
 IDA blend,IDB,2006,57.7016203087693
 IDA blend,IDB,2007,58.0600906051007
 IDA blend,IDB,2008,58.4143046583873
@@ -2719,8 +2719,8 @@ IDA blend,IDB,2016,60.5761664527178
 IDA blend,IDB,2017,60.818392907263
 IDA blend,IDB,2018,61.0740542759518
 IDA blend,IDB,2019,61.3259973798573
-IDA blend,IDB,2020,60.818006614062
-IDA blend,IDB,2021,60.876535738179
+IDA blend,IDB,2020,60.8180066140619
+IDA blend,IDB,2021,60.8765357381791
 IDA blend,IDB,2022,62.1288641416852
 IDA blend,IDB,2023,62.4621643327349
 IDA blend,IDB,2024,62.619940785485
@@ -2748,10 +2748,10 @@ IDA only,IDX,2020,65.4148502167518
 IDA only,IDX,2021,64.8793395181521
 IDA only,IDX,2022,66.3634983426878
 IDA only,IDX,2023,67.0575957681524
-IDA only,IDX,2024,67.2462931175476
+IDA only,IDX,2024,67.2461436073277
 IDA total,IDA,2000,56.4104989348264
 IDA total,IDA,2001,56.8798581050815
-IDA total,IDA,2002,57.3489936510873
+IDA total,IDA,2002,57.3489936510874
 IDA total,IDA,2003,57.8426411102076
 IDA total,IDA,2004,58.2280770979487
 IDA total,IDA,2005,58.6492614977887
@@ -2773,7 +2773,7 @@ IDA total,IDA,2020,63.8036707405637
 IDA total,IDA,2021,63.4785278004251
 IDA total,IDA,2022,64.8837178854478
 IDA total,IDA,2023,65.4550660808135
-IDA total,IDA,2024,65.6366628053028
+IDA total,IDA,2024,65.6365357826707
 India,IND,2000,62.749
 India,IND,2001,63.158
 India,IND,2002,63.649
@@ -3274,31 +3274,31 @@ Lao PDR,LAO,2021,67.807
 Lao PDR,LAO,2022,68.715
 Lao PDR,LAO,2023,68.964
 Lao PDR,LAO,2024,69.225
-Late-demographic dividend,LTE,2000,71.2853076947069
-Late-demographic dividend,LTE,2001,71.6274933298313
-Late-demographic dividend,LTE,2002,71.9275718160017
-Late-demographic dividend,LTE,2003,72.3420403334068
-Late-demographic dividend,LTE,2004,72.622308504374
-Late-demographic dividend,LTE,2005,73.007214154553
-Late-demographic dividend,LTE,2006,73.3817363374868
-Late-demographic dividend,LTE,2007,73.7749281005029
-Late-demographic dividend,LTE,2008,73.9252633570755
-Late-demographic dividend,LTE,2009,74.3481601286124
-Late-demographic dividend,LTE,2010,74.7108209347901
-Late-demographic dividend,LTE,2011,74.9999962879426
-Late-demographic dividend,LTE,2012,75.2993648872023
-Late-demographic dividend,LTE,2013,75.5790485316218
-Late-demographic dividend,LTE,2014,75.8239893452748
-Late-demographic dividend,LTE,2015,76.0762328807769
-Late-demographic dividend,LTE,2016,76.2928997245812
-Late-demographic dividend,LTE,2017,76.4174343501022
-Late-demographic dividend,LTE,2018,76.7781489421434
-Late-demographic dividend,LTE,2019,76.9979606258316
-Late-demographic dividend,LTE,2020,76.6935638089228
-Late-demographic dividend,LTE,2021,76.3060137275686
-Late-demographic dividend,LTE,2022,76.9543673255695
-Late-demographic dividend,LTE,2023,77.1240537371626
-Late-demographic dividend,LTE,2024,77.2329659519788
+Late-demographic dividend,LTE,2000,71.2852475127994
+Late-demographic dividend,LTE,2001,71.6274285498564
+Late-demographic dividend,LTE,2002,71.9275075379999
+Late-demographic dividend,LTE,2003,72.3419848525265
+Late-demographic dividend,LTE,2004,72.6223539870572
+Late-demographic dividend,LTE,2005,73.0073632221062
+Late-demographic dividend,LTE,2006,73.3818678142916
+Late-demographic dividend,LTE,2007,73.7749459944245
+Late-demographic dividend,LTE,2008,73.9253067272033
+Late-demographic dividend,LTE,2009,74.348221688964
+Late-demographic dividend,LTE,2010,74.7110343251068
+Late-demographic dividend,LTE,2011,75.0002420991654
+Late-demographic dividend,LTE,2012,75.2996248536496
+Late-demographic dividend,LTE,2013,75.5792601358596
+Late-demographic dividend,LTE,2014,75.8241495140325
+Late-demographic dividend,LTE,2015,76.0764642861538
+Late-demographic dividend,LTE,2016,76.2932415872685
+Late-demographic dividend,LTE,2017,76.4178746165072
+Late-demographic dividend,LTE,2018,76.778571700615
+Late-demographic dividend,LTE,2019,76.9983163768804
+Late-demographic dividend,LTE,2020,76.6935401099866
+Late-demographic dividend,LTE,2021,76.3063649677085
+Late-demographic dividend,LTE,2022,76.9548125513402
+Late-demographic dividend,LTE,2023,77.1248468739095
+Late-demographic dividend,LTE,2024,77.2334824951541
 Latin America & Caribbean,LCN,2000,70.8691414957334
 Latin America & Caribbean,LCN,2001,71.1505464911298
 Latin America & Caribbean,LCN,2002,71.5629004971875
@@ -3323,7 +3323,7 @@ Latin America & Caribbean,LCN,2020,73.1889367787058
 Latin America & Caribbean,LCN,2021,71.8141764640132
 Latin America & Caribbean,LCN,2022,74.6472096226697
 Latin America & Caribbean,LCN,2023,75.6435273357906
-Latin America & Caribbean,LCN,2024,75.8179100020065
+Latin America & Caribbean,LCN,2024,75.8179100236377
 Latin America & Caribbean (excluding high income),LAC,2000,70.5498986335483
 Latin America & Caribbean (excluding high income),LAC,2001,70.8246679458028
 Latin America & Caribbean (excluding high income),LAC,2002,71.2447484060795
@@ -3335,7 +3335,7 @@ Latin America & Caribbean (excluding high income),LAC,2007,72.7789303182258
 Latin America & Caribbean (excluding high income),LAC,2008,72.9784448770196
 Latin America & Caribbean (excluding high income),LAC,2009,73.1637293630776
 Latin America & Caribbean (excluding high income),LAC,2010,73.1176199242098
-Latin America & Caribbean (excluding high income),LAC,2011,73.6572563740251
+Latin America & Caribbean (excluding high income),LAC,2011,73.6572563740252
 Latin America & Caribbean (excluding high income),LAC,2012,73.9046419624981
 Latin America & Caribbean (excluding high income),LAC,2013,74.1119744203538
 Latin America & Caribbean (excluding high income),LAC,2014,74.2961500729974
@@ -3352,7 +3352,7 @@ Latin America & Caribbean (excluding high income),LAC,2024,75.5362004917305
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2000,70.7184102333167
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2001,70.9952366364032
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2002,71.4081069056409
-Latin America & the Caribbean (IDA & IBRD countries),TLA,2003,71.719940779411
+Latin America & the Caribbean (IDA & IBRD countries),TLA,2003,71.7199407794109
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2004,72.0585594152496
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2005,72.4275917225936
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2006,72.7029489273067
@@ -3373,7 +3373,7 @@ Latin America & the Caribbean (IDA & IBRD countries),TLA,2020,73.0747493617473
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2021,71.7449274626405
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2022,74.5684293540859
 Latin America & the Caribbean (IDA & IBRD countries),TLA,2023,75.5699258379688
-Latin America & the Caribbean (IDA & IBRD countries),TLA,2024,75.7447305457285
+Latin America & the Caribbean (IDA & IBRD countries),TLA,2024,75.7447305457286
 Latvia,LVA,2000,70.3146341463415
 Latvia,LVA,2001,70.7609756097561
 Latvia,LVA,2002,70.9609756097561
@@ -3408,9 +3408,9 @@ Least developed countries: UN classification,LDC,2005,58.3100149055359
 Least developed countries: UN classification,LDC,2006,59.0169336288555
 Least developed countries: UN classification,LDC,2007,59.6139962487597
 Least developed countries: UN classification,LDC,2008,59.8135647530126
-Least developed countries: UN classification,LDC,2009,60.5743561841469
+Least developed countries: UN classification,LDC,2009,60.574356184147
 Least developed countries: UN classification,LDC,2010,61.0428031511838
-Least developed countries: UN classification,LDC,2011,61.5023936634083
+Least developed countries: UN classification,LDC,2011,61.5023936634084
 Least developed countries: UN classification,LDC,2012,62.2276732048151
 Least developed countries: UN classification,LDC,2013,62.7257554327064
 Least developed countries: UN classification,LDC,2014,62.9617174792618
@@ -3574,7 +3574,7 @@ Lithuania,LTU,2021,74.0365853658537
 Lithuania,LTU,2022,75.6439024390244
 Lithuania,LTU,2023,77.290243902439
 Lithuania,LTU,2024,77.1951219512195
-Low & middle income,LMY,2000,65.5026469068865
+Low & middle income,LMY,2000,65.5026469068866
 Low & middle income,LMY,2001,65.8252012990643
 Low & middle income,LMY,2002,66.1730202625342
 Low & middle income,LMY,2003,66.5206935734983
@@ -3582,23 +3582,23 @@ Low & middle income,LMY,2004,66.7485375374222
 Low & middle income,LMY,2005,67.1609764802491
 Low & middle income,LMY,2006,67.5165744610236
 Low & middle income,LMY,2007,67.8705140876484
-Low & middle income,LMY,2008,68.085852981869
+Low & middle income,LMY,2008,68.0858529818689
 Low & middle income,LMY,2009,68.4826507476362
 Low & middle income,LMY,2010,68.829079801859
 Low & middle income,LMY,2011,69.1237816714452
 Low & middle income,LMY,2012,69.4672754810116
 Low & middle income,LMY,2013,69.7578943672838
 Low & middle income,LMY,2014,70.0129747334528
-Low & middle income,LMY,2015,70.2660277698023
-Low & middle income,LMY,2016,70.5023449377455
-Low & middle income,LMY,2017,70.7083294342373
-Low & middle income,LMY,2018,71.0377085637557
-Low & middle income,LMY,2019,71.2751936184694
-Low & middle income,LMY,2020,70.6688288777218
-Low & middle income,LMY,2021,69.5994726083483
-Low & middle income,LMY,2022,71.5990630119306
-Low & middle income,LMY,2023,71.8872400935005
-Low & middle income,LMY,2024,72.02401270252
+Low & middle income,LMY,2015,70.2660293128511
+Low & middle income,LMY,2016,70.5023512082379
+Low & middle income,LMY,2017,70.7083402123254
+Low & middle income,LMY,2018,71.0377241707525
+Low & middle income,LMY,2019,71.2752149075432
+Low & middle income,LMY,2020,70.6688536586486
+Low & middle income,LMY,2021,69.5994957182599
+Low & middle income,LMY,2022,71.5990978059365
+Low & middle income,LMY,2023,71.8873034741278
+Low & middle income,LMY,2024,72.0240498336341
 Low income,,2000,53.5658266787602
 Low income,,2001,54.0977622538533
 Low income,,2002,54.5883733134626
@@ -3617,13 +3617,13 @@ Low income,,2014,61.2355124632344
 Low income,,2015,61.4773611355614
 Low income,,2016,61.9153373144368
 Low income,,2017,62.1652180538127
-Low income,,2018,62.8810663634809
+Low income,,2018,62.8810663634808
 Low income,,2019,63.3423644700836
 Low income,,2020,63.3985123751127
 Low income,,2021,62.9162289932422
 Low income,,2022,64.0824869475372
 Low income,,2023,65.0356834241329
-Low income,,2024,65.236848074161
+Low income,,2024,65.2364981763832
 Lower middle income,,2000,61.067603976086
 Lower middle income,,2001,61.4468342858288
 Lower middle income,,2002,61.926798189265
@@ -3632,7 +3632,7 @@ Lower middle income,,2004,62.7587875522039
 Lower middle income,,2005,63.1102278346515
 Lower middle income,,2006,63.5808285753849
 Lower middle income,,2007,63.9765127251389
-Lower middle income,,2008,64.2324104108652
+Lower middle income,,2008,64.2324104108653
 Lower middle income,,2009,64.7622113931181
 Lower middle income,,2010,65.0880690485672
 Lower middle income,,2011,65.5448113702143
@@ -3641,7 +3641,7 @@ Lower middle income,,2013,66.2887596631171
 Lower middle income,,2014,66.6478228672882
 Lower middle income,,2015,66.9713052944827
 Lower middle income,,2016,67.3084956145481
-Lower middle income,,2017,67.6239325402262
+Lower middle income,,2017,67.6239325402261
 Lower middle income,,2018,67.9414432210583
 Lower middle income,,2019,68.2362841633293
 Lower middle income,,2020,67.6210996997917
@@ -3974,31 +3974,31 @@ Mexico,MEX,2024,75.264
 "Micronesia, Fed. Sts.",FSM,2022,66.961
 "Micronesia, Fed. Sts.",FSM,2023,67.198
 "Micronesia, Fed. Sts.",FSM,2024,67.357
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2000,66.2225138150545
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2001,66.597196122581
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2002,66.9641479857025
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2003,67.083794061249
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2004,67.5318434649336
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2005,67.529947021124
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2006,68.0590796974229
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2007,68.346588319376
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2008,68.7041650814368
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2009,68.9987213130448
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2010,69.2105446964534
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2011,69.3940300698411
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2012,69.4551250054337
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2013,69.7083402537461
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2014,69.9897867130321
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2015,70.1510409297575
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2016,70.4288635225293
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2017,70.7096592741194
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2018,70.9403213532696
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2019,71.2438695042576
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2020,69.9110789555644
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2021,69.7113193479505
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2022,71.6917293154863
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2023,72.0838364704564
-"Middle East, North Africa, Afghanistan & Pakistan",MEA,2024,72.3150125047629
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2000,66.2219478859908
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2001,66.5965895280991
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2002,66.9635584248923
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2003,67.0832701884049
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2004,67.5322510425323
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2005,67.531307874278
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2006,68.0602193198843
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2007,68.3467436983971
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2008,68.7045094745689
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2009,68.9991990051609
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2010,69.2121538457324
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2011,69.3958204307594
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2012,69.4569921491424
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2013,69.7098130981824
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2014,69.9908662010086
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2015,70.1526031189657
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2016,70.4311920405942
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2017,70.712580337411
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2018,70.9432132095445
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2019,71.2463982715135
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2020,69.9116275657343
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2021,69.7149219864943
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2022,71.6953000125963
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2023,72.0890799341214
+"Middle East, North Africa, Afghanistan & Pakistan",MEA,2024,72.3185863788077
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2000,65.6368471519478
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2001,65.9952073676464
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2002,66.3529323677295
@@ -4009,7 +4009,7 @@ Mexico,MEX,2024,75.264
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2007,67.6503603993861
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2008,67.9910660173055
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2009,68.2744546682628
-"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2010,68.4912505131131
+"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2010,68.4912505131132
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2011,68.6624095113408
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2012,68.6913310388784
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2013,68.9136300385634
@@ -4020,10 +4020,10 @@ Mexico,MEX,2024,75.264
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2018,70.0733668958653
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2019,70.417484585256
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2020,69.050634286622
-"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2021,68.9280214782653
+"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2021,68.9280214782652
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2022,71.0055315443397
 "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2023,71.2758849884582
-"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2024,71.4871863765917
+"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",MNA,2024,71.4871347404312
 "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2000,65.6072409047927
 "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2001,65.9712698137957
 "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2002,66.3239554028688
@@ -4048,7 +4048,7 @@ Mexico,MEX,2024,75.264
 "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2021,68.893103228232
 "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2022,70.965432550888
 "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2023,71.3194560888195
-"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2024,71.5035205544958
+"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",TMN,2024,71.5034693392804
 Middle income,MIC,2000,66.5190293920721
 Middle income,MIC,2001,66.8362757800678
 Middle income,MIC,2002,67.1873346010373
@@ -4064,16 +4064,16 @@ Middle income,MIC,2011,70.0433399389519
 Middle income,MIC,2012,70.3714424713366
 Middle income,MIC,2013,70.653650805728
 Middle income,MIC,2014,70.9352424200034
-Middle income,MIC,2015,71.2016487222758
-Middle income,MIC,2016,71.4300275716491
-Middle income,MIC,2017,71.6459926445355
-Middle income,MIC,2018,71.9484629361219
-Middle income,MIC,2019,72.1773912892027
-Middle income,MIC,2020,71.5113174647439
-Middle income,MIC,2021,70.3885567961503
-Middle income,MIC,2022,72.5034114518772
-Middle income,MIC,2023,72.7277443304535
-Middle income,MIC,2024,72.8726073761326
+Middle income,MIC,2015,71.2016498926468
+Middle income,MIC,2016,71.4300320722184
+Middle income,MIC,2017,71.6460004923504
+Middle income,MIC,2018,71.9484749244748
+Middle income,MIC,2019,72.1774075971133
+Middle income,MIC,2020,71.511336376991
+Middle income,MIC,2021,70.3885726246966
+Middle income,MIC,2022,72.5034352484609
+Middle income,MIC,2023,72.7277964038986
+Middle income,MIC,2024,72.8726367560177
 Moldova,MDA,2000,67.462
 Moldova,MDA,2001,67.672
 Moldova,MDA,2002,67.793
@@ -4580,25 +4580,25 @@ OECD members,OED,2002,77.2833606924084
 OECD members,OED,2003,77.4260355491099
 OECD members,OED,2004,77.8261405899935
 OECD members,OED,2005,77.9539871455081
-OECD members,OED,2006,78.2501352258837
+OECD members,OED,2006,78.2501356569141
 OECD members,OED,2007,78.4729454763552
 OECD members,OED,2008,78.6146332445559
 OECD members,OED,2009,78.8670589595977
 OECD members,OED,2010,79.0473008520596
-OECD members,OED,2011,79.2685938676768
-OECD members,OED,2012,79.429885982955
-OECD members,OED,2013,79.6249265687691
-OECD members,OED,2014,79.876650819389
-OECD members,OED,2015,79.7619467978058
-OECD members,OED,2016,79.8914217482035
-OECD members,OED,2017,79.9309175598336
-OECD members,OED,2018,80.0273651713987
-OECD members,OED,2019,80.2449221878264
-OECD members,OED,2020,78.9578582698334
-OECD members,OED,2021,78.5867205183939
-OECD members,OED,2022,79.5170877696899
-OECD members,OED,2023,80.1629734061989
-OECD members,OED,2024,80.3985705098059
+OECD members,OED,2011,79.2686015227147
+OECD members,OED,2012,79.4298979392815
+OECD members,OED,2013,79.6249144230568
+OECD members,OED,2014,79.8766272812972
+OECD members,OED,2015,79.7619326054273
+OECD members,OED,2016,79.8913925373657
+OECD members,OED,2017,79.9308939928903
+OECD members,OED,2018,80.0273078325334
+OECD members,OED,2019,80.2448938710285
+OECD members,OED,2020,78.9577955762392
+OECD members,OED,2021,78.5869300640645
+OECD members,OED,2022,79.5176172992883
+OECD members,OED,2023,80.1640508428692
+OECD members,OED,2024,80.3998631595918
 Oman,OMN,2000,73.643
 Oman,OMN,2001,73.979
 Oman,OMN,2002,74.276
@@ -4639,7 +4639,7 @@ Other small states,OSS,2011,69.9373436903887
 Other small states,OSS,2012,70.3920318149408
 Other small states,OSS,2013,70.8040790092001
 Other small states,OSS,2014,71.0941610047193
-Other small states,OSS,2015,71.4757935597765
+Other small states,OSS,2015,71.4753767697273
 Other small states,OSS,2016,71.7707341897412
 Other small states,OSS,2017,72.1178742995091
 Other small states,OSS,2018,72.4217850423792
@@ -4663,7 +4663,7 @@ Pacific island small states,PSS,2010,67.9059171883101
 Pacific island small states,PSS,2011,68.0222810195532
 Pacific island small states,PSS,2012,67.6660532253593
 Pacific island small states,PSS,2013,68.0054625635404
-Pacific island small states,PSS,2014,68.0376132124002
+Pacific island small states,PSS,2014,68.0376132124003
 Pacific island small states,PSS,2015,68.1166096033138
 Pacific island small states,PSS,2016,68.2856508563666
 Pacific island small states,PSS,2017,68.5192875005129
@@ -4671,7 +4671,7 @@ Pacific island small states,PSS,2018,68.5825887890247
 Pacific island small states,PSS,2019,68.6421578303985
 Pacific island small states,PSS,2020,68.3568108792759
 Pacific island small states,PSS,2021,67.4810209240703
-Pacific island small states,PSS,2022,69.1004348993562
+Pacific island small states,PSS,2022,69.1004348993561
 Pacific island small states,PSS,2023,69.2745949035856
 Pacific island small states,PSS,2024,69.440356940231
 Pakistan,PAK,2000,61.903
@@ -4899,7 +4899,7 @@ Portugal,PRT,2021,81.3780487804878
 Portugal,PRT,2022,81.6317073170732
 Portugal,PRT,2023,82.3292682926829
 Portugal,PRT,2024,82.3829268292683
-Post-demographic dividend,PST,2000,77.3513756471438
+Post-demographic dividend,PST,2000,77.3513756471437
 Post-demographic dividend,PST,2001,77.6340698596268
 Post-demographic dividend,PST,2002,77.771842585777
 Post-demographic dividend,PST,2003,77.8873480039422
@@ -4910,20 +4910,20 @@ Post-demographic dividend,PST,2007,78.9805173339684
 Post-demographic dividend,PST,2008,79.1456240590947
 Post-demographic dividend,PST,2009,79.4684041481196
 Post-demographic dividend,PST,2010,79.6785405516336
-Post-demographic dividend,PST,2011,79.9443824717696
-Post-demographic dividend,PST,2012,80.088710974095
-Post-demographic dividend,PST,2013,80.2734408942833
-Post-demographic dividend,PST,2014,80.5389847887351
-Post-demographic dividend,PST,2015,80.4400588000626
-Post-demographic dividend,PST,2016,80.611199448631
-Post-demographic dividend,PST,2017,80.6648214527058
-Post-demographic dividend,PST,2018,80.7434751770259
-Post-demographic dividend,PST,2019,80.9699107710013
-Post-demographic dividend,PST,2020,80.0657027820539
-Post-demographic dividend,PST,2021,79.7932796702764
-Post-demographic dividend,PST,2022,80.1925594478523
-Post-demographic dividend,PST,2023,80.8342678318764
-Post-demographic dividend,PST,2024,81.1124065061669
+Post-demographic dividend,PST,2011,79.9443865071209
+Post-demographic dividend,PST,2012,80.0887153230731
+Post-demographic dividend,PST,2013,80.2734257661826
+Post-demographic dividend,PST,2014,80.5389668945681
+Post-demographic dividend,PST,2015,80.4400518060431
+Post-demographic dividend,PST,2016,80.6111781855655
+Post-demographic dividend,PST,2017,80.6648109348114
+Post-demographic dividend,PST,2018,80.7434250383522
+Post-demographic dividend,PST,2019,80.969895305161
+Post-demographic dividend,PST,2020,80.0656638191155
+Post-demographic dividend,PST,2021,79.7934813977478
+Post-demographic dividend,PST,2022,80.1929664544898
+Post-demographic dividend,PST,2023,80.8352254505623
+Post-demographic dividend,PST,2024,81.1135017655216
 Pre-demographic dividend,PRE,2000,51.7498417942543
 Pre-demographic dividend,PRE,2001,52.2506407628639
 Pre-demographic dividend,PRE,2002,52.7410145652031
@@ -4938,7 +4938,7 @@ Pre-demographic dividend,PRE,2010,57.1220509386403
 Pre-demographic dividend,PRE,2011,57.3117928365729
 Pre-demographic dividend,PRE,2012,58.015496924455
 Pre-demographic dividend,PRE,2013,58.4505165351906
-Pre-demographic dividend,PRE,2014,58.6086413580859
+Pre-demographic dividend,PRE,2014,58.608641358086
 Pre-demographic dividend,PRE,2015,58.9361548123525
 Pre-demographic dividend,PRE,2016,59.2361026971089
 Pre-demographic dividend,PRE,2017,59.5398409028105
@@ -5389,7 +5389,7 @@ Small states,SST,2011,70.0014375655617
 Small states,SST,2012,70.2725959153837
 Small states,SST,2013,70.6156980246326
 Small states,SST,2014,70.850031877117
-Small states,SST,2015,71.1218770493238
+Small states,SST,2015,71.1215974103823
 Small states,SST,2016,71.3735507555474
 Small states,SST,2017,71.6518752446228
 Small states,SST,2018,71.8640735615265
@@ -5398,7 +5398,7 @@ Small states,SST,2020,71.8255552822673
 Small states,SST,2021,70.7756825891382
 Small states,SST,2022,72.380297225352
 Small states,SST,2023,72.9130400157843
-Small states,SST,2024,73.1115272530591
+Small states,SST,2024,73.1115272530592
 Solomon Islands,SLB,2000,67.116
 Solomon Islands,SLB,2001,67.237
 Solomon Islands,SLB,2002,67.35
@@ -5481,7 +5481,7 @@ South Asia,SAS,2003,64.2408303344517
 South Asia,SAS,2004,64.5911610689622
 South Asia,SAS,2005,65.131596636791
 South Asia,SAS,2006,65.5691020177667
-South Asia,SAS,2007,65.9890229742237
+South Asia,SAS,2007,65.9890229742236
 South Asia,SAS,2008,66.4314116387286
 South Asia,SAS,2009,66.84109704634
 South Asia,SAS,2010,67.3525068406787
@@ -5720,7 +5720,7 @@ Sub-Saharan Africa,SSF,2017,60.1584852136877
 Sub-Saharan Africa,SSF,2018,60.7668941967258
 Sub-Saharan Africa,SSF,2019,61.129417043288
 Sub-Saharan Africa,SSF,2020,61.1676740309985
-Sub-Saharan Africa,SSF,2021,60.7030048050854
+Sub-Saharan Africa,SSF,2021,60.7030048050853
 Sub-Saharan Africa,SSF,2022,61.8569116778883
 Sub-Saharan Africa,SSF,2023,62.6027406477464
 Sub-Saharan Africa,SSF,2024,62.8036817702073
@@ -5757,9 +5757,9 @@ Sub-Saharan Africa (IDA & IBRD countries),TSS,2004,53.3453281368772
 Sub-Saharan Africa (IDA & IBRD countries),TSS,2005,53.8922539208949
 Sub-Saharan Africa (IDA & IBRD countries),TSS,2006,54.589354695264
 Sub-Saharan Africa (IDA & IBRD countries),TSS,2007,55.2628174960913
-Sub-Saharan Africa (IDA & IBRD countries),TSS,2008,55.8870079518375
+Sub-Saharan Africa (IDA & IBRD countries),TSS,2008,55.8870079518376
 Sub-Saharan Africa (IDA & IBRD countries),TSS,2009,56.367784162949
-Sub-Saharan Africa (IDA & IBRD countries),TSS,2010,57.1070978442849
+Sub-Saharan Africa (IDA & IBRD countries),TSS,2010,57.107097844285
 Sub-Saharan Africa (IDA & IBRD countries),TSS,2011,57.4734640185534
 Sub-Saharan Africa (IDA & IBRD countries),TSS,2012,58.2283469511484
 Sub-Saharan Africa (IDA & IBRD countries),TSS,2013,58.7182244214244
@@ -6334,21 +6334,21 @@ Upper middle income,,2006,72.4525884801853
 Upper middle income,,2007,72.7823708143533
 Upper middle income,,2008,72.9550753875567
 Upper middle income,,2009,73.3132971210626
-Upper middle income,,2010,73.6577099377767
+Upper middle income,,2010,73.6577099377766
 Upper middle income,,2011,73.908118420453
-Upper middle income,,2012,74.2134955628204
+Upper middle income,,2012,74.2134955628203
 Upper middle income,,2013,74.4566962922526
 Upper middle income,,2014,74.6951643017581
-Upper middle income,,2015,74.934843438781
-Upper middle income,,2016,75.0906548982392
-Upper middle income,,2017,75.2402306964393
-Upper middle income,,2018,75.5511819443353
-Upper middle income,,2019,75.7442027654668
-Upper middle income,,2020,75.0593316548277
-Upper middle income,,2021,74.4180568484505
-Upper middle income,,2022,75.7285192648647
-Upper middle income,,2023,75.9179864449912
-Upper middle income,,2024,76.0451247995029
+Upper middle income,,2015,74.9348416088489
+Upper middle income,,2016,75.0906451616699
+Upper middle income,,2017,75.2402157008681
+Upper middle income,,2018,75.5511644355756
+Upper middle income,,2019,75.7441780821558
+Upper middle income,,2020,75.05929743714
+Upper middle income,,2021,74.4179891090147
+Upper middle income,,2022,75.7284607307991
+Upper middle income,,2023,75.9179469883525
+Upper middle income,,2024,76.0450684721326
 Uruguay,URY,2000,74.693
 Uruguay,URY,2001,74.987
 Uruguay,URY,2002,74.979
@@ -6524,31 +6524,31 @@ West Bank and Gaza,PSE,2021,73.89
 West Bank and Gaza,PSE,2022,76.662
 West Bank and Gaza,PSE,2023,65.17
 West Bank and Gaza,PSE,2024,69.213
-World,WLD,2000,67.650477873849
-World,WLD,2001,67.9451852910729
-World,WLD,2002,68.2313680755001
-World,WLD,2003,68.5157832704694
-World,WLD,2004,68.7710985282212
-World,WLD,2005,69.111445965915
-World,WLD,2006,69.4690022328376
-World,WLD,2007,69.8049778312625
-World,WLD,2008,70.0043236169628
-World,WLD,2009,70.3803491247646
-World,WLD,2010,70.6826307784169
-World,WLD,2011,70.9688028224075
-World,WLD,2012,71.2645542969028
-World,WLD,2013,71.5334887297047
-World,WLD,2014,71.7763867362612
-World,WLD,2015,71.9656376386893
-World,WLD,2016,72.1858228976021
-World,WLD,2017,72.3662967648278
-World,WLD,2018,72.6442408544831
-World,WLD,2019,72.869911203356
-World,WLD,2020,72.1832040176208
-World,WLD,2021,71.2160780260296
-World,WLD,2022,72.9689585478052
-World,WLD,2023,73.3302230276375
-World,WLD,2024,73.4818184164654
+World,WLD,2000,67.6504396141276
+World,WLD,2001,67.9451435568208
+World,WLD,2002,68.2313267448811
+World,WLD,2003,68.5157468117208
+World,WLD,2004,68.771127903725
+World,WLD,2005,69.1115416819
+World,WLD,2006,69.4690857252565
+World,WLD,2007,69.804989192713
+World,WLD,2008,70.0043496602922
+World,WLD,2009,70.3803854680036
+World,WLD,2010,70.682753753682
+World,WLD,2011,70.9689514027432
+World,WLD,2012,71.2647174752837
+World,WLD,2013,71.5336007710135
+World,WLD,2014,71.7764475019283
+World,WLD,2015,71.9657378142368
+World,WLD,2016,72.1859831607257
+World,WLD,2017,72.3665057719657
+World,WLD,2018,72.6444418012572
+World,WLD,2019,72.8700940768282
+World,WLD,2020,72.1832103378325
+World,WLD,2021,71.2164693463275
+World,WLD,2022,72.9697343561482
+World,WLD,2023,73.3314470316846
+World,WLD,2024,73.4830732048507
 "Yemen, Rep.",YEM,2000,62.761
 "Yemen, Rep.",YEM,2001,63.286
 "Yemen, Rep.",YEM,2002,63.807
