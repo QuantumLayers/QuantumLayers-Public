@@ -730,7 +730,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2004-12-18 06:46,6.2,mwb,"204 km S of Severo-Kuril’sk, Russia",48.837,156.309,11,591,0,,usp000day2
 2004-12-22 21:03,6.1,mwc,southern East Pacific Rise,-55.942,-124.997,10,572,0,,usp000db7t
 2004-12-23 14:59,8.1,mwc,2004 Tasman Sea Earthquake,-49.312,161.345,10,1009,0,,usp000db93
-2004-12-26 00:58,9.1,mw,2004 Great Sumatra-Andaman Islands Earthquake,3.295,95.982,30,1278,0,,official20041226005853450_30
+2004-12-26 00:58,9.1,mw,2004 Great Sumatra-Andaman Islands Earthquake,3.295,95.982,30,1279,0,,official20041226005853450_30
 2004-12-26 01:21,6.1,mb,"222 km WNW of Sabang, Indonesia",6.34,93.361,30,572,0,,usp000dbeg
 2004-12-26 01:22,6,mb,"224 km NW of Sabang, Indonesia",7.421,93.985,30,554,0,,usp000dbeh
 2004-12-26 01:25,6.1,mb,"124 km W of Banda Aceh, Indonesia",5.499,94.213,30,572,0,,usp000dbej
@@ -2582,7 +2582,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2016-04-14 15:03,6,mww,"5 km ENE of Uto, Japan",32.6973,130.7204,8,656,0,yellow,us20005i1a
 2016-04-14 21:50,6.4,mww,"89 km NW of Port-Olry, Vanuatu",-14.5284,166.4334,16,631,1,green,us20005i6p
 2016-04-15 14:11,6.1,mww,"110 km SSW of Champerico, Guatemala",13.4008,-92.367,22.41,575,0,green,us20005ih9
-2016-04-15 16:25,7,mww,"6 km ESE of Kumamoto, Japan",32.7906,130.7543,10,2096,1,red,us20005iis
+2016-04-15 16:25,7,mww,"6 km ESE of Kumamoto, Japan",32.7906,130.7543,10,2097,1,red,us20005iis
 2016-04-16 23:58,7.8,mww,"27 km SSE of Muisne, Ecuador",0.3819,-79.9218,20.59,1167,1,orange,us20005j32
 2016-04-19 05:25,6.2,mww,South Sandwich Islands region,-55.7283,-27.2307,14,591,0,green,us20005jqc
 2016-04-20 08:33,6.2,mww,"21 km W of Muisne, Ecuador",0.639,-80.2104,14,597,0,green,us20005k37
@@ -2800,7 +2800,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2017-12-13 18:03,6.5,mww,Bouvet Island region,-54.2189,2.1628,17,651,1,green,us2000c3y6
 2017-12-15 16:47,6.5,mww,"12 km SSW of Kawalu, Indonesia",-7.4921,108.1743,90,999,0,green,us2000c4v8
 2018-01-10 02:51,7.5,mww,"203 km NNE of Barra Patuca, Honduras",17.4825,-83.52,19,1623,1,green,us1000c2zy
-2018-01-11 18:26,6,mww,"40 km WSW of Pyu, Myanmar",18.3719,96.0717,9,711,0,green,us2000cifa
+2018-01-11 18:26,6,mww,"40 km WSW of Pyu, Myanmar",18.3719,96.0717,9,649,0,green,us2000cifa
 2018-01-14 09:18,7.1,mww,"37 km W of Atiquipa, Peru",-15.7675,-74.7092,39,1075,1,green,us2000cjfy
 2018-01-19 16:17,6.3,mww,"79 km NNE of Loreto, Mexico",26.6862,-111.0785,10,674,1,green,us2000cl83
 2018-01-21 01:06,6.3,mww,"100 km ESE of Arica, Chile",-18.8806,-69.4445,116,646,0,green,us2000cm0f
@@ -2876,7 +2876,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2018-08-28 07:08,6.2,mww,"92 km SE of Kupang, Indonesia",-10.773,124.1871,14,592,0,green,us1000gii0
 2018-08-28 22:35,6.4,mww,"211 km NNE of Saipan, Northern Mariana Islands",16.8044,146.8395,55,649,1,green,us1000gj78
 2018-08-29 03:51,7.1,mww,"238 km ESE of Tadine, New Caledonia",-22.0295,170.1262,21.43,776,1,green,us1000gjaz
-2018-09-05 18:07,6.6,mww,"27 km ESE of Chitose, Japan",42.6861,141.9294,35,1080,1,orange,us2000h8ty
+2018-09-05 18:07,6.6,mww,"27 km ESE of Chitose, Japan",42.6861,141.9294,35,1068,1,orange,us2000h8ty
 2018-09-06 15:49,7.9,mww,"45 km S of Levuka, Fiji",-18.4743,179.3502,670.81,979,1,green,us2000h9e2
 2018-09-07 02:12,6.2,mww,"8 km SE of Alausí, Ecuador",-2.2532,-78.7903,110.5,652,0,green,us2000ha13
 2018-09-08 07:16,6.2,mww,"7 km WNW of Manay, Philippines",7.2377,126.4779,10,611,0,green,us2000haxi
@@ -2886,7 +2886,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2018-09-16 21:11,6.5,mww,south of the Fiji Islands,-25.415,178.1991,576,651,0,green,us2000hfjk
 2018-09-18 07:27,6,mww,Southwest Indian Ridge,-37.8135,49.7765,10,554,0,green,us2000hg93
 2018-09-28 06:59,6.1,mww,"57 km NNW of Palu, Indonesia",-0.4009,119.7705,4.99,572,0,green,us1000h3mf
-2018-09-28 10:02,7.5,mww,"72 km N of Palu, Indonesia",-0.2559,119.8462,20,2034,0,red,us1000h3p4
+2018-09-28 10:02,7.5,mww,"72 km N of Palu, Indonesia",-0.2559,119.8462,20,2035,0,red,us1000h3p4
 2018-09-30 10:52,6.7,mww,"279 km E of Levuka, Fiji",-18.3604,-178.0633,550,691,1,green,us1000h4l1
 2018-10-01 23:59,6,mww,"99 km S of Waingapu, Indonesia",-10.5585,120.2424,29,554,0,green,us1000h5eg
 2018-10-09 07:45,6.1,mww,"142 km S of Severo-Kuril’sk, Russia",49.3959,156.2425,19,572,0,green,us1000h97j
@@ -2901,7 +2901,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2018-10-22 05:39,6.5,mww,"223 km SW of Port McNeill, Canada",49.2586,-129.4124,10,669,1,green,us1000hfgn
 2018-10-22 06:16,6.8,mww,"210 km SW of Port McNeill, Canada",49.3346,-129.289,10,776,1,green,us1000hfgv
 2018-10-22 06:22,6.5,mww,"237 km SW of Port McNeill, Canada",49.297,-129.7237,10,655,0,green,us1000hfh3
-2018-10-25 22:54,6.8,mww,"32 km SW of Lithakiá, Greece",37.5203,20.5565,14,954,0,yellow,us1000hhb1
+2018-10-25 22:54,6.8,mww,"32 km SW of Lithakiá, Greece",37.5203,20.5565,14,955,0,yellow,us1000hhb1
 2018-10-28 22:23,6.1,mww,"85 km SW of Acajutla, El Salvador",13.0346,-90.3687,22,573,0,green,us1000hib5
 2018-10-29 06:54,6.3,mww,Drake Passage,-57.434,-66.3834,10,611,0,green,us1000hied
 2018-10-30 02:13,6.1,mww,"62 km E of Waitara, New Zealand",-39.057,174.9584,225.48,601,0,green,us1000hiup
@@ -2999,7 +2999,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2019-06-15 22:55,7.3,mww,"Kermadec Islands, New Zealand",-30.6441,-178.0995,46,830,1,green,us6000417i
 2019-06-16 05:17,6.3,mww,Kermadec Islands region,-31.0004,-178.0819,21,611,1,green,us600041b3
 2019-06-17 06:02,6.1,mww,"Kermadec Islands, New Zealand",-30.8389,-177.481,12,572,0,green,us600041lv
-2019-06-18 13:22,6.4,mww,"31 km WSW of Tsuruoka, Japan",38.6391,139.4769,12,748,1,yellow,us600042fx
+2019-06-18 13:22,6.4,mww,"31 km WSW of Tsuruoka, Japan",38.6391,139.4769,12,749,1,yellow,us600042fx
 2019-06-19 07:01,6.4,mww,"Kermadec Islands, New Zealand",-30.5243,-177.8482,30,630,1,green,us600042vn
 2019-06-19 17:24,6.3,mww,"244 km W of Abepura, Indonesia",-2.2656,138.461,10,611,0,green,us6000434e
 2019-06-21 08:37,6.2,mww,"Kermadec Islands, New Zealand",-30.8591,-177.4681,14,591,0,green,us6000444m
@@ -3630,7 +3630,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2023-12-22 17:36,6.1,mww,south of Africa,-52.0879,27.9516,10,572,0,green,us7000lkxb
 2023-12-28 09:15,6.5,mww,"115 km SE of Kuril’sk, Russia",44.596,149.0388,31,652,0,green,us6000m05c
 2023-12-30 17:16,6.3,mww,"146 km WSW of Abepura, Indonesia",-2.9934,139.372,33,612,1,green,us6000m0n6
-2024-01-01 07:10,7.5,mww,"2024 Noto Peninsula, Japan Earthquake",37.4874,137.271,10,2380,1,red,us6000m0xl
+2024-01-01 07:10,7.5,mww,"2024 Noto Peninsula, Japan Earthquake",37.4874,137.271,10,2381,1,red,us6000m0xl
 2024-01-01 07:18,6.2,mb,"8 km SW of Anamizu, Japan",37.1895,136.8272,10,599,0,green,us6000m0xm
 2024-01-08 20:48,6.7,mww,"93 km SE of Sarangani, Philippines",4.9225,126.1575,62.574,702,1,green,us6000m2jp
 2024-01-11 09:20,6.4,mww,"45 km SSW of Jurm, Afghanistan",36.4979,70.6013,204,687,0,green,us6000m31m
@@ -3747,7 +3747,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2025-03-25 01:43,6.7,mww,"170 km WSW of Riverton, New Zealand",-46.7305,165.8632,21,728,1,green,us7000pmem
 2025-03-28 00:34,6.1,mww,central Mid-Atlantic Ridge,0.7055,-29.665,10,572,0,green,us7000pn7g
 2025-03-28 06:20,7.7,mww,"2025 Mandalay, Burma (Myanmar) Earthquake",22.011,95.9363,10,2910,0,red,us7000pn9s
-2025-03-28 06:32,6.7,mww,Burma (Myanmar),21.6975,95.969,10,2105,0,red,us7000pn9z
+2025-03-28 06:32,6.7,mww,Burma (Myanmar),21.6975,95.969,10,2097,0,red,us7000pn9z
 2025-03-28 17:17,6.6,mww,central Mid-Atlantic Ridge,0.7561,-29.7635,12.323,671,0,green,us7000pnf2
 2025-03-30 12:18,7,mww,"61 km SSE of Pangai, Tonga",-20.3036,-174.0718,29,773,1,green,us7000pntq
 2025-03-30 15:04,6.2,mww,"72 km SSE of Pangai, Tonga",-20.3816,-174.0115,17,591,0,green,us7000pnvp
@@ -3777,7 +3777,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2025-05-31 14:28,6.1,mww,Kermadec Islands region,-27.7396,-177.9502,10,572,0,green,us6000qh35
 2025-05-31 21:21,6,mww,Kermadec Islands region,-28.1865,-178.5389,10,554,0,green,us6000qh59
 2025-05-31 22:26,6.2,mww,Kermadec Islands region,-27.8491,-178.1234,10,591,0,green,us6000qh5j
-2025-06-06 17:15,6.4,mww,"45 km SW of Diego de Almagro, Chile",-26.639,-70.4039,75,684,1,yellow,us6000qigd
+2025-06-06 17:15,6.4,mww,"45 km SW of Diego de Almagro, Chile",-26.639,-70.4039,75,678,1,yellow,us6000qigd
 2025-06-07 23:20,6.2,mww,western Indian-Antarctic Ridge,-47.8272,115.9955,10,591,0,green,us6000qisj
 2025-06-08 13:08,6.3,mww,"15 km NE of Paratebueno, Colombia",4.4852,-73.1248,9,973,0,yellow,us6000qixr
 2025-06-13 18:35,6,mww,Kuril Islands,46.1842,153.426,35,554,0,green,us6000qk4v
@@ -3789,7 +3789,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2025-07-07 12:53,6.2,mww,"213 km WSW of Riverton, New Zealand",-47.1735,165.4962,22,604,0,green,us7000qb4s
 2025-07-14 05:49,6.7,mww,"180 km WSW of Tual, Indonesia",-6.2201,131.2331,70.687,715,1,green,us7000qcik
 2025-07-14 17:16,6.2,mww,"206 km S of Burica, Panama",6.1706,-82.7372,10,592,1,green,us7000qclp
-2025-07-16 20:37,7.3,mww,"2025 Sand Point, Alaska Earthquake",54.5652,-160.4689,38,962,1,green,us7000qd1y
+2025-07-16 20:37,7.3,mww,"2025 Sand Point, Alaska Earthquake",54.5652,-160.4689,38,963,1,green,us7000qd1y
 2025-07-20 06:28,6.6,mww,"134 km E of Petropavlovsk-Kamchatsky, Russia",52.9286,160.6233,23,671,1,green,us7000qdye
 2025-07-20 06:49,7.4,mww,"2025 Eastern Kamchatka, Russia Earthquake",52.8301,160.6816,34,2018,1,red,us7000qdyl
 2025-07-20 07:07,6.6,mww,"153 km ESE of Petropavlovsk-Kamchatsky, Russia",52.6981,160.8332,10,671,0,green,us7000qdyw
@@ -3804,7 +3804,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2025-07-28 18:41,6.4,mww,"264 km WNW of Sabang, Indonesia",6.6907,93.0637,21,638,0,green,us6000qvpp
 2025-07-28 22:10,7,mww,Macquarie Island region,-57.605,157.0388,31,754,1,green,us6000qvsf
 2025-07-29 17:53,6.6,mww,south of the Fiji Islands,-23.4497,178.858,553,670,1,green,us6000qw1a
-2025-07-29 23:24,8.8,mww,"2025 Kamchatka Peninsula, Russia Earthquake",52.4948,160.2395,35,2114,1,red,us6000qw60
+2025-07-29 23:24,8.8,mww,"2025 Kamchatka Peninsula, Russia Earthquake",52.4948,160.2395,35,2115,1,red,us6000qw60
 2025-07-29 23:30,6.3,mb,"94 km SE of Petropavlovsk-Kamchatsky, Russia",52.5195,159.7031,16.375,611,0,green,us6000r0y5
 2025-07-29 23:30,6.1,mb,"78 km SE of Petropavlovsk-Kamchatsky, Russia",52.6498,159.5787,25.423,572,0,green,us6000r0xw
 2025-07-29 23:36,6,mb,"124 km ENE of Ozernovskiy, Russia",51.7541,158.2503,35,554,0,green,us6000r0qc
@@ -3820,7 +3820,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2025-08-03 05:37,6.8,mww,"123 km E of Severo-Kuril’sk, Russia",50.5853,157.8643,30,717,1,green,us6000qxt4
 2025-08-04 04:20,6.2,mww,"202 km S of Severo-Kuril’sk, Russia",48.8586,156.3666,16,591,0,green,us6000qxzw
 2025-08-09 14:04,6,mww,"265 km ESE of Severo-Kuril’sk, Russia",50.0723,159.7364,11,554,0,green,us6000qzh9
-2025-08-10 16:53,6.1,mww,"10 km WSW of Bigadiç, Turkey",39.3709,28.0168,10,1188,0,orange,us6000qznb
+2025-08-10 16:53,6.1,mww,"10 km WSW of Bigadiç, Turkey",39.3709,28.0168,10,1189,0,orange,us6000qznb
 2025-08-12 08:24,6.3,mww,"195 km WNW of Abepura, Indonesia",-2.0302,138.966,14,622,1,green,us6000r01m
 2025-08-14 16:22,6.3,mww,"115 km SSE of Lata, Solomon Islands",-11.6933,166.2048,44.99,611,0,green,us6000r0sa
 2025-08-22 02:16,7.5,mww,2025 Southern Drake Passage Earthquake,-60.3187,-61.9221,10,876,1,green,us6000r2xq
@@ -3890,7 +3890,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-02-14 02:27,6.4,mww,"48 km W of Port-Olry, Vanuatu",-14.9918,166.6216,43,630,1,green,us6000s94q
 2026-02-16 21:42,6,mww,"87 km ESE of Ozernovskiy, Russia",51.254,157.7013,43,554,0,green,us6000s9l2
 2026-02-22 07:43,6,mww,south of the Fiji Islands,-21.7912,179.6322,636.265,554,0,green,us6000sarf
-2026-02-22 16:57,7.1,mww,"57 km NNW of Kota Belud, Malaysia",6.8541,116.2942,629,791,1,green,us6000sasz
+2026-02-22 16:57,7.1,mww,"57 km NNW of Kota Belud, Malaysia",6.8541,116.2942,629,794,1,green,us6000sasz
 2026-02-23 05:11,6,mww,"96 km SW of Nikolski, Alaska",52.3259,-169.8682,14,558,1,green,us6000sayv
 2026-03-01 05:44,6.3,mww,Fiji region,-21.8035,-179.4529,579,611,0,green,us7000s16b
 2026-03-02 03:55,6,mww,"Volcano Islands, Japan region",22.9731,144.2098,20,554,0,green,us7000s1cq
@@ -3922,13 +3922,13 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-05-15 11:22,6.7,mww,"41 km ESE of Ōfunato, Japan",38.9352,142.1579,42,753,0,green,us6000sxwq
 2026-05-16 14:50,6,mww,"61 km ESE of Codrington, Antigua and Barbuda",17.4228,-61.2882,47,642,0,green,us6000sy84
 2026-05-20 17:43,6.6,mww,southern East Pacific Rise,-55.9978,-122.2979,10,670,0,green,us6000sz1d
-2026-05-25 21:52,6.9,mww,"34 km ENE of Calama, Chile",-22.3667,-68.6013,109,783,0,green,us6000t04s
+2026-05-25 21:52,6.9,mww,"34 km ENE of Calama, Chile",-22.3667,-68.6013,109,784,0,green,us6000t04s
 2026-05-27 14:51,6,mww,western Indian-Antarctic Ridge,-50.5072,139.4873,10,554,0,green,us7000snvr
 2026-05-27 15:01,6,mww,western Indian-Antarctic Ridge,-50.4061,139.2617,10,554,0,green,us7000snvt
 2026-05-31 21:34,6,mww,"33 km NW of Valparaíso, Chile",-32.8292,-71.8897,25,648,0,green,us7000spqc
 2026-06-01 22:12,6.2,mww,"23 km WSW of San Lucido, Italy",39.2548,15.7869,243,615,0,green,us7000spxm
 2026-06-07 10:41,6,mww,"111 km SE of Severo-Kuril’sk, Russia",49.9805,157.2497,18,554,0,green,us7000sr7l
-2026-06-07 23:37,7.8,mww,"25 km SW of Kablalan, Philippines",5.5994,125.056,56.991,1581,0,orange,us7000srb1
+2026-06-07 23:37,7.8,mww,"25 km SW of Kablalan, Philippines",5.5994,125.056,56.991,1584,0,orange,us7000srb1
 2026-06-07 23:48,6.1,mb,"19 km SW of Balangonan, Philippines",5.4579,125.2171,44.674,572,0,green,us7000srbe
 2026-06-07 23:49,6,mb,"5 km SSW of Pangyan, Philippines",5.6563,125.2554,35,569,0,green,us7000src3
 2026-06-08 00:55,6.5,mb,"18 km SW of Balangonan, Philippines",5.4747,125.2173,75.065,650,0,green,us7000srcg
@@ -3940,7 +3940,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-06-17 18:56,6.6,mww,central Mid-Atlantic Ridge,-0.5843,-20.048,10,670,0,green,us7000stti
 2026-06-19 06:52,6.6,mww,"141 km ESE of Petropavlovsk-Kamchatsky, Russia",52.7969,160.6867,14,670,0,green,us7000sui3
 2026-06-24 22:04,7.2,mww,"20 km E of San Felipe, Venezuela",10.3713,-68.5564,10,2000,0,red,us6000t7zc
-2026-06-24 22:05,7.5,mww,"20 km W of Catia La Mar, Venezuela",10.5955,-67.2205,10,2869,0,red,us6000t7zp
+2026-06-24 22:05,7.5,mww,"20 km W of Catia La Mar, Venezuela",10.5955,-67.2205,10,2876,0,red,us6000t7zp
 2026-06-24 22:30,6.9,mww,"35 km ENE of Noda, Japan",40.2563,142.1794,34,798,0,yellow,us6000t7zq
 2026-06-26 11:34,6.5,mww,"44 km SW of Balangonan, Philippines",5.2867,125.0719,42,700,0,green,us6000t8ec
 2026-06-27 13:34,6.1,mww,"47 km S of Jurm, Afghanistan",36.4428,70.7843,199,585,0,green,us6000t8pa
@@ -3952,7 +3952,7 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-07-13 08:53,6.4,mww,"196 km SE of Lorengau, Papua New Guinea",-3.2114,148.5991,10,630,0,green,us7000szzy
 2026-07-13 14:45,6.3,mww,southeast of the Loyalty Islands,-22.8169,171.5829,16,611,0,green,us7000t01n
 2026-07-14 15:49,6.2,mww,"33 km WSW of Sarangani, Philippines",5.3179,125.1758,47.842,645,0,green,us7000t0d0
-2026-07-17 14:48,7.3,mww,"60 km WSW of Puerto Madero, Mexico",14.571,-92.9624,22,1033,0,yellow,us7000t1bu
+2026-07-17 14:48,7.3,mww,"60 km WSW of Puerto Madero, Mexico",14.571,-92.9624,22,1036,0,yellow,us7000t1bu
 2026-07-17 15:20,6.4,mww,"96 km SW of Puerto Madero, Mexico",14.203,-93.1389,10,631,0,green,us7000t1cc
 2026-07-24 21:37,6,mww,"63 km WSW of Sola, Vanuatu",-13.9998,166.9736,15,555,0,green,us7000t37a
 2026-07-28 07:27,6.8,mww,"The 2026 Kumamoto Region, Japan Earthquake",32.6177,130.6601,8,723,0,red,us6000tgb9
@@ -3960,11 +3960,11 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-08-05 07:43,6.3,mww,south of the Kermadec Islands,-33.7178,179.4326,190,615,0,green,us6000ti8i
 2026-08-10 12:34,7.4,mww,"4 km SSW of San José del Palmar, Colombia",4.8601,-76.2558,116.13,2910,0,red,us6000tjl2
 2026-08-12 11:47,6,mww,South Sandwich Islands region,-60.2393,-29.0187,10,554,0,green,us6000tk74
-2026-08-14 21:58,7.8,mww,"66 km NNW of Ende, Indonesia",-8.3358,121.3446,10,1059,0,orange,us6000tkt2
+2026-08-14 21:58,7.8,mww,"66 km NNW of Ende, Indonesia",-8.3358,121.3446,10,1064,0,orange,us6000tkt2
 2026-08-14 22:28,6.1,mb,"62 km N of Ende, Indonesia",-8.2904,121.5625,10,573,0,green,us6000tkuc
 2026-08-15 10:54,6.9,mww,"9 km WNW of Pematangsiantar, Indonesia",2.9863,98.9853,175,751,0,green,us6000tkyk
 2026-08-16 03:20,6.1,mww,"63 km NNE of Port-Olry, Vanuatu",-14.4979,167.2517,146,573,0,green,us6000tl4w
-2026-08-20 18:00,6.7,mww,"35 km ENE of Tambo, Peru",-14.6324,-73.6403,99,730,0,green,us6000tm81
+2026-08-20 18:00,6.7,mww,"35 km ENE of Tambo, Peru",-14.6324,-73.6403,99,731,0,green,us6000tm81
 2026-08-22 08:22,6.2,mww,Scotia Sea,-60.364,-47.6571,10,591,0,green,us6000tmrw
 2026-08-23 13:44,6,mww,"32 km SSW of Honchō, Japan",41.8495,142.802,41,558,0,green,us6000tmz6
 2026-08-24 14:10,6,mww,"211 km NNE of Lospalos, Timor Leste",-6.6585,127.4253,8,554,0,green,us6000tn41
@@ -4001,13 +4001,13 @@ time_utc,magnitude,magnitude_type,place,latitude,longitude,depth_km,significance
 2026-11-09 03:34,6.4,mww,"19 km SW of Lata, Solomon Islands",-10.8287,165.6504,17,631,0,green,us7000tx16
 2026-11-16 21:11,6.6,mww,"144 km WSW of Tual, Indonesia",-6.0351,131.5115,68,674,0,green,us7000tymu
 2026-11-18 19:14,6,mww,Pacific-Antarctic Ridge,-57.6224,-146.9023,10,554,0,green,us7000tz37
-2026-11-21 00:09,6.7,mww,"13 km NE of Carhuamayo, Peru",-10.837,-75.9419,125,775,1,green,us6000ucfm
+2026-11-21 00:09,6.7,mww,"13 km NE of Carhuamayo, Peru",-10.837,-75.9419,125,777,1,green,us6000ucfm
 2026-11-21 09:42,6.8,mww,"102 km NE of Lospalos, Timor Leste",-7.7539,127.5256,128.67,726,0,green,us6000ucij
 2026-11-23 02:40,6.5,mww,Vanuatu region,-13.6656,172.2494,598,650,1,green,us6000ucvm
 2026-11-24 11:06,6.4,mww,Mauritius - Reunion region,-17.7384,65.6899,10,630,0,green,us6000ud6h
-2026-11-28 13:15,6.7,mww,"62 km NNW of Yelizovo, Russia",53.7048,157.9928,191,691,1,green,us6000ue3p
-2026-11-30 03:07,7.4,mww,"274 km ESE of Attu Station, Alaska",51.8675,176.8881,10,862,1,green,us6000uee5
-2026-11-30 13:35,6.8,mww,"3 km S of Nueva Palestina, Mexico",16.4652,-93.6344,127,805,1,green,us6000uei4
+2026-11-28 13:15,6.7,mww,"60 km NNW of Yelizovo, Russia",53.6813,157.9814,191,691,1,green,us6000ue3p
+2026-11-30 03:07,7.4,mww,"274 km ESE of Attu Station, Alaska",51.8675,176.8881,10,863,1,green,us6000uee5
+2026-11-30 13:35,6.8,mww,"3 km S of Nueva Palestina, Mexico",16.4652,-93.6344,127,814,1,green,us6000uei4
 2026-12-04 22:15,6.4,mww,Fiji region,-21.877,-179.6487,571,630,0,green,us6000ufsm
 2026-12-05 05:49,6,mww,southern East Pacific Rise,-55.9469,-124.044,10,554,0,green,us6000ufvn
-2026-12-18 12:54,7.1,mww,"East of Hokkaido, Japan",44.0264,147.6085,79.744,805,1,yellow,us7000u727
+2026-12-18 12:54,7.1,mww,"East of Hokkaido, Japan",44.0264,147.6085,79.744,808,1,yellow,us7000u727

@@ -18,8 +18,8 @@
     "coverage": "1990-01 – 2024-12"
   },
   "berlin-daily-weather-2015-2024": {
-    "sha256": "f2d5a00abb1271aadc53b91630d157413eb4839d65cd32bc8406e7ee80282119",
-    "changed": "2026-12-21",
+    "sha256": "951c21f11f5699bd8f0a918fa9ff49e3d3ac584626af71e4743f0a4ae9f4c2be",
+    "changed": "2026-12-28",
     "rows": 3653,
     "coverage": "2015-01-01 – 2024-12-31"
   },
@@ -84,28 +84,28 @@
     "coverage": "2000-01 – 2026-10"
   },
   "eurostat-gdp-growth-quarterly": {
-    "sha256": "55cff7c9045832b59c3d747606e9ff7a02d68343ecdd53f3898e5b4d28aa75d7",
-    "changed": "2026-12-07",
+    "sha256": "cc4ab4f792bd06dec36eb2961da1e72be869df453a6f072d6916e66f966035b2",
+    "changed": "2026-12-28",
     "rows": 107,
     "coverage": "2000-Q1 – 2026-Q3"
   },
   "ecb-euro-exchange-rates": {
-    "sha256": "1e35647e6422d75216800e8e4f1e36095e8179e7747e4e0b791e5666459124d9",
-    "changed": "2026-12-21",
-    "rows": 7161,
-    "coverage": "1999-01-04 – 2026-12-18"
+    "sha256": "ea481d359862cc5ba7866b746fb423c74884386d9f587db4d3a95676a170c72c",
+    "changed": "2026-12-28",
+    "rows": 7165,
+    "coverage": "1999-01-04 – 2026-12-24"
   },
   "ecb-key-interest-rates": {
-    "sha256": "eab6b80f41abff46cff55212a51e9e5309b839442f336a15ff79ea1120b35c8e",
-    "changed": "2026-12-21",
-    "rows": 10217,
-    "coverage": "1999-01-01 – 2026-12-21"
+    "sha256": "06d9935b06f428592eda0173f1fb559c6fa805c39313e4b05c7b3ede51e62aee",
+    "changed": "2026-12-28",
+    "rows": 10224,
+    "coverage": "1999-01-01 – 2026-12-28"
   },
   "us-treasury-debt-to-the-penny": {
-    "sha256": "3ce3ae7489820cc96467225dd30554d0ab766de965af9f6527be8b3c26cf97f3",
-    "changed": "2026-12-21",
-    "rows": 8457,
-    "coverage": "1993-04-01 – 2026-12-17"
+    "sha256": "9c2318a59ac7a5798957505fcf4c0f362be8ea85975ae0357a8ef15619f22730",
+    "changed": "2026-12-28",
+    "rows": 8461,
+    "coverage": "1993-04-01 – 2026-12-23"
   },
   "germany-day-ahead-electricity-price-2025": {
     "sha256": "7bcf92a4b752282ac9cc1bc9e2b3d97a802337949af266711d641e9ec1413b74",
@@ -120,22 +120,22 @@
     "coverage": "2000-01 – 2026-10"
   },
   "germany-installed-power-capacity": {
-    "sha256": "65b52773e538ffb1ff718c22e089d7f6f9121ca12b536248b96d17dc285048cb",
-    "changed": "2026-12-21",
+    "sha256": "4ef4baa97f8a21e18261ec096539ec8f3005118925224ab1debb28232bc8f19f",
+    "changed": "2026-12-28",
     "rows": 25,
     "coverage": "2002 – 2026"
   },
   "bank-of-canada-policy-rate": {
-    "sha256": "5f499dfdb923ecc21b826f4e3cd8b35fd5aeb75300fbb88a4779c3955125fbdd",
-    "changed": "2026-12-21",
-    "rows": 4594,
-    "coverage": "2009-04-21 – 2026-12-17"
+    "sha256": "f14582106c9fd229046a0d8470c04497fb7ae911c61d47e2115fb778d738ce15",
+    "changed": "2026-12-28",
+    "rows": 4598,
+    "coverage": "2009-04-21 – 2026-12-23"
   },
   "canadian-dollar-exchange-rates": {
-    "sha256": "fb4e6fd388bf884ba590f105a597f623066c36e32a4b3867f9d018bb1652c0ad",
-    "changed": "2026-12-21",
-    "rows": 2486,
-    "coverage": "2017-01-03 – 2026-12-18"
+    "sha256": "268a2369a6ff9924c82764812a5f900acd46ee431d07647c88350cb4a9c8f8f0",
+    "changed": "2026-12-28",
+    "rows": 2490,
+    "coverage": "2017-01-03 – 2026-12-24"
   },
   "us-treasury-average-interest-rates": {
     "sha256": "8bc43545d25be439cf6e20ddf519e0b401892a300648d9d77ccf99d7c5805434",
@@ -174,8 +174,8 @@
     "coverage": "2000-01 – 2026-10"
   },
   "usgs-significant-earthquakes": {
-    "sha256": "4925c6fdab63645dd67ada1b5350b61ad7aa5a009df77addc9bf4d0a4ef1e21e",
-    "changed": "2026-12-21",
+    "sha256": "7ca7a4940eb0cf882c9b3013cc7c481a6e478c6ea8b2e5a0cae3c2c6d74875ac",
+    "changed": "2026-12-28",
     "rows": 4012,
     "coverage": "2000-01-01 05:58 – 2026-12-18 12:54"
   },
