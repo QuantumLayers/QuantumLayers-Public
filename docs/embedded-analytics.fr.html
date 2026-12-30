@@ -1,0 +1,501 @@
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"40px","right":"40px","bottom":"40px","left":"40px"},"margin":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}},"border":{"radius":"8px"},"color":{"background":"#1a1a1af0"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:8px;background-color:#1a1a1af0;margin-top:var(--wp--preset--spacing--50);margin-bottom:var(--wp--preset--spacing--50);padding-top:40px;padding-right:40px;padding-bottom:40px;padding-left:40px"><!-- wp:heading {"level":1,"style":{"color":{"text":"#ffffff"}}} -->
+<h1 class="wp-block-heading has-text-color" style="color:#ffffff">Guide du développeur de l’analytique intégrée</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Version 0.4.7</strong> | Dernière mise à jour : décembre 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Voici le point de départ pour bâtir sur QuantumLayers en tant que développeur tiers. Ce guide explique ce que QL expose, où se trouvent ses bibliothèques côté client, comment les requêtes sont authentifiées et les deux façons d’accéder aux fonctionnalités de QL — les appels d’API bruts ou la trousse de développement JavaScript (JDK) fournie. Si vous savez déjà quelle voie prendre, passez directement au <a href="https://quantumlayers.com/fr/analytique-integree-api" style="color:#7dd3fc">Guide du développeur de l’analytique intégrée (API)</a> pour la référence complète des points de terminaison ou au <a href="https://quantumlayers.com/fr/analytique-integree-jdk" style="color:#7dd3fc">Guide du développeur de l’analytique intégrée (JDK)</a> pour la référence complète des classes et des fonctions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator {"style":{"color":{"background":"#333333"}}} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="background-color:#333333;color:#333333"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"}}} -->
+<h2 class="wp-block-heading has-text-color" style="color:#ffffff">Table des matières</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"style":{"color":{"text":"#7dd3fc"}}} -->
+<ul style="color:#7dd3fc" class="wp-block-list has-text-color"><!-- wp:list-item -->
+<li><a href="#overview" style="color:#7dd3fc">Vue d’ensemble</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="#prerequisites" style="color:#7dd3fc">Prérequis</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="#chartjs-setup" style="color:#7dd3fc">Configuration de Chart.js</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="#authentication" style="color:#7dd3fc">Authentification</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="#accessing-ql-facilities" style="color:#7dd3fc">Accéder aux fonctionnalités de QL</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:separator {"style":{"color":{"background":"#333333"}}} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="background-color:#333333;color:#333333"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"}},"anchor":"overview"} -->
+<h2 id="overview" class="wp-block-heading has-text-color" style="color:#ffffff">Vue d’ensemble</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">QuantumLayers est une plateforme d’analytique autonome bâtie autour de quelques fonctionnalités principales, toutes accessibles depuis l’extérieur du serveur QL :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
+<ul style="color:#e0e0e0" class="wp-block-list has-text-color"><!-- wp:list-item -->
+<li><strong style="color:#9b87f5">Jeux de données</strong> — téléversement CSV et Excel, connexions à des bases de données et à des API, sources Google Sheets, SFTP et Kaggle, fusion et jointure de jeux de données, et statistiques par colonne calculées à l’ingestion.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong style="color:#9b87f5">Graphiques</strong> — une bibliothèque de générateurs de graphiques compatibles avec Chart.js (barres, courbes, secteurs, nuage de points, boîte à moustaches, carte de chaleur, régression et plus encore), entièrement pilotés par des paramètres POST, et un moteur de recommandation automatique qui classe les graphiques les plus révélateurs d’un jeu de données.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong style="color:#9b87f5">Analyse statistique</strong> — statistiques sommaires, corrélation, ACP, ANOVA et analyse de distribution, calculées sur le serveur QL.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong style="color:#9b87f5">Analyses IA et agent</strong> — analyses de jeux de données fondées sur des règles et propulsées par Claude, et un agent conversationnel à plusieurs tours capable d’interroger et de représenter un jeu de données sur demande.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong style="color:#9b87f5">Automatisation, organisations et équipes, facturation</strong> — rapports planifiés, moniteurs qui alertent en cas de changement statistique, tableaux de bord IA, flux de travail (Pro), gestion d’organisations à plusieurs sièges et forfaits d’abonnement qui donnent accès aux fonctionnalités ci-dessus.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Chacune de ces fonctionnalités est exposée de la même façon : un point de terminaison AJAX WordPress (un nom d’<code>action</code>) sécurisé par authentification avec jeton Bearer. Il n’y a pas de couche GraphQL. Deux routes REST complètent ces points de terminaison : le serveur MCP (<code>POST /wp-json/ql/v1/mcp</code>), qui offre les outils de l’agent aux clients MCP, et le webhook signé qui lance un flux de travail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Où se trouve le JavaScript</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Chaque module QL côté client est publié comme fichier autonome sous <strong style="color:#9b87f5">https://quantumlayers.com/jdk/</strong> et peut être inclus dans n’importe quelle page avec une simple balise <code>&lt;script&gt;</code> — aucune étape de compilation, aucun outil de regroupement ni paquet npm requis :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>https://quantumlayers.com/jdk/i18n.js               // t()           — textes; à charger en premier, requis par tous les modules
+https://quantumlayers.com/jdk/auth.js               // QLAuth        — requis par tous les autres modules
+https://quantumlayers.com/jdk/common.js             // utilitaires employés par analytics.js, insights.js et agent.js
+https://quantumlayers.com/jdk/countries.js          // QLHelpers     — listes de pays (inscription, profil)
+https://quantumlayers.com/jdk/upload.js              // QLUpload      — téléversement CSV et Excel et modification de jeux de données
+https://quantumlayers.com/jdk/workspace.js           // QLWorkspace   — inventaire des jeux de données, actions du cycle de vie
+https://quantumlayers.com/jdk/dataset-detail.js      // QLDatasetDetail
+https://quantumlayers.com/jdk/analytics.js           // QLAnalytics   — affichage des graphiques, statistiques, graphiques enregistrés
+https://quantumlayers.com/jdk/insights.js            // QLInsights    — analyses de jeux de données propulsées par l'IA
+https://quantumlayers.com/jdk/merge-datasets.js      // QLMergeDatasets
+https://quantumlayers.com/jdk/report-scheduler.js    // QLReportScheduler
+https://quantumlayers.com/jdk/organizations.js       // QLOrganizations
+https://quantumlayers.com/jdk/agent.js               // QLAgent       — agent d'IA à plusieurs tours</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Chargez jQuery, puis <code>i18n.js</code>, puis <code>auth.js</code>, puis les autres modules : ils ont tous besoin de <code>t()</code> pour leurs textes et de <code>QLAuth.getSessionToken()</code> pour leur en-tête <code>Authorization</code>. Consultez le <a href="https://quantumlayers.com/fr/analytique-integree-jdk" style="color:#7dd3fc">guide du JDK</a> pour la référence complète des fonctions et des classes de chaque module.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Comment appeler les points de terminaison AJAX/API</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Il y a une seule URL pour tous les points de terminaison. Vous choisissez l’opération avec le champ POST <code>action</code> et vous vous authentifiez avec l’en-tête <code>Authorization</code> (voir <a href="#authentication" style="color:#7dd3fc">Authentification</a> ci-dessous) :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>POST https://quantumlayers.com/wp-admin/admin-ajax.php
+Content-Type: application/x-www-form-urlencoded
+Authorization: Bearer &lt;token&gt;
+
+action=ql_get_chart_data&amp;dataset_id=42&amp;chart_type=bar&amp;...</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Chaque point de terminaison répond avec l’enveloppe AJAX WordPress standard — <code>{ "success": true, "data": {...} }</code> en cas de réussite, ou <code>{ "success": false, "data": { "message": "..." } }</code> en cas d’échec. Les points de terminaison publics (que des tiers non authentifiés peuvent appeler, p. ex. pour voir le graphique d’un jeu de données public) fonctionnent aussi sans jeton. Les modules du JDK envoient en plus un champ <code>nonce</code>; il n’est pas requis, et vous pouvez l’omettre dans vos propres appels.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator {"style":{"color":{"background":"#333333"}}} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="background-color:#333333;color:#333333"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"}},"anchor":"prerequisites"} -->
+<h2 id="prerequisites" class="wp-block-heading has-text-color" style="color:#ffffff">Prérequis</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Il vous faut un accès à un compte QuantumLayers valide. La page tierce n’a pas besoin de se trouver sur le serveur QL lui-même — il lui suffit d’un accès réseau à ce serveur.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Bibliothèques JavaScript de QL</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Les fichiers suivants peuvent être chargés directement depuis l’hôte QL avec des balises <code>&lt;script&gt;</code>, après jQuery :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
+<ul style="color:#e0e0e0" class="wp-block-list has-text-color"><!-- wp:list-item -->
+<li><strong style="color:#9b87f5">jdk/auth.js</strong> — expose l’objet <code>QLAuth</code> : stockage du jeton et utilitaires de connexion. Il a besoin de <strong style="color:#9b87f5">jdk/i18n.js</strong> (la fonction <code>t()</code>) et d’un objet global <code>qlAuth</code> qui donne l’adresse du serveur.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script&gt;
+window.qlAuth = {
+    ajaxurl: 'https://quantumlayers.com/wp-admin/admin-ajax.php',
+    nonce: ''
+};
+&lt;/script&gt;
+&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Si vous ne faites qu’appeler directement les points de terminaison (sans modules du JDK), <code>auth.js</code> est facultatif — consultez <a href="#authentication" style="color:#7dd3fc">Authentification</a> pour savoir comment obtenir un jeton Bearer sans lui.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator {"style":{"color":{"background":"#333333"}}} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="background-color:#333333;color:#333333"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"}},"anchor":"chartjs-setup"} -->
+<h2 id="chartjs-setup" class="wp-block-heading has-text-color" style="color:#ffffff">Configuration de Chart.js</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">QuantumLayers utilise Chart.js 4.4.0 et trois modules d’extension. Chargez les quatre scripts CDN avant votre propre code si vous comptez afficher les configurations de graphiques renvoyées par les points de terminaison d’analytique :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.2.5/build/index.umd.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"&gt;&lt;/script&gt;</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Les modules de boîtes à moustaches, d’adaptation des dates et de matrices ne sont nécessaires que si vous affichez respectivement des graphiques <code>box_plot</code>/<code>violin</code>, temporels ou <code>heatmap</code> — consultez <a href="https://quantumlayers.com/fr/analytique-integree-api" style="color:#7dd3fc">Points de terminaison d’analytique et de graphiques</a> pour la référence complète des types de graphiques.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator {"style":{"color":{"background":"#333333"}}} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="background-color:#333333;color:#333333"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"}},"anchor":"authentication"} -->
+<h2 id="authentication" class="wp-block-heading has-text-color" style="color:#ffffff">Authentification</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Chaque requête AJAX doit porter un <strong style="color:#9b87f5">jeton Bearer</strong> dans l’en-tête <code>Authorization</code>. Trois approches sont offertes, décrites ci-dessous avec des exemples de code complets. Pour l’appel brut des points de terminaison (paramètres seulement, sans explication), consultez la section condensée <a href="https://quantumlayers.com/fr/analytique-integree-api#authentication" style="color:#7dd3fc">Points de terminaison d’authentification</a> du guide de l’API.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}},"anchor":"auth-option-a"} -->
+<h3 id="auth-option-a" class="wp-block-heading has-text-color" style="color:#9b87f5">Option A — Connexion directe (courriel et mot de passe, ou Google)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Appelez directement les points de terminaison de connexion de QL — <code>ql_user_signin</code> pour le courriel et le mot de passe, ou <code>ql_google_login</code> pour un justificatif Google Identity Services — et chacun renvoie un <code>session_token</code> dans la réponse, comme le fait <code>ql_third_party_signin</code> (voir l’option B ci-dessous). Notez aussi que ces deux points de terminaison renvoient le jeton au premier niveau (<code>response.session_token</code>), alors que <code>ql_third_party_signin</code> l’imbrique sous <code>data</code> (<code>res.data.session_token</code>). Les structures de réponse exactes se trouvent dans la section <a href="https://quantumlayers.com/fr/analytique-integree-api#authentication" style="color:#7dd3fc">Points de terminaison d’authentification</a> du guide de l’API. Les deux sont des points de terminaison publics (<code>wp_ajax_nopriv_*</code>, aucun nonce requis) avec CORS activé par défaut pour toutes les origines : malgré le nom, rien ne les limite à la même origine — ils fonctionnent depuis une page hébergée n’importe où, pas seulement sous <code>quantumlayers.com</code>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Si vous chargez le fichier <code>auth.js</code> fourni par QL (le module d’authentification du JDK), les deux parcours sont déjà en place : liez un formulaire dont l’identifiant est <code>ql-login-form</code> pour le courriel et le mot de passe (géré par <code>QLAuth.handleLogin</code>), ou un élément de classe <code>ql-google-signin</code> pour déclencher la connexion Google (<code>QLAuth.handleGoogleSignIn</code>). Dans les deux cas, <code>QLAuth.setSessionToken()</code> est appelée en cas de réussite et stocke le jeton dans <code>localStorage</code> sous la clé <strong style="color:#9b87f5">ql_session_token</strong> — ensuite, <code>QLAuth.getSessionToken()</code> le récupère automatiquement à chaque appel fait par <code>QLAuth._ajax()</code>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>// Appeler ql_user_signin directement, sans auth.js
+$.ajax({
+    url: 'https://quantumlayers.com/wp-admin/admin-ajax.php',
+    method: 'POST',
+    data: { action: 'ql_user_signin', email: 'jane@example.com', password: '...' },
+    success: function(response) {
+        if (response.success) {
+            const token = response.session_token;
+            // Stockez-le vous-même, puis envoyez-le à chaque requête suivante :
+            //   headers: { 'Authorization': 'Bearer ' + token }
+        }
+    }
+});</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">C’est l’option la plus simple quand vos utilisateurs acceptent de se connecter avec un compte QuantumLayers (courriel et mot de passe, ou Google) directement dans votre page — aucune infrastructure de signature JWT côté serveur n’est requise. Si vous préférez émettre des jetons pour les utilisateurs de votre propre système d’identité sans leur demander un compte QL distinct, utilisez plutôt l’option B.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}},"anchor":"auth-option-b"} -->
+<h3 id="auth-option-b" class="wp-block-heading has-text-color" style="color:#9b87f5">Option B — Enregistrement d’un fournisseur tiers (utilisateurs fantômes)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Pour les intégrations multiorigines, l’opérateur de QL enregistre votre application dans la table <code>ql_auth_providers</code> avec trois champs :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
+<ul style="color:#e0e0e0" class="wp-block-list has-text-color"><!-- wp:list-item -->
+<li><strong style="color:#9b87f5">id</strong> — slug unique (p. ex. <code>"acme-corp"</code>); devient le <code>kid</code> de l’en-tête du JWT.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong style="color:#9b87f5">name</strong> — libellé lisible.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong style="color:#9b87f5">jwt_secret</strong> — secret HMAC-SHA256 partagé (HS256).</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Votre serveur produit un JWT HS256 signé ayant la structure suivante, puis l’envoie par POST à <code>ql_third_party_signin</code>. <code>sub</code>, <code>email</code> et <code>exp</code> sont requis — un JWT sans <code>exp</code> est refusé comme expiré, et <code>exp</code> ne peut dépasser 10 minutes (600 secondes) dans le futur, sauf si QL a fixé une autre limite pour votre fournisseur : produisez un nouveau JWT à chaque connexion. <code>alg</code> doit être exactement <code>HS256</code>. <code>first_name</code> et <code>last_name</code> sont facultatifs, mais synchronisés à chaque connexion. Les revendications facultatives <code>org</code>, <code>org_role</code> et <code>svc</code>, ainsi que les points de terminaison qui mettent fin à l’accès d’un utilisateur ou gèrent des organisations, sont décrits dans le <a href="https://quantumlayers.com/fr/analytique-integree-api#authentication" style="color:#7dd3fc">guide de l’API</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>// En-tête  — kid doit correspondre à la colonne id de ql_auth_providers
+{ "alg": "HS256", "typ": "JWT", "kid": "&lt;provider_id&gt;" }
+
+// Charge utile
+{ "sub": "&lt;stable_user_id&gt;", "email": "jane@example.com",
+  "first_name": "Jane", "last_name": "Doe",
+  "exp": &lt;unix timestamp&gt; }</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Produire le JWT — PHP</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Avec firebase/php-jwt</strong> (<code>composer require firebase/php-jwt</code>) :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>use Firebase\JWT\JWT;
+
+$provider_id = 'acme-corp';           // correspond à ql_auth_providers.id
+$jwt_secret  = 'your-shared-secret';  // correspond à ql_auth_providers.jwt_secret
+
+$payload = &#91;
+    'sub'        =&gt; 'user-123',       // identifiant unique et stable dans votre système
+    'email'      =&gt; 'jane@example.com',
+    'first_name' =&gt; 'Jane',
+    'last_name'  =&gt; 'Doe',
+    'exp'        =&gt; time() + 300,     // 5 minutes (10 au plus)
+];
+
+// Le quatrième argument définit le champ d'en-tête kid
+$jwt = JWT::encode($payload, $jwt_secret, 'HS256', $provider_id);</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Sans bibliothèque externe</strong> (fonctions intégrées de PHP seulement) :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>function base64url_encode(string $data): string {
+    return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+}
+
+$provider_id = 'acme-corp';
+$jwt_secret  = 'your-shared-secret';
+
+$header  = base64url_encode(json_encode(&#91;'alg' =&gt; 'HS256', 'typ' =&gt; 'JWT', 'kid' =&gt; $provider_id]));
+$payload = base64url_encode(json_encode(&#91;
+    'sub'        =&gt; 'user-123',
+    'email'      =&gt; 'jane@example.com',
+    'first_name' =&gt; 'Jane',
+    'last_name'  =&gt; 'Doe',
+    'exp'        =&gt; time() + 300,
+]));
+$signature = base64url_encode(hash_hmac('sha256', "$header.$payload", $jwt_secret, true));
+
+$jwt = "$header.$payload.$signature";</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Produire le JWT — Node.js</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Avec jsonwebtoken</strong> (<code>npm install jsonwebtoken</code>) :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>const jwt = require('jsonwebtoken');
+
+const PROVIDER_ID = 'acme-corp';          // correspond à ql_auth_providers.id
+const JWT_SECRET  = 'your-shared-secret'; // correspond à ql_auth_providers.jwt_secret
+
+const token = jwt.sign(
+    {
+        sub:        'user-123',            // identifiant unique et stable dans votre système
+        email:      'jane@example.com',
+        first_name: 'Jane',
+        last_name:  'Doe',
+    },
+    JWT_SECRET,
+    {
+        algorithm: 'HS256',
+        keyid:     PROVIDER_ID,           // définit le champ d'en-tête kid
+        expiresIn: '5m',
+    }
+);</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Sans bibliothèque externe</strong> (module <code>crypto</code> intégré à Node.js) :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>const crypto = require('crypto');
+
+const PROVIDER_ID = 'acme-corp';
+const JWT_SECRET  = 'your-shared-secret';
+
+function base64url(str) {
+    return Buffer.from(str).toString('base64')
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+}
+
+const header  = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT', kid: PROVIDER_ID }));
+const payload = base64url(JSON.stringify({
+    sub:        'user-123',
+    email:      'jane@example.com',
+    first_name: 'Jane',
+    last_name:  'Doe',
+    exp:        Math.floor(Date.now() / 1000) + 300,
+}));
+const sig = crypto.createHmac('sha256', JWT_SECRET)
+    .update(`${header}.${payload}`)
+    .digest('base64')
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+
+const token = `${header}.${payload}.${sig}`;</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Une fois le jeton signé en main, envoyez-le à QL par POST. Vous pouvez appeler directement le point de terminaison :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>$.post('https://quantumlayers.com/wp-admin/admin-ajax.php',
+    { action: 'ql_third_party_signin', jwt: SIGNED_JWT },
+    function(res) {
+        if (res.success) QLAuth.setSessionToken(res.data.session_token);
+    });</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">...ou, si <code>auth.js</code> est chargé, utiliser l’utilitaire <code>QLAuth.thirdPartySignin()</code>, qui encapsule la même requête et stocke le jeton renvoyé pour vous :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>QLAuth.thirdPartySignin(SIGNED_JWT,
+    function(user) { console.log('connecté en tant que', user.email); },
+    function(err)  { console.error('échec de la connexion', err); });</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">QL vérifie la signature, puis trouve ou crée un <strong style="color:#9b87f5">utilisateur fantôme</strong> désigné par <code>provider_id + provider_sub</code>. Le courriel et le nom sont synchronisés à chaque connexion. La réponse contient un <code>session_token</code> standard pour toutes les requêtes suivantes, et sa durée de vie en secondes (<code>expires_in</code>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Remarque :</strong> <code>ql_try_auth()</code> permet un accès non authentifié aux jeux de données publics; <code>ql_verify_auth()</code> exige un jeton valide et sert à tous les points de terminaison d’écriture et d’analyse.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}},"anchor":"auth-option-c"} -->
+<h3 id="auth-option-c" class="wp-block-heading has-text-color" style="color:#9b87f5">Option C — Jeton d’API (longue durée, de serveur à serveur)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Les jetons d’API créés à la page <strong style="color:#7dd3fc">Jetons d’API</strong> peuvent servir directement de jetons Bearer — aucun appel préalable à <code>ql_third_party_signin</code> ni à un autre point de terminaison de connexion n’est requis. C’est donc l’option la plus simple pour les scripts côté serveur, les pipelines CI/CD et les intégrations dorsales où une connexion interactive serait peu pratique.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Pour créer un jeton, allez à la page <strong style="color:#7dd3fc">Jetons d’API</strong> de votre compte, cliquez sur <strong style="color:#7dd3fc">+ Créer un jeton</strong>, donnez-lui un nom et une expiration facultative, puis copiez la valeur affichée immédiatement après la création — elle n’est affichée qu’une seule fois.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Une fois le jeton en main, passez-le dans l’en-tête <code>Authorization</code> de chaque requête :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>// Node.js (fetch)
+const API_TOKEN = 'qlpak_xxxxxxxxxxxxxxxx';   // jeton provenant de la page Jetons d'API
+
+const res = await fetch('https://quantumlayers.com/wp-admin/admin-ajax.php', {
+    method: 'POST',
+    headers: {
+        'Authorization': `Bearer ${API_TOKEN}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: new URLSearchParams({
+        action:     'ql_get_dashboard_data',
+    }),
+});
+const json = await res.json();
+console.log(json.data.datasets);</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:code {"style":{"elements":{"link":{"color":{"text":"var:preset|color|palette-color-3"}}}},"backgroundColor":"palette-color-5","textColor":"palette-color-3"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code># curl
+curl -s -X POST https://quantumlayers.com/wp-admin/admin-ajax.php \
+     -H "Authorization: Bearer qlpak_xxxxxxxxxxxxxxxx" \
+     -d "action=ql_get_dashboard_data"</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Choisir entre les trois options :</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"style":{"color":{"text":"#e0e0e0"}}} -->
+<figure class="wp-block-table"><table class="has-text-color has-fixed-layout" style="color:#e0e0e0"><thead><tr><th>Option</th><th>Idéale pour</th><th>Durée de vie du jeton</th></tr></thead><tbody><tr><td>A — Connexion directe</td><td>Les utilisateurs qui se connectent avec un courriel et un mot de passe QL ou un compte Google, depuis n’importe quelle origine</td><td>1 jour, ou 30 jours pour une connexion par courriel avec <code>remember=true</code>; non prolongée par l’activité</td></tr><tr><td>B — JWT tiers</td><td>Les intégrations multiorigines où votre serveur doit créer automatiquement des utilisateurs fantômes</td><td>Échangé contre un jeton de session : 30 jours par défaut, réglable par fournisseur</td></tr><tr><td>C — Jeton d’API</td><td>Les scripts côté serveur, les pipelines CI/CD et les intégrations dorsales — sans navigateur</td><td>Configurable : 30 jours / 90 jours / 1 an / jamais</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:separator {"style":{"color":{"background":"#333333"}}} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="background-color:#333333;color:#333333"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"}},"anchor":"accessing-ql-facilities"} -->
+<h2 id="accessing-ql-facilities" class="wp-block-heading has-text-color" style="color:#ffffff">Accéder aux fonctionnalités de QL</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Une fois authentifié, vous avez deux façons d’accéder aux fonctionnalités décrites dans <a href="#overview" style="color:#7dd3fc">Vue d’ensemble</a>. Les deux atteignent au bout du compte les mêmes points de terminaison <code>admin-ajax.php</code> — le JDK est une enveloppe pratique, pas un autre mode de transport.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Appels directs d’API / AJAX</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Appelez directement les points de terminaison d’<code>action</code> avec n’importe quel client HTTP — <code>$.ajax()</code>, <code>fetch()</code>, <code>curl</code> ou une bibliothèque HTTP côté serveur dans n’importe quel langage. C’est le bon choix quand vous ne voulez charger aucun JavaScript de QL, p. ex. pour des intégrations de serveur à serveur, ou pour une interface bâtie dans un cadriciel où vous préférez écrire votre propre client d’API léger plutôt que de dépendre de modules reposant sur jQuery.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">La liste complète des points de terminaison — métadonnées des jeux de données, données de graphiques, analyse statistique, rapports planifiés, flux de travail, gestion des organisations, points de terminaison utilitaires et de connexion, et QL-Agent — avec leurs paramètres et la forme de leurs réponses est documentée dans le <a href="https://quantumlayers.com/fr/analytique-integree-api" style="color:#7dd3fc">Guide du développeur de l’analytique intégrée (API)</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Trousse de développement JavaScript (JDK)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">Chargez un ou plusieurs des fichiers situés sous <a href="https://quantumlayers.com/jdk" style="color:#7dd3fc">https://quantumlayers.com/jdk</a> et appelez directement leurs objets exposés (<code>QLAuth</code>, <code>QLUpload</code>, <code>QLWorkspace</code>, <code>QLAnalytics</code>, <code>QLInsights</code>, <code>QLAgent</code>, etc.) — ils construisent la requête, joignent le jeton Bearer et analysent la réponse pour vous. C’est le bon choix pour une intégration dans un navigateur où vous voulez la même logique d’interface que QuantumLayers, sans réimplémenter la plomberie des requêtes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0">La liste complète des classes, de leurs fonctions appelables et des liaisons d’événements par classe CSS est documentée dans le <a href="https://quantumlayers.com/fr/analytique-integree-jdk" style="color:#7dd3fc">Guide du développeur de l’analytique intégrée (JDK)</a>.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->

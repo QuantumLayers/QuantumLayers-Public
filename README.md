@@ -11,7 +11,7 @@ adapted, and shipped in your own application.
 
 - **[`docs/`](docs/)** — the Embedded Analytics developer guides: an
   overview, the full HTTP API reference, and the full JavaScript
-  Development Kit (JDK) reference.
+  Development Kit (JDK) reference. French versions end in `.fr.html`.
 - **[`examples/`](examples/)** — runnable integration examples:
   - [`browser-jdk-embed/`](examples/browser-jdk-embed/) — render a QL
     chart in a static page using the JDK's `QLAuth` + Chart.js.
