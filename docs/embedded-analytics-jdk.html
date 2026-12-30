@@ -131,7 +131,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Removes the stored token from <code>localStorage</code>, logging the user out on this device only; it does not invalidate the token server-side. It is called by <code>handleLogout()</code> immediately after the <code>ql_user_signout</code> request succeeds, so a stale token can never be reused to make further requests from this browser.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Removes the stored token from <code>localStorage</code>, logging the user out on this device only; it does not invalidate the token server-side. It is called by <code>handleLogout()</code> as soon as the <code>ql_user_signout</code> request ends, whether or not it succeeded, so a stale token can never be reused to make further requests from this browser.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -266,7 +266,7 @@ referred_by_code:   string (optional)</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Signs the user out after asking for confirmation via a native <code>confirm()</code> dialog, since logging out discards the local session immediately with no undo. On success it clears the stored token and redirects either to the login page or to whatever <code>redirect</code> query parameter was present, mirroring the same redirect-preservation behavior used by <code>handleLogin()</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Signs the user out after asking for confirmation via a native <code>confirm()</code> dialog, since logging out discards the local session immediately with no undo. Once the sign-out request ends, even if it failed, it clears the stored token and redirects either to the login page or to whatever <code>redirect</code> query parameter was present, mirroring the same redirect-preservation behavior used by <code>handleLogin()</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -282,7 +282,7 @@ referred_by_code:   string (optional)</code></pre>
 <!-- /wp:list -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first; clears the session token and redirects on success.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first; clears the session token and redirects once the request ends.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -295,7 +295,7 @@ nonce:   qlAuth.nonce</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Calls <code>clearSessionToken()</code> then redirects to <code>/ql-login</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success or error:</strong> Calls <code>clearSessionToken()</code> then redirects to <code>/ql-login</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -1035,51 +1035,12 @@ report_id:  integer</code></pre>
 <p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Reloads the scheduled reports list.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
-<h4 class="wp-block-heading has-text-color" style="color:#ffffff">handleLogout(e)</h4>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Bound to the dashboard's logout control, this ends the user's session so sign-out is available directly from the hub page alongside other account actions. It first confirms intent, then calls the sign-out endpoint; notably this handler unconditionally redirects to the login page whether the request succeeds or errors out, ensuring the user is never left on the dashboard after choosing to log out even if the sign-out request itself fails.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Parameters:</strong></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
-<ul style="color:#e0e0e0" class="wp-block-list has-text-color">
-<!-- wp:list-item -->
-<li><code>e</code> (Event).</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Endpoint:</strong> <code>ql_user_signout</code></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
-<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>action:  "ql_user_signout"</code></pre>
-<!-- /wp:code -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Clears session token and redirects to <code>/ql-login</code>.</p>
-<!-- /wp:paragraph -->
-
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
 <h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Event Bindings</h3>
 <!-- /wp:heading -->
 
 <!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
 <ul style="color:#e0e0e0" class="wp-block-list has-text-color">
-<!-- wp:list-item -->
-<li><strong>.ql-logout-btn click</strong> — Delegated so it keeps working even if the logout button is re-rendered dynamically; clicking it hands off entirely to <code>handleLogout()</code>, which gates the actual sign-out behind a confirmation dialog before hitting the sign-out endpoint and redirecting to the login page.</li>
-<!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><strong>.ql-btn-delete click</strong> — Bound with delegation since dataset rows are rendered dynamically after the AJAX dashboard load. It stops the click from bubbling before delegating to <code>handleDelete(e)</code>, which reads the dataset ID off the button's <code>data-id</code> attribute and shows a native confirmation dialog; only on confirmation does it disable the button, show "Deleting...", and fire the delete request, redirecting the whole page on success.</li>
 <!-- /wp:list-item -->
