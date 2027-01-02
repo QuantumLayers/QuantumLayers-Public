@@ -4,11 +4,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Version 0.4.4</strong> | Last Updated: June 2026</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Version 0.4.7</strong> | Last Updated: December 2026</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">This document covers all public callable functions and event-bound CSS classes across the QuantumLayers frontend JavaScript Development Kit. Every AJAX call injects an <code>Authorization: Bearer &lt;token></code> header via <code>QLAuth.getSessionToken()</code>. All endpoints expect a WordPress AJAX POST to <code>qlAuth.ajaxurl</code> and return <code>{success: true|false, data: {...}}</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0">This document covers all public callable functions and event-bound CSS classes across the QuantumLayers frontend JavaScript Development Kit. Every AJAX call injects an <code>Authorization: Bearer &lt;token></code> header via <code>QLAuth.getSessionToken()</code>. All endpoints expect a WordPress AJAX POST to <code>qlAuth.ajaxurl</code> and return <code>{success: true|false, data: {...}}</code>. The exception is <code>QLOrganizations</code>, which sends most of its requests without that header (see its section). The modules drive the pages of QuantumLayers itself: they look for the element ids and classes listed below, and their redirects (<code>/ql-login</code>, <code>/ql-workspace</code>...) are relative to the site that hosts your page, so provide pages at those paths or call the <a href="https://quantumlayers.com/embedded-analytics-api" style="color:#7dd3fc">API</a> directly.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:separator {"style":{"color":{"background":"#333333"}}} -->
@@ -28,7 +28,7 @@
 <li><a href="#qlupload" style="color:#7dd3fc">QLUpload</a> — CSV file upload and dataset update</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><a href="#qldashboard" style="color:#7dd3fc">QLDashboard</a> — Dashboard data, dataset management, scheduled report controls</li>
+<li><a href="#qlworkspace" style="color:#7dd3fc">QLWorkspace</a> — Workspace data, dataset management, scheduled report controls</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><a href="#qldatasetdetail" style="color:#7dd3fc">QLDatasetDetail</a> — Single-dataset detail view, column stats, deletion</li>
@@ -62,7 +62,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">QLAuth is the authentication backbone used across every QuantumLayers page. It manages the full lifecycle of a standalone (non-WordPress) user account: email/password sign-in and registration, logout, forgot/reset password, Google Sign-In via Google Identity Services, and a third-party JWT bridge that lets an external site authenticate one of its own users into QL without ever showing them the QL login form. Every other QL module — dashboards, analytics, uploads, organizations, and so on — depends on QLAuth because they all call <code>QLAuth.getSessionToken()</code> to attach the <code>Authorization: Bearer &lt;token&gt;</code> header to their own AJAX requests. Because of this dependency, <code>auth.js</code> must always be the first QuantumLayers script loaded on a page. Defined in <code>jdk/auth.js</code> and exposed globally as <code>window.QLAuth</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0">QLAuth is the authentication backbone used across every QuantumLayers page. It manages the full lifecycle of a standalone (non-WordPress) user account: email/password sign-in and registration, logout, forgot/reset password, Google Sign-In via Google Identity Services, and a third-party JWT bridge that lets an external site authenticate one of its own users into QL without ever showing them the QL login form. Every other QL module — dashboards, analytics, uploads, organizations, and so on — depends on QLAuth because they all call <code>QLAuth.getSessionToken()</code> to attach the <code>Authorization: Bearer &lt;token&gt;</code> header to their own AJAX requests. Because of this dependency, <code>auth.js</code> must always be loaded before every other QuantumLayers module, right after <code>i18n.js</code>. Defined in <code>jdk/auth.js</code> and exposed globally as <code>window.QLAuth</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -70,16 +70,24 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">Load jQuery first, then <code>auth.js</code>. Because every other QuantumLayers module calls <code>QLAuth.getSessionToken()</code>, this must be the first QL script on the page, with every other QL script listed after it:</p>
+<p class="has-text-color" style="color:#e0e0e0">Load jQuery first, then <code>i18n.js</code>, then <code>auth.js</code>. <code>i18n.js</code> defines the global <code>t()</code> function that every module uses for its texts: without it, they stop with <code>t is not defined</code>. Because every other QuantumLayers module calls <code>QLAuth.getSessionToken()</code>, list every other QL script after <code>auth.js</code>:</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+// must exist before auth.js runs
+window.qlAuth = {
+    ajaxurl: 'https://quantumlayers.com/wp-admin/admin-ajax.php',
+    nonce: ''
+};
+&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">A global <code>qlAuth</code> object with <code>ajaxurl</code> and <code>nonce</code> keys must also exist on the page before <code>auth.js</code> runs its own <code>init()</code>; see <a href="#authentication" style="color:#7dd3fc">Authentication</a> for how to obtain and populate these values from a third-party page.</p>
+<p class="has-text-color" style="color:#e0e0e0">The global <code>qlAuth</code> object is required by every module, so define it on each page as shown above. <code>nonce</code> can stay empty: requests are authenticated by the Bearer token (see <a href="https://quantumlayers.com/embedded-analytics-developer-guide#authentication" style="color:#7dd3fc">Authentication</a>). Add <code>google_client_id</code> with your own Google client ID only if you offer Google Sign-In. The registration form's country list also needs <code>countries.js</code>, loaded before <code>auth.js</code>. To show the modules in French, load <code>https://quantumlayers.com/jdk/i18n/fr.js</code> and set <code>window.qlI18nConfig = { lang: 'fr', locale: 'fr-FR' }</code> before <code>i18n.js</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -131,7 +139,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Removes the stored token from <code>localStorage</code>, logging the user out on this device only; it does not invalidate the token server-side. It is called by <code>handleLogout()</code> immediately after the <code>ql_user_signout</code> request succeeds, so a stale token can never be reused to make further requests from this browser.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Removes the stored token from <code>localStorage</code>, logging the user out on this device only; it does not invalidate the token server-side (<code>ql_user_signout</code> does). It is called by <code>handleLogout()</code> as soon as the <code>ql_user_signout</code> request ends, whether or not it succeeded, so a stale token can never be reused to make further requests from this browser.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -172,7 +180,7 @@ nonce:  qlAuth.nonce</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> If <code>response.data.logged_in</code> is false, redirects to <code>/ql-login</code>. If true, calls <code>updateUI(response.data.user)</code> to populate the page with user data.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> If <code>response.data.logged_in</code> is true, calls <code>updateUI(response.data.user)</code> to populate the page with user data. If it is false, does nothing.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -208,7 +216,7 @@ nonce:  qlAuth.nonce</code></pre>
 nonce:     qlAuth.nonce
 email:     string
 password:  string
-remember:  boolean</code></pre>
+remember:  boolean  (true for a 30-day session; leave it out for 1 day)</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -258,7 +266,7 @@ referred_by_code:   string (optional)</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Stores session token and redirects to the dashboard.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Shows the server's message, then redirects to <code>/ql-verify-email</code> after 2 seconds. No session token is issued: the user verifies their email address, then signs in. The redirect goes through Google's <code>gtag()</code>, which must exist on the page.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -266,7 +274,7 @@ referred_by_code:   string (optional)</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Signs the user out after asking for confirmation via a native <code>confirm()</code> dialog, since logging out discards the local session immediately with no undo. On success it clears the stored token and redirects either to the login page or to whatever <code>redirect</code> query parameter was present, mirroring the same redirect-preservation behavior used by <code>handleLogin()</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Signs the user out after asking for confirmation via a native <code>confirm()</code> dialog, since logging out discards the local session immediately with no undo. Once the sign-out request ends, even if it failed, it clears the stored token and redirects either to the login page or to whatever <code>redirect</code> query parameter was present, mirroring the same redirect-preservation behavior used by <code>handleLogin()</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -282,7 +290,7 @@ referred_by_code:   string (optional)</code></pre>
 <!-- /wp:list -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first; clears the session token and redirects on success.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first; clears the session token and redirects once the request ends.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -295,7 +303,7 @@ nonce:   qlAuth.nonce</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Calls <code>clearSessionToken()</code> then redirects to <code>/ql-login</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success or error:</strong> Calls <code>clearSessionToken()</code> then redirects to <code>/ql-login</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -413,7 +421,7 @@ referred_by_code:  string (optional)</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Calls <code>setSessionToken(response.data.session_token)</code> and redirects to the dashboard.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Calls <code>setSessionToken(response.session_token)</code> and redirects to the workspace, or to <code>/welcome</code> for a new account.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -497,7 +505,7 @@ jwt:     string  (third-party JWT)</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">This module powers the CSV upload page, the entry point where a user turns a raw spreadsheet into a QuantumLayers dataset. It solves the problem of getting tabular data into the platform with minimal friction: users can either click to browse or drag-and-drop a <code>.csv</code> file onto a drop zone, watch a live progress bar as the file streams to the server, and land on a populated dashboard as soon as processing finishes. The same page and script double as an editor — when opened with a numeric dataset ID in the query string, the form switches into edit mode, letting a user rename a dataset, change its visibility, or swap in a fresh CSV to replace the underlying data without deleting and recreating the dataset. On success, both new uploads and edits redirect into <code>QLDashboard</code> (<code>/ql-dashboard?uploaded=1&amp;dataset_id=&lt;id&gt;</code> or <code>/ql-dashboard?updated=1</code>), which is where the newly created or updated dataset row becomes visible with links out to <code>QLDatasetDetail</code>, <code>QLAnalytics</code>, and <code>QLInsights</code>. Defined in <code>jdk/upload.js</code> and exposed globally as <code>window.QLUpload</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0">This module powers the CSV upload page, the entry point where a user turns a raw spreadsheet into a QuantumLayers dataset. It solves the problem of getting tabular data into the platform with minimal friction: users can either click to browse or drag-and-drop a <code>.csv</code> file onto a drop zone, watch a live progress bar as the file streams to the server, and land on a populated dashboard as soon as processing finishes. The same page and script double as an editor — when opened with a numeric dataset ID in the query string, the form switches into edit mode, letting a user rename a dataset, change its visibility, or swap in a fresh CSV to replace the underlying data without deleting and recreating the dataset. On success, both new uploads and edits redirect into <code>QLWorkspace</code> (<code>/ql-workspace?uploaded=1&amp;dataset_id=&lt;id&gt;</code> or <code>/ql-workspace?updated=1</code>), which is where the newly created or updated dataset row becomes visible with links out to <code>QLDatasetDetail</code>, <code>QLAnalytics</code>, and <code>QLInsights</code>. Defined in <code>jdk/upload.js</code> and exposed globally as <code>window.QLUpload</code>. The same file also defines <code>QLUploadExcel</code>, which does the same for <code>.xlsx</code> files (choice of sheet and header row, with a preview, through <code>ql_inspect_excel_file</code>, <code>ql_excel_sheet_preview</code> and <code>ql_upload_excel_dataset</code>), and <code>QLUploadTabs</code>, which switches between the two.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -510,6 +518,7 @@ jwt:     string  (third-party JWT)</code></pre>
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/upload.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
@@ -580,11 +589,11 @@ nonce:   qlAuth.nonce</code></pre>
 nonce:         qlAuth.nonce
 dataset_name:  string
 csv_file:      File  (multipart)
-visibility:    string ("private" | "public")</code></pre>
+visibility:    string ("private" | "public" | "org" | "group")</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Fires Google Ads conversion tag (<code>gtag</code>), then redirects to <code>/ql-dashboard?uploaded=1&amp;dataset_id=&lt;id&gt;</code> after 2 seconds. Uses XHR upload progress events to update the progress bar.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Fires Google Ads conversion tag (<code>gtag</code>), then redirects to <code>/ql-workspace?uploaded=1&amp;dataset_id=&lt;id&gt;</code> after 2 seconds. Uses XHR upload progress events to update the progress bar.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -592,7 +601,7 @@ visibility:    string ("private" | "public")</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> This is the same physical <code>handleSubmit</code> function as the new-upload path, but it takes the opposite branch when <code>this.editMode</code> is true (set earlier by <code>checkEditMode()</code>/<code>loadDatasetData()</code>). Because a user editing a dataset may only want to rename it or change its visibility, the file-presence validation is skipped entirely — the CSV file is optional here, which is why the file input's <code>required</code> attribute is stripped when entering edit mode. The <code>FormData</code> payload is tagged with <code>action=ql_update_upload_dataset</code> and additionally carries <code>dataset_id</code> so the backend knows which row to update rather than creating a new one; on success it redirects to <code>/ql-dashboard?updated=1</code> instead of the <code>uploaded=1</code> variant, and does not fire the Google Ads conversion tag, since that event is meant to track first-time uploads only.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> This is the same physical <code>handleSubmit</code> function as the new-upload path, but it takes the opposite branch when <code>this.editMode</code> is true (set earlier by <code>checkEditMode()</code>/<code>loadDatasetData()</code>). Because a user editing a dataset may only want to rename it or change its visibility, the file-presence validation is skipped entirely — the CSV file is optional here, which is why the file input's <code>required</code> attribute is stripped when entering edit mode. The <code>FormData</code> payload is tagged with <code>action=ql_update_upload_dataset</code> and additionally carries <code>dataset_id</code> so the backend knows which row to update rather than creating a new one; on success it redirects to <code>/ql-workspace?updated=1</code> instead of the <code>uploaded=1</code> variant, and does not fire the Google Ads conversion tag, since that event is meant to track first-time uploads only.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -625,7 +634,7 @@ visibility:    string</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Redirects to <code>/ql-dashboard?updated=1</code> after 2 seconds.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Redirects to <code>/ql-workspace?updated=1</code> after 2 seconds.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -633,7 +642,7 @@ visibility:    string</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Called by <code>checkEditMode()</code> as soon as a numeric ID is parsed out of the query string, this function fetches the dataset's current record so the edit form isn't blank. Before populating anything it defensively checks that the dataset's <code>source_type</code> is actually <code>"upload"</code>; if the ID belongs to a connection-based or merged dataset instead, it shows an error explaining this page can't edit that kind of dataset and bounces the user back to <code>/ql-dashboard</code>, preventing a confusing half-populated form. On a valid upload dataset it fills in the name and visibility fields directly from the response, then relabels the button, page heading, and drop-zone copy so the page visually communicates "you are editing," not "you are uploading new."</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Called by <code>checkEditMode()</code> as soon as a numeric ID is parsed out of the query string, this function fetches the dataset's current record so the edit form isn't blank. Before populating anything it defensively checks that the dataset's <code>source_type</code> is actually <code>"upload"</code>; if the ID belongs to a connection-based or merged dataset instead, it shows an error explaining this page can't edit that kind of dataset and bounces the user back to <code>/ql-workspace</code>, preventing a confusing half-populated form. On a valid upload dataset it fills in the name and visibility fields directly from the response, then relabels the button, page heading, and drop-zone copy so the page visually communicates "you are editing," not "you are uploading new."</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -685,12 +694,12 @@ dataset_id:  integer</code></pre>
 </ul>
 <!-- /wp:list -->
 
-<!-- wp:heading {"style":{"color":{"text":"#ffffff"}},"anchor":"qldashboard"} -->
-<h2 id="qldashboard" class="wp-block-heading has-text-color" style="color:#ffffff">QLDashboard</h2>
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"}},"anchor":"qlworkspace"} -->
+<h2 id="qlworkspace" class="wp-block-heading has-text-color" style="color:#ffffff">QLWorkspace</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">This module drives the main dashboard page, which is the hub a user lands on after logging in, after a successful upload from <code>QLUpload</code>, after connecting a new data source, or after most other cross-page actions redirect back with a status flag (<code>?uploaded=1</code>, <code>?deleted=1</code>, <code>?synced=1</code>, <code>?report_saved=1</code>). It gives users a single, at-a-glance inventory of everything they've brought into QuantumLayers: profile info, a dataset count, a row-per-dataset list with status/row counts/visibility controls, and a separate scheduled-reports list. From each dataset row it links out to more specialized pages — <code>QLDatasetDetail</code> via "Details", <code>QLAnalytics</code> and <code>QLInsights</code> via their own links, and back into <code>QLUpload</code>/connect pages via the edit button — making the dashboard the connective tissue between all the dataset-specific modules rather than a page that does deep analysis itself. It also owns dataset lifecycle actions that don't belong on a detail page — deleting a dataset, toggling visibility, and resynchronizing it against its original source (upload, database/API, Google Sheets, or SFTP) — plus a lightweight scheduled-reports panel (run now, delete) that links out to <code>QLReportScheduler</code> for editing. Defined in <code>jdk/dashboard.js</code> and exposed globally as <code>window.QLDashboard</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0">This module drives the main workspace page, which is the hub a user lands on after logging in, after a successful upload from <code>QLUpload</code>, after connecting a new data source, or after most other cross-page actions redirect back with a status flag (<code>?uploaded=1</code>, <code>?deleted=1</code>, <code>?synced=1</code>, <code>?report_saved=1</code>). It gives users a single, at-a-glance inventory of everything they've brought into QuantumLayers: profile info, a dataset count, a row-per-dataset list with status/row counts/visibility controls, and a separate scheduled-reports list. From each dataset row it links out to more specialized pages — <code>QLDatasetDetail</code> via "Details", <code>QLAnalytics</code> and <code>QLInsights</code> via their own links, and back into <code>QLUpload</code>/connect pages via the edit button — making the dashboard the connective tissue between all the dataset-specific modules rather than a page that does deep analysis itself. It also owns dataset lifecycle actions that don't belong on a detail page — deleting a dataset, toggling visibility, and resynchronizing it against its original source (upload, database/API, Google Sheets, or SFTP) — plus a lightweight scheduled-reports panel (run now, delete) that links out to <code>QLReportScheduler</code> for editing. Defined in <code>jdk/workspace.js</code> and exposed globally as <code>window.QLWorkspace</code> (named <code>QLDashboard</code>, in <code>dashboard.js</code>, before version 0.4.7). The page also lists the user's AI dashboards (<code>loadDashboards()</code>, <code>ql_list_dashboards</code>), workflows (<code>loadWorkflows()</code>, <code>ql_list_workflows</code>) and monitors (<code>loadMonitors()</code>, <code>ql_get_monitors</code>).</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -703,8 +712,9 @@ dataset_id:  integer</code></pre>
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
-&lt;script src="https://quantumlayers.com/jdk/dashboard.js"&gt;&lt;/script&gt;</code></pre>
+&lt;script src="https://quantumlayers.com/jdk/workspace.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -712,11 +722,11 @@ dataset_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
-<h4 class="wp-block-heading has-text-color" style="color:#ffffff">loadDashboard()</h4>
+<h4 class="wp-block-heading has-text-color" style="color:#ffffff">loadWorkspace()</h4>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Called first from <code>init()</code>, this is the function that turns an empty page into a populated dashboard. It guards against a missing <code>qlAuth</code> object, redirecting to <code>/ql-login</code> if the auth script never loaded. Before the request even fires it swaps the dataset list for a spinner via <code>showLoading()</code>, so the user never sees a flash of empty content. On a successful response it delegates everything to <code>updateDashboard(response.data)</code>; on an explicit failure response it redirects to <code>/ql-login</code>, treating a failed data fetch as effectively an expired session, while a raw network error is currently only logged to the console.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Called first from <code>init()</code>, this is the function that turns an empty page into a populated dashboard. It guards against a missing <code>qlAuth</code> object, redirecting to <code>/ql-login</code> if the auth script never loaded. Before the request even fires it swaps the dataset list for a spinner via <code>showLoading()</code>, so the user never sees a flash of empty content. On a successful response it delegates everything to <code>updateWorkspace(response.data)</code>; on an explicit failure response it redirects to <code>/ql-login</code>, treating a failed data fetch as effectively an expired session, while a raw network error is currently only logged to the console.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -772,7 +782,7 @@ nonce:   qlAuth.nonce</code></pre>
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>action:      "ql_set_dataset_visibility"
 nonce:       qlAuth.nonce
 dataset_id:  integer
-visibility:  string ("private" | "public")</code></pre>
+visibility:  string ("private" | "public" | "org" | "group")</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -895,6 +905,43 @@ refresh_token:  string  (optional)</code></pre>
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>action:      "ql_sync_sftp_dataset"
+nonce:       qlAuth.nonce
+dataset_id:  integer</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
+<h4 class="wp-block-heading has-text-color" style="color:#ffffff">resyncMergedDataset(datasetId, btn)</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Refreshes a merged dataset's row count and column statistics from its source datasets. It behaves like the other resync functions: confirmation, disabled button, then a redirect with the <code>?synced=1</code> flag on success or an alert on failure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Parameters:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
+<ul style="color:#e0e0e0" class="wp-block-list has-text-color">
+<!-- wp:list-item -->
+<li><code>datasetId</code> (int).</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><code>btn</code> (jQuery element).</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Endpoint:</strong> <code>ql_sync_merged_dataset</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
+<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>action:      "ql_sync_merged_dataset"
 nonce:       qlAuth.nonce
 dataset_id:  integer</code></pre>
 <!-- /wp:code -->
@@ -1035,42 +1082,6 @@ report_id:  integer</code></pre>
 <p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Reloads the scheduled reports list.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
-<h4 class="wp-block-heading has-text-color" style="color:#ffffff">handleLogout(e)</h4>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Bound to the dashboard's logout control, this ends the user's session so sign-out is available directly from the hub page alongside other account actions. It first confirms intent, then calls the sign-out endpoint; notably this handler unconditionally redirects to the login page whether the request succeeds or errors out, ensuring the user is never left on the dashboard after choosing to log out even if the sign-out request itself fails.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Parameters:</strong></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
-<ul style="color:#e0e0e0" class="wp-block-list has-text-color">
-<!-- wp:list-item -->
-<li><code>e</code> (Event).</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Endpoint:</strong> <code>ql_user_signout</code></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
-<pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>action:  "ql_user_signout"</code></pre>
-<!-- /wp:code -->
-
-<!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> Clears session token and redirects to <code>/ql-login</code>.</p>
-<!-- /wp:paragraph -->
-
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
 <h3 class="wp-block-heading has-text-color" style="color:#9b87f5">Event Bindings</h3>
 <!-- /wp:heading -->
@@ -1078,13 +1089,10 @@ report_id:  integer</code></pre>
 <!-- wp:list {"style":{"color":{"text":"#e0e0e0"}}} -->
 <ul style="color:#e0e0e0" class="wp-block-list has-text-color">
 <!-- wp:list-item -->
-<li><strong>.ql-logout-btn click</strong> — Delegated so it keeps working even if the logout button is re-rendered dynamically; clicking it hands off entirely to <code>handleLogout()</code>, which gates the actual sign-out behind a confirmation dialog before hitting the sign-out endpoint and redirecting to the login page.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
 <li><strong>.ql-btn-delete click</strong> — Bound with delegation since dataset rows are rendered dynamically after the AJAX dashboard load. It stops the click from bubbling before delegating to <code>handleDelete(e)</code>, which reads the dataset ID off the button's <code>data-id</code> attribute and shows a native confirmation dialog; only on confirmation does it disable the button, show "Deleting...", and fire the delete request, redirecting the whole page on success.</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><strong>.ql-btn-sync click</strong> — Delegated for the same dynamically-rendered-rows reason as the delete button; it stops the click from bubbling and branches four ways on the row's source type: upload datasets open the in-page sync modal so the user can pick a replacement CSV; Google Sheets datasets go through a token-aware resync path that may transparently reuse a cached token, silently refresh an expired one, or prompt a full Google re-authentication popup; SFTP datasets call the SFTP resync directly; and any other type (plain database/API connections) calls the generic resync directly with no tokens.</li>
+<li><strong>.ql-btn-sync click</strong> — Delegated for the same dynamically-rendered-rows reason as the delete button; it stops the click from bubbling and branches five ways on the row's source type: upload datasets open the in-page sync modal so the user can pick a replacement CSV; Google Sheets datasets go through a token-aware resync path that may transparently reuse a cached token, silently refresh an expired one, or prompt a full Google re-authentication popup; SFTP datasets call the SFTP resync directly; merged datasets are refreshed from their sources with <code>resyncMergedDataset()</code>; and any other type (plain database/API connections) calls the generic resync directly with no tokens.</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><strong>.ql-privacy-toggle change</strong> — Delegated on the dynamically rendered visibility select in each dataset row; the handler stops event propagation so the change doesn't trigger any row-level click behavior, then forwards to <code>handlePrivacyToggle(e)</code>, which disables the select, persists the newly chosen visibility, and reverts the selection with an alert if the server rejects the change.</li>
@@ -1115,7 +1123,7 @@ report_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">This module powers the single-dataset detail page, which a user typically reaches by clicking "Details" on a dataset row in <code>QLDashboard</code>; the dataset's numeric ID is passed in the URL query string (e.g. <code>/ql-dataset?42</code>) rather than as a named parameter. It solves the problem of letting a user inspect the shape and quality of an ingested dataset before committing to building charts or running AI insights on it: it surfaces dataset-level metadata (name, status, row count, source type, creation date) alongside a per-column statistics grid showing inferred type, distinct/null counts, min/max/mean/standard deviation for numeric columns, and a handful of sample values for a quick sanity check of the data. Compared to <code>QLDashboard</code>, which only lists datasets at a glance, and <code>QLAnalytics</code>/<code>QLInsights</code>, which build visualizations and AI-generated narratives on top of the data, this page sits in between as a lightweight schema/quality inspector. It also exposes the same delete action available from the dashboard, letting a user remove a dataset from within its own detail view. Defined in <code>jdk/dataset-detail.js</code> and exposed globally as <code>window.QLDatasetDetail</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0">This module powers the single-dataset detail page, which a user typically reaches by clicking "Details" on a dataset row in <code>QLWorkspace</code>; the dataset's numeric ID is passed in the URL query string (e.g. <code>/ql-dataset?42</code>) rather than as a named parameter. It solves the problem of letting a user inspect the shape and quality of an ingested dataset before committing to building charts or running AI insights on it: it surfaces dataset-level metadata (name, status, row count, source type, creation date) alongside a per-column statistics grid showing inferred type, distinct/null counts, min/max/mean/standard deviation for numeric columns, and a handful of sample values for a quick sanity check of the data. Compared to <code>QLWorkspace</code>, which only lists datasets at a glance, and <code>QLAnalytics</code>/<code>QLInsights</code>, which build visualizations and AI-generated narratives on top of the data, this page sits in between as a lightweight schema/quality inspector. It also exposes the same delete action available from the dashboard, letting a user remove a dataset from within its own detail view. Defined in <code>jdk/dataset-detail.js</code> and exposed globally as <code>window.QLDatasetDetail</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -1123,11 +1131,12 @@ report_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">This module requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first, since both of its AJAX calls call <code>QLAuth.getSessionToken()</code> for the bearer header. Unlike <code>QLUpload</code> and <code>QLDashboard</code>, it does not perform an explicit auth-missing redirect — if the auth script fails to load, requests will simply error out. It has no other special external dependency (no Chart.js, no Paddle.js) despite rendering statistical data, since all rendering here is plain HTML string building rather than charting.</p>
+<p class="has-text-color" style="color:#e0e0e0">This module requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first, since both of its AJAX calls call <code>QLAuth.getSessionToken()</code> for the bearer header. Unlike <code>QLUpload</code> and <code>QLWorkspace</code>, it does not perform an explicit auth-missing redirect — if the auth script fails to load, requests will simply error out. It has no other special external dependency (no Chart.js, no Paddle.js) despite rendering statistical data, since all rendering here is plain HTML string building rather than charting.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/dataset-detail.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
@@ -1141,7 +1150,7 @@ report_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Called from <code>init()</code> on every page load and again whenever the filter buttons are clicked, this is the sole data-fetching function for the page — everything the user sees is derived from its response. It reads <code>this.datasetId</code>, parsed out of the URL query string during initialization. On a successful response it hands the full payload to a renderer to populate the header stats and column cards; on an application-level failure it shows the server's error message (or a generic fallback), and a raw network error triggers the same error path, replacing the whole page body with an error state and a "Back to Dashboard" link rather than leaving stale or partial content on screen.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Called from <code>init()</code> on every page load and again whenever the filter buttons are clicked, this is the sole data-fetching function for the page — everything the user sees is derived from its response. It reads <code>this.datasetId</code>, parsed out of the URL query string during initialization. On a successful response it hands the full payload to a renderer to populate the header stats and column cards; on an application-level failure it shows the server's error message (or a generic fallback), and a raw network error triggers the same error path, replacing the whole page body with an error state and a "Back to Workspace" link rather than leaving stale or partial content on screen.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -1199,7 +1208,7 @@ dataset_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Bound to the page's delete control, this mirrors <code>QLDashboard</code>'s delete behavior but operates on the dataset currently being viewed rather than a row in a list. It requires a confirmation dialog before proceeding, since the action is irreversible, then sends the current dataset ID to the delete endpoint. On success it performs a full-page redirect back to the dashboard, since there's nothing left to display on a detail page for a dataset that no longer exists; on failure it surfaces the server's error message via alert and leaves the page as-is so the user can retry.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Bound to the page's delete control, this mirrors <code>QLWorkspace</code>'s delete behavior but operates on the dataset currently being viewed rather than a row in a list. It requires a confirmation dialog before proceeding, since the action is irreversible, then sends the current dataset ID to the delete endpoint. On success it performs a full-page redirect back to the dashboard, since there's nothing left to display on a detail page for a dataset that no longer exists; on failure it surfaces the server's error message via alert and leaves the page as-is so the user can retry.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -1215,7 +1224,7 @@ dataset_id:  integer</code></pre>
 <!-- /wp:list -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first; redirects to <code>/ql-dashboard?deleted=1</code> on success, shows an <code>alert()</code> on failure.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — shows a <code>confirm()</code> dialog first; redirects to <code>/ql-workspace?deleted=1</code> on success, shows an <code>alert()</code> on failure.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -1260,16 +1269,18 @@ dataset_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">This module has a heavier dependency chain than the others. It requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first, exactly like every other frontend module. In addition, because chart and statistical-analysis rendering all call <code>new Chart(...)</code> directly, and several chart types (<code>matrix</code>/<code>heatmap</code>, <code>box_plot</code>/<code>violin</code>) map onto Chart.js types that are not part of core Chart.js, this file requires Chart.js 4.4.0 plus three plugins to be present on the page before <code>analytics.js</code> runs: a boxplot/violin plugin, a date-fns time-scale adapter (for <code>time_series</code>/<code>stacked_area</code> axes), and a matrix/heatmap plugin. If any of these are missing or loaded after <code>analytics.js</code>, chart rendering for the affected types will fail or render incorrectly.</p>
+<p class="has-text-color" style="color:#e0e0e0">This module has a heavier dependency chain than the others. It requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first, exactly like every other frontend module. In addition, because chart and statistical-analysis rendering all call <code>new Chart(...)</code> directly, and several chart types (<code>matrix</code>/<code>heatmap</code>, <code>box_plot</code>/<code>violin</code>) map onto Chart.js types that are not part of core Chart.js, this file requires Chart.js 4.4.0 plus three plugins to be present on the page before <code>analytics.js</code> runs: a boxplot/violin plugin, a date-fns time-scale adapter (for <code>time_series</code>/<code>stacked_area</code> axes), and a matrix/heatmap plugin. It also uses <code>common.js</code> to fit charts to phone screens and to read chart settings from the URL. If any of the Chart.js files are missing or loaded after <code>analytics.js</code>, chart rendering for the affected types will fail or render incorrectly.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.2.5/build/index.umd.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/common.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/analytics.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
 
@@ -1793,16 +1804,18 @@ max_charts:  20</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">QLInsights requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first. In addition, because <code>renderInsightCharts()</code> hands off rendering to <code>window.QLAnalytics.renderChart()</code>, Chart.js 4.4.0 and its three plugins must be loaded, followed by <code>analytics.js</code> itself, all before <code>insights.js</code> executes — otherwise embedded charts fall back to a "Chart unavailable" placeholder. The correct load order is: jQuery, auth.js, Chart.js + plugins, analytics.js, then insights.js, since <code>insights.js</code> instantiates <code>QLInsights</code> immediately on load and begins wiring DOM listeners and fetching columns right away.</p>
+<p class="has-text-color" style="color:#e0e0e0">QLInsights requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first. In addition, because <code>renderInsightCharts()</code> hands off rendering to <code>window.QLAnalytics.renderChart()</code>, Chart.js 4.4.0 and its three plugins must be loaded, followed by <code>analytics.js</code> itself, all before <code>insights.js</code> executes — otherwise embedded charts fall back to a "Chart unavailable" placeholder. The correct load order is: jQuery, i18n.js, auth.js, Chart.js + plugins, common.js, analytics.js, then insights.js, since <code>insights.js</code> instantiates <code>QLInsights</code> immediately on load and begins wiring DOM listeners and fetching columns right away.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.2.5/build/index.umd.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/common.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/analytics.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/insights.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
@@ -1872,11 +1885,12 @@ filter_category_column:  string  (optional)
 filter_category_value:   string  (optional)
 filter_date_column:      string  (optional)
 filter_date_from:        string  (optional)
-filter_date_to:          string  (optional)</code></pre>
+filter_date_to:          string  (optional)
+regenerate_ai:           1       (optional; writes a fresh AI analysis instead of the saved one)</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Response:</strong> <code>response.data.insights[]</code> — each item has <code>type</code>, <code>title</code>, <code>message</code>, <code>recommendation</code>, <code>importance</code>, <code>severity</code>, <code>chart_suggestion</code>, <code>ai_analysis</code>. After rendering, calls <code>renderInsightCharts(container)</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Response:</strong> <code>response.data.insights[]</code> — each item has <code>type</code>, <code>title</code>, <code>message</code>, <code>recommendation</code>, <code>importance</code>, <code>severity</code>, <code>chart_suggestion</code>, <code>ai_analysis</code>. The AI analysis may come later: when <code>response.data.ai_job</code> is set, the statistical findings are shown at once and <code>runAIJob()</code> calls <code>ql_get_insights_ai</code> with <code>job_id</code> again and again, showing <code>response.data.partial</code> until <code>response.data.done</code> is true and <code>response.data.insight</code> holds the finished analysis. <code>renderInsightCharts()</code> then draws its charts.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -1968,6 +1982,7 @@ filter_date_to:          string  (optional)</code></pre>
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/merge-datasets.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
@@ -2236,6 +2251,7 @@ dataset_id:  integer</code></pre>
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/report-scheduler.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
@@ -2451,7 +2467,7 @@ schedule_day_of_week:   integer  (0-6, for weekly)
 schedule_day_of_month:  integer  (1-31, for monthly)
 timezone:               string
 recipients:             string  (comma-separated emails)
-format:                 string  ("pdf" | "html")
+format:                 string  ("pdf" | "html" | "both")
 report_id:              integer  (edit mode only)
 datasets:               string  (JSON array of section configs)
 
@@ -2529,11 +2545,12 @@ datasets:               string  (JSON array of section configs)
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">QLOrganizations requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first. In addition, because billing is handled client-side through Paddle's overlay checkout, the page must load Paddle.js v2 before <code>organizations.js</code>, and a global Paddle client token value must be present for Paddle initialization to run — without it, org/member management still functions, but the Paddle-backed checkout calls will silently no-op.</p>
+<p class="has-text-color" style="color:#e0e0e0">QLOrganizations requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first. In addition, because billing is handled client-side through Paddle's overlay checkout, the page must load Paddle.js v2 before <code>organizations.js</code>, and a global Paddle client token value must be present for Paddle initialization to run — without it, org/member management still functions, but the user is sent to the returned checkout URL, if any, instead of the overlay. Apart from the initial <code>ql_check_auth</code>, its requests are sent with <code>$.post()</code> and without a Bearer token: they rely on the QuantumLayers session cookie, so this module does not work on another domain as is. From a third-party page, call the organization endpoints of the <a href="https://quantumlayers.com/embedded-analytics-api" style="color:#7dd3fc">API</a> with the <code>Authorization</code> header instead.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.paddle.com/paddle/v2/paddle.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/organizations.js"&gt;&lt;/script&gt;</code></pre>
@@ -2726,7 +2743,7 @@ billing_email:   string</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> If <code>response.data.checkout_transaction_id</code> is present, opens the Paddle checkout overlay for payment. Otherwise reloads the org list.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Success:</strong> If <code>response.data.checkout_transaction_id</code> is present, opens the Paddle checkout overlay for payment; otherwise, if <code>response.data.checkout_url</code> is present, redirects there. If neither is present, shows an error and reloads the org list.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
@@ -3040,7 +3057,7 @@ organization_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">QLUserProfile powers the personal account-settings screen where an individual user views and edits their own profile — name, company, email, country, marketing consent, password, and light/dark UI preference — and can permanently delete their account. It solves the need for self-service account management separate from organization-level administration: where <code>QLOrganizations</code> lets a manager administer a team's seats and billing, QLUserProfile is scoped entirely to the single logged-in user's own record. Structurally it is the odd module out: instead of the usual object-literal pattern exposed on <code>window</code>, it is written as a single anonymous document-ready IIFE containing private local functions, with nothing attached to the global scope, so no other script can call into it directly. It depends on a separate <code>ql-helpers.js</code> file for populating the country dropdown, logging a console error and leaving the dropdown empty if that helper isn't loaded. It also contains a live theme-preview feature that swaps stylesheet hrefs across the page immediately when the user toggles the UI-mode radio buttons, giving instant visual feedback before the preference is actually saved. Defined in <code>jdk/user-profile.js</code>, uses an inline IIFE, and is not exposed on <code>window</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0">QLUserProfile powers the personal account-settings screen where an individual user views and edits their own profile — name, company, email, country, marketing consent, password, and light/dark UI preference — and can permanently delete their account. It solves the need for self-service account management separate from organization-level administration: where <code>QLOrganizations</code> lets a manager administer a team's seats and billing, QLUserProfile is scoped entirely to the single logged-in user's own record. Structurally it is the odd module out: instead of the usual object-literal pattern exposed on <code>window</code>, it is written as a single anonymous document-ready IIFE containing private local functions, with nothing attached to the global scope, so no other script can call into it directly. It depends on a separate <code>countries.js</code> file for populating the country dropdown, logging a console error and leaving the dropdown empty if that helper isn't loaded. It also contains a live theme-preview feature that swaps stylesheet hrefs across the page immediately when the user toggles the UI-mode radio buttons, giving instant visual feedback before the preference is actually saved. Defined in <code>jdk/user-profile.js</code>, uses an inline IIFE, and is not exposed on <code>window</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -3048,13 +3065,14 @@ organization_id:  integer</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">QLUserProfile requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first, exactly like the other modules. Because it has no exported object, there is nothing to reference from other scripts, so load ordering only matters relative to its own dependencies. Uniquely among the modules covered here, it also requires <code>ql-helpers.js</code> to be loaded before <code>user-profile.js</code>, since the country dropdown delegates directly to that helper — if it's missing, the dropdown silently fails to populate and an error is logged rather than the page breaking outright.</p>
+<p class="has-text-color" style="color:#e0e0e0">QLUserProfile requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first, exactly like the other modules. Because it has no exported object, there is nothing to reference from other scripts, so load ordering only matters relative to its own dependencies. Uniquely among the modules covered here, it also requires <code>countries.js</code> to be loaded before <code>user-profile.js</code>, since the country dropdown delegates directly to that helper — if it's missing, the dropdown silently fails to populate and an error is logged rather than the page breaking outright.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
-&lt;script src="https://quantumlayers.com/jdk/ql-helpers.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/countries.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/user-profile.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
 
@@ -3121,7 +3139,8 @@ email:              string
 marketing_consent:  boolean
 country:            string
 ui_mode:            string  ("light" | "dark")
-password:           string  (optional — only sent if non-empty)</code></pre>
+password:           string  (optional — only sent if non-empty)
+reengagement_opt_out: boolean (optional — true turns off reminder emails)</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -3133,7 +3152,7 @@ password:           string  (optional — only sent if non-empty)</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Requires two sequential confirmations before making any network request: a dialog listing exactly what will be destroyed (account, datasets, connections, files), and then a prompt asking the user to type their password; if either is cancelled or the password prompt returns empty, the function returns early with no request sent. Once both gates pass, it submits the password, disabling the delete button meanwhile. On success it starts a three-second countdown, updating the displayed message each second, before redirecting to the homepage; on failure it shows the server's message and re-enables the button so the user can retry, for example after mistyping their password.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Requires two sequential confirmations before making any network request: a dialog listing exactly what will be destroyed (account, datasets, connections, files), and then a prompt asking the user to type their password, or their email address if they sign in with Google or a third party; if either is cancelled or the prompt returns empty, the function returns early with no request sent. Once both gates pass, it submits that answer, disabling the delete button meanwhile. On success it starts a three-second countdown, updating the displayed message each second, before redirecting to the homepage; on failure it shows the server's message and re-enables the button so the user can retry, for example after mistyping their password.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -3141,7 +3160,7 @@ password:           string  (optional — only sent if non-empty)</code></pre>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — requires a <code>confirm()</code> dialog followed by a <code>prompt()</code> for the account password before submitting; redirects to <code>/</code> after a countdown on success.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — requires a <code>confirm()</code> dialog followed by a <code>prompt()</code> for the account password (or email address) before submitting; redirects to <code>/</code> after a countdown on success.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -3151,11 +3170,12 @@ password:           string  (optional — only sent if non-empty)</code></pre>
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>action:    "ql_delete_account"
 nonce:     qlAuth.nonce
-password:  string</code></pre>
+password:  string  (accounts with an email and password)
+confirm_email: string  (Google and third-party accounts: their email address)</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Guards:</strong> Requires a browser <code>confirm()</code> dialog first, then prompts for password via <code>prompt()</code>. Success clears session and redirects to <code>/ql-login</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Guards:</strong> Requires a browser <code>confirm()</code> dialog first, then asks for the password or email address via <code>prompt()</code>. On success, redirects to <code>/</code> after 3 seconds.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"style":{"color":{"text":"#9b87f5"}}} -->
@@ -3180,7 +3200,7 @@ password:  string</code></pre>
 <li><strong>#email change</strong> — Compares the field's current value against the original email cached when the profile was first loaded; if they differ, it reveals a warning explaining that a verification link will be sent to the new address, and hides the warning again if the value is reverted back to the original.</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><strong>input[name="ui_mode"] change</strong> — When a different radio is selected than the theme currently active, determined by inspecting loaded stylesheet hrefs for a dark-mode suffix, it shows an informational toast telling the user to click "Update Profile" to persist the change, then rewrites the href of every matching light/dark stylesheet pair to the newly selected mode &mdash; this preview is purely visual and is not saved until the profile form is actually submitted.</li>
+<li><strong>input[name="ui_mode"] change</strong> — When a different radio is selected than the theme currently active, determined by inspecting loaded stylesheet hrefs for a dark-mode suffix, it shows an informational toast telling the user to click "Update Account" to persist the change, then rewrites the href of every matching light/dark stylesheet pair to the newly selected mode &mdash; this preview is purely visual and is not saved until the profile form is actually submitted.</li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
@@ -3198,13 +3218,15 @@ password:  string</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0">QLAgent requires jQuery and <code>QLAuth</code> (<code>auth.js</code>) loaded first. It additionally requires Chart.js 4.4.0 to be loaded before <code>agent.js</code>, because <code>renderAgentCharts()</code> references the global Chart constructor directly (guarded so it silently skips chart rendering if the library is absent). Notably, QLAgent does NOT require <code>analytics.js</code>/QLAnalytics to be loaded at all — unlike QLInsights, it never delegates to that module and builds its charts entirely from its own logic using Chart.js directly.</p>
+<p class="has-text-color" style="color:#e0e0e0">QLAgent requires jQuery, <code>QLAuth</code> (<code>auth.js</code>) and <code>common.js</code> loaded first. <code>common.js</code> filters the HTML of the replies; without it, they are shown as plain text. It additionally requires Chart.js 4.4.0 to be loaded before <code>agent.js</code>, because <code>renderAgentCharts()</code> references the global Chart constructor directly (guarded so it silently skips chart rendering if the library is absent). Notably, QLAgent does NOT require <code>analytics.js</code>/QLAnalytics to be loaded at all — unlike QLInsights, it never delegates to that module and builds its charts entirely from its own logic using Chart.js directly.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/i18n.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/auth.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://quantumlayers.com/jdk/common.js"&gt;&lt;/script&gt;
 &lt;script src="https://quantumlayers.com/jdk/agent.js"&gt;&lt;/script&gt;</code></pre>
 <!-- /wp:code -->
 
@@ -3242,7 +3264,7 @@ nonce:   qlAuth.nonce</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Guards against concurrent submissions and against empty input by trimming and checking the textarea's value before proceeding. It immediately appends the user's message as a bubble, clears and resets the input's height, and sets the loading/thinking-indicator state before firing the request. The conversation history mechanism sends the entire prior history array alongside the new message on every call, and on a successful response replaces the history wholesale with the array the server returns — meaning the server, not the client, is the source of truth for how the conversation is structured turn to turn. The request uses an explicit 180-second timeout because agent turns can involve multi-step tool-calling loops on the backend (dataset queries, insight generation, chart building) that take substantially longer than a typical AJAX call. On a genuine timeout it tells the user the agent may still be running and to wait before retrying, distinct from a generic connection-error message shown for other transport failures.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Description:</strong> Guards against concurrent submissions and against empty input by trimming and checking the textarea's value before proceeding. It immediately appends the user's message as a bubble, clears and resets the input's height, and sets the loading/thinking-indicator state before firing the request. The conversation history mechanism sends the entire prior history array alongside the new message on every call, and on a successful response replaces the history wholesale with the array the server returns — meaning the server, not the client, is the source of truth for how the conversation is structured turn to turn. Because agent turns can involve multi-step tool-calling loops on the backend (dataset queries, insight generation, chart building), a turn is split into rounds: each request has a 60-second timeout, and while the server answers <code>incomplete: true</code>, <code>runAgentRequest()</code> sends a follow-up request with <code>continue: 1</code>, up to 20 times. On a genuine timeout it tells the user the agent may still be running and to wait before retrying, distinct from a generic connection-error message shown for other transport failures.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
@@ -3250,22 +3272,25 @@ nonce:   qlAuth.nonce</code></pre>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — reads the current value of <code>#ql-agent-input</code>; request timeout is 180000&nbsp;ms (3 minutes). On success, updates <code>this.history</code> with the full conversation and appends the assistant's reply to the UI.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Returns:</strong> <code>void</code> — reads the current value of <code>#ql-agent-input</code>; each request has a 60-second timeout. On success, updates <code>this.history</code> with the full conversation and appends the assistant's reply to the UI.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Endpoint:</strong> <code>ql_run_agent</code>. Timeout: 3 minutes (180 000 ms).</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Endpoint:</strong> <code>ql_run_agent</code>. Timeout: 60 seconds per request.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"className":"has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"} -->
 <pre class="wp-block-code has-palette-color-3-color has-palette-color-5-background-color has-text-color has-background has-link-color"><code>action:   "ql_run_agent"
 nonce:    qlAuth.nonce
 message:  string  (the user's latest message)
-history:  string  (JSON array of the full conversation so far)</code></pre>
+history:  string  (JSON array of the full conversation so far)
+continue: 0 | 1   (1: go on with a turn that came back incomplete, with an empty message)
+// Echo these back from the previous response:
+conversation_id, request_id, call_failure_count, partial_text</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#e0e0e0"}}} -->
-<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Response:</strong> <code>response.data</code> has <code>messages[]</code> (updated conversation history array) and <code>final_text</code> (HTML string that may contain <code>.ql-agent-chart-embed</code> placeholder elements for inline charts). After rendering, calls <code>renderAgentCharts($container)</code>.</p>
+<p class="has-text-color" style="color:#e0e0e0"><strong style="color:#9b87f5">Response:</strong> <code>response.data</code> has <code>messages[]</code> (updated conversation history array) and <code>final_text</code> (HTML string that may contain <code>.ql-agent-chart-embed</code> placeholder elements for inline charts), and <code>service_answers[]</code> (<code>service</code>, <code>tool</code>, <code>response</code>: the JSON that external services returned, shown below the reply). After rendering, calls <code>renderAgentCharts($container)</code>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":4,"style":{"color":{"text":"#ffffff"}}} -->
